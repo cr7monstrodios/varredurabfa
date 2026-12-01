@@ -4346,6 +4346,11 @@ function avaliarTerca(liga, dados, ctx) {
     const jmc = (id, media) => { const p = ctx.players[id], mm = media != null ? media : med[id];
       return quemN(p) + [mm != null ? " média " + num(mm) : "", pts(id) != null ? (mm != null ? "," : "") + " fez " + num(pts(id)) : ""].join(""); };
     const txtOpCurto = ids => "banco: " + jmc(ids[0]);
+    // reserva de ataque com média alta, que pontuou alto e jogou de verdade (snaps) = vermelho; devolve o snap ou null
+    let reservaVermelha = false;
+    const snapVermelho = (id, media) => { const p = ctx.players[id]; if (!p || ehIdp(p) || posDe(p).some(z => z === "K" || z === "DEF")) return null;
+      const sn = ctx.Ssem ? snapAtq(ctx.Ssem, id) : null;
+      return media != null && media >= RF_VERMELHO.media && (pts(id) || 0) >= RF_VERMELHO.pts && sn != null && sn >= RF_VERMELHO.snap ? sn : null; };
     const ehQB = p => posDe(p).includes("QB");
     const jogaria = (id, p) => { if (!p || !p.team || (ctx.cal[p.team] || "normal") === "bye") return false; const s = ctx.statusDe(id, p); return !s || s === "Questionable"; };
     // titulares que não jogaram (cada um vira o começo de uma frase)
@@ -4402,7 +4407,10 @@ function avaliarTerca(liga, dados, ctx) {
     // 3) quem não jogou: só conta com opção no banco para a vaga
     naoJogou.filter(x => !x.feito && !x.isento).forEach(x => {
       const ops = opcoesPara(x.slot, x.p);
-      if (ops.length) { usadosB.add(ops[0]); alertas.push(maiuscula(x.txt) + (x.vazio ? "" : " e ficou como titular") + ", mesmo com " + txtOp(ops) + " no banco.");
+      const sv = ops.length ? snapVermelho(ops[0], med[ops[0]]) : null;
+      if (sv != null) reservaVermelha = true;
+      if (ops.length) { usadosB.add(ops[0]); alertas.push((sv != null ? "🔴 " : "") + maiuscula(x.txt) + (x.vazio ? "" : " e ficou como titular") + ", mesmo com " + txtOp(ops) + " no banco." +
+          (sv != null ? " " + nomeNatural(ctx.players[ops[0]]) + " tem média " + num(med[ops[0]]) + " e jogou " + Math.round(sv) + "% dos snaps de ataque." : ""));
         curtos.push(maiuscula(x.curto) + " · " + txtOpCurto(ops)); }
       else descartados.push(maiuscula(x.txt) + semOpcao(x.slot, x.p) + ".");
     });
@@ -4410,7 +4418,7 @@ function avaliarTerca(liga, dados, ctx) {
     const doElenco = new Set([...(m.players || r.players || [])]);
     const marcados = ((ctx.reservas || {})[liga.id] || {})[f] || [];
     const ficaram = marcados.filter(x => !titulares.includes(x.id) && doElenco.has(x.id));
-    let reservaForte = false, reservaMedia = false, reservaVermelha = false;
+    let reservaForte = false, reservaMedia = false;
     const temPontos = !!(m.players_points && Object.keys(m.players_points).length);
     ficaram.forEach(x => {
       if (usadosB.has(x.id)) return;   // já citado como opção do banco para quem não jogou (não repete o mesmo reserva)
@@ -4440,9 +4448,7 @@ function avaliarTerca(liga, dados, ctx) {
         const entreFranchises = franqB && pT && pT.team === sig;
         reservaForte = true;
         // vermelho: ataque, média alta, pontuou alto e jogou de verdade (snaps de ataque na rodada)
-        const ataqueB = pB && !ehIdp(pB) && !posDe(pB).some(z => z === "K" || z === "DEF");
-        const snapB = ataqueB && ctx.Ssem ? snapAtq(ctx.Ssem, x.id) : null;
-        const vermelho = ataqueB && x.media >= RF_VERMELHO.media && feitos >= RF_VERMELHO.pts && snapB != null && snapB >= RF_VERMELHO.snap;
+        const snapB = snapVermelho(x.id, x.media), vermelho = snapB != null;
         if (vermelho) reservaVermelha = true;
         alertas.push((vermelho ? "🔴 " : "") + (franqB ? "O franchise " + quem : maiuscula(quem)) + ", com média " + num(x.media) + ", ficou no banco e fez " + num(feitos) + ", mais que " + comoTit + ", que fez " + num(fT) + "." +
           (vermelho ? " Jogou " + Math.round(snapB) + "% dos snaps de ataque." : "") +
