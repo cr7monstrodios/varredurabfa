@@ -323,7 +323,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 26/11/2026 a (tank: reserva que perdeu snap sem lesão não é boa opção)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 01/12/2026 a (terça: reserva só é opção se entrou em campo na rodada)</p>
 </div>
 
 <script>
@@ -4323,10 +4323,18 @@ function avaliarTerca(liga, dados, ctx) {
     const pts = id => { const v = (m.players_points || {})[id]; return v == null ? null : v; };
     const foraBanco = new Set([...titulares, ...(r.reserve || []), ...(r.taxi || [])]);
     const banco = [...new Set(m.players || r.players || [])].filter(id => id && id !== "0" && !foraBanco.has(id));
-    const aptoBanco = id => { const p = ctx.players[id]; if (!p || !p.team || (ctx.cal[p.team] || "normal") === "bye") return false; const s = ctx.statusDe(id, p); return !s || s === "Questionable"; };
+    const aptoNaVarredura = id => { const p = ctx.players[id]; if (!p || !p.team || (ctx.cal[p.team] || "normal") === "bye") return false; const s = ctx.statusDe(id, p); return !s || s === "Questionable"; };
+    // e entrou em campo (snaps): quem estava Q na varredura e ficou inativo no jogo (ex.: Denzel Boston, S12) não era opção
+    const entrou = id => !ctx.entrouEmCampo || ctx.entrouEmCampo(id);
+    const aptoBanco = id => aptoNaVarredura(id) && entrou(id);
     const usadosB = new Set();
-    const opcoesPara = (slot, pT) => banco.filter(b => !usadosB.has(b) && aptoBanco(b) && (slot ? cabeNoSlot(ctx.players[b], slot) : !pT || mesmaPosicao(ctx.players[b], pT)))
+    const cabe = (b, slot, pT) => slot ? cabeNoSlot(ctx.players[b], slot) : !pT || mesmaPosicao(ctx.players[b], pT);
+    const opcoesPara = (slot, pT) => banco.filter(b => !usadosB.has(b) && aptoBanco(b) && cabe(b, slot, pT))
       .sort((a, b) => (pts(b) || 0) - (pts(a) || 0));
+    // reservas que serviriam pelo status da varredura mas não entraram em campo (para explicar por que não conta)
+    const inativosPara = (slot, pT) => banco.filter(b => !usadosB.has(b) && aptoNaVarredura(b) && !entrou(b) && cabe(b, slot, pT));
+    const semOpcao = (slot, pT) => { const ina = inativosPara(slot, pT);
+      return ina.length ? ", mas " + juntarN(ina.slice(0, 2).map(b => quemN(ctx.players[b]))) + (ina.length > 1 ? ", do banco, não entraram em campo na rodada" : ", do banco, não entrou em campo na rodada") : ", mas não tinha opção no banco"; };
     // opções do banco: "Tommy Tremble (TE, CAR, fez 9,8) ou Feleipe Franks (TE, ATL, fez 2,0)"
     const txtOp = ids => { const dois = ids.slice(0, 2).filter((b, i) => !i || (pts(b) || 0) > 0);   // a 2ª opção só se pontuou
       return dois.map(b => quemN(ctx.players[b], pts(b) != null ? "fez " + num(pts(b)) : "")).join(" ou "); };
@@ -4393,7 +4401,7 @@ function avaliarTerca(liga, dados, ctx) {
       const ops = opcoesPara(x.slot, x.p);
       if (ops.length) { usadosB.add(ops[0]); alertas.push(maiuscula(x.txt) + (x.vazio ? "" : " e ficou como titular") + ", mesmo com " + txtOp(ops) + " no banco.");
         curtos.push(maiuscula(x.curto) + " · " + txtOpCurto(ops)); }
-      else descartados.push(maiuscula(x.txt) + ", mas não tinha opção no banco.");
+      else descartados.push(maiuscula(x.txt) + semOpcao(x.slot, x.p) + ".");
     });
     // 2) e 3) reservas fortes apontados na varredura oficial que continuaram no banco
     const doElenco = new Set([...(m.players || r.players || [])]);
@@ -4405,6 +4413,7 @@ function avaliarTerca(liga, dados, ctx) {
       if (usadosB.has(x.id)) return;   // já citado como opção do banco para quem não jogou (não repete o mesmo reserva)
       const pB = ctx.players[x.id]; const feitos = pts(x.id) || 0;
       const quem = pB ? quemN(pB) : x.nome;
+      if (!entrou(x.id)) { descartados.push(maiuscula(quem) + ", apontado na varredura como reserva forte, não entrou em campo na rodada: não conta."); return; }
       // sem os pontos da rodada no Sleeper não dá para conferir: fica o alerta, avisando
       if (!temPontos) { reservaForte = true; alertas.push(quem + ", apontado na varredura como reserva forte (média " + num(x.media || 0) + "), ficou no banco; o Sleeper ainda não trouxe os pontos da rodada para conferir.");
         curtos.push("banco: " + quem + " média " + num(x.media || 0)); return; }
@@ -4909,7 +4918,12 @@ async function rodarTerca(ligas, grupo, semana, btn, status) {
     else if (erroTimes) avisosSnap.push("Não consegui ler o time de cada jogador na rodada (" + erroTimes + ")" + (usar ? ": usei o time guardado na varredura oficial." : ": usei o time atual, então quem foi trocado depois da rodada pode contar errado."));
     if (usar && !(timesR && !semJogos)) fontes.push("time de cada jogador: o da varredura oficial");
     const Ssem = await statsDaSemana(temporadaAtual(), semana).catch(() => null);   // quem jogou na rodada (QB livre na waiver)
-    const ctx = { semana, cal, players, statusDe, quando, flags, avisosSnap, reservas, fontes, trocados, Ssem };
+    // quem entrou em campo na rodada (snaps): reserva que estava Q na varredura e ficou inativo no dia do jogo não era opção de verdade.
+    // Time cujo jogo ainda não tem estatística (ex.: conferência antes do jogo de segunda) fica pelo status da varredura, como antes.
+    const timesComJogo = new Set();
+    if (Ssem) Object.entries(Ssem).forEach(([id, v]) => { const p = players[id]; if (p && p.team && v && ((v.tm_off_snp || 0) > 0 || (v.tm_def_snp || 0) > 0)) timesComJogo.add(p.team); });
+    const entrouEmCampo = id => { const p = players[id]; if (!p || !p.team || !timesComJogo.has(p.team)) return true; return jogouNaSemana(Ssem, id, p, cal); };
+    const ctx = { semana, cal, players, statusDe, quando, flags, avisosSnap, reservas, fontes, trocados, Ssem, entrouEmCampo };
     const resultados = []; let feitas = 0;
     await Promise.all(ligas.map(async (liga) => {
       try {
