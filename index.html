@@ -323,7 +323,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 01/12/2026 a (terça: reserva só é opção se entrou em campo na rodada)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 01/12/2026 b (terça: reserva de ataque forte em vermelho)</p>
 </div>
 
 <script>
@@ -4294,6 +4294,9 @@ const emFrases = a => a.join(" ");
 
 // ---------------------------------------------------------------- terça: conferência de W.O.
 const PERTO_DA_MEDIA = 0.8;   // reserva forte que ficou no banco só conta se fez pelo menos 80% da média usada na varredura
+// reserva forte de ATAQUE em vermelho na terça (ex.: Kyren Williams no banco, média 16,4, fez 16,5, 49% dos snaps):
+// média alta, pontuou alto na rodada e jogou de verdade (snap de ataque), além de ter feito mais que o titular
+const RF_VERMELHO = { media: 12, pts: 12, snap: 40 };
 function avaliarTerca(liga, dados, ctx) {
   const { league, users, rosters, matchups } = dados;
   const { fr, avisos, byUser } = mapearFranquias(liga, league, users, rosters);
@@ -4407,7 +4410,7 @@ function avaliarTerca(liga, dados, ctx) {
     const doElenco = new Set([...(m.players || r.players || [])]);
     const marcados = ((ctx.reservas || {})[liga.id] || {})[f] || [];
     const ficaram = marcados.filter(x => !titulares.includes(x.id) && doElenco.has(x.id));
-    let reservaForte = false, reservaMedia = false;
+    let reservaForte = false, reservaMedia = false, reservaVermelha = false;
     const temPontos = !!(m.players_points && Object.keys(m.players_points).length);
     ficaram.forEach(x => {
       if (usadosB.has(x.id)) return;   // já citado como opção do banco para quem não jogou (não repete o mesmo reserva)
@@ -4436,7 +4439,13 @@ function avaliarTerca(liga, dados, ctx) {
         // pontuou perto da média e mais que o titular
         const entreFranchises = franqB && pT && pT.team === sig;
         reservaForte = true;
-        alertas.push((franqB ? "O franchise " + quem : maiuscula(quem)) + ", com média " + num(x.media) + ", ficou no banco e fez " + num(feitos) + ", mais que " + comoTit + ", que fez " + num(fT) + "." +
+        // vermelho: ataque, média alta, pontuou alto e jogou de verdade (snaps de ataque na rodada)
+        const ataqueB = pB && !ehIdp(pB) && !posDe(pB).some(z => z === "K" || z === "DEF");
+        const snapB = ataqueB && ctx.Ssem ? snapAtq(ctx.Ssem, x.id) : null;
+        const vermelho = ataqueB && x.media >= RF_VERMELHO.media && feitos >= RF_VERMELHO.pts && snapB != null && snapB >= RF_VERMELHO.snap;
+        if (vermelho) reservaVermelha = true;
+        alertas.push((vermelho ? "🔴 " : "") + (franqB ? "O franchise " + quem : maiuscula(quem)) + ", com média " + num(x.media) + ", ficou no banco e fez " + num(feitos) + ", mais que " + comoTit + ", que fez " + num(fT) + "." +
+          (vermelho ? " Jogou " + Math.round(snapB) + "% dos snaps de ataque." : "") +
           (entreFranchises ? " A troca era entre franchises, sem risco de W.O." : ""));
         curtos.push(jmc(tId, x.mediaTit) + " · banco: " + jmc(x.id, x.media));
         return;
@@ -4451,7 +4460,7 @@ function avaliarTerca(liga, dados, ctx) {
     if (formacao && !formacao.ok) { alertas.push(descFormacao(formacao)); curtos.push(descFormacao(formacao)); }
     const avisado = (ctx.flags[liga.id] || []).includes(f);
     const nWO = numeroOcorrencia(liga.nome, f, "WO", ctx.semana), nEI = numeroOcorrencia(liga.nome, f, "Escalação irregular", ctx.semana);
-    times.push({ franquia: f, gm: u.display_name || "?", camp: campanhaDe(rosters, r), validos, jogadores: daFranquia, bye, wo, avisado, alertas, curtos, descartados, grave, nWO, nEI, formacao, titulares, foraFormacao: !!(formacao && !formacao.ok), reservaForte, reservaMedia });
+    times.push({ franquia: f, gm: u.display_name || "?", camp: campanhaDe(rosters, r), validos, jogadores: daFranquia, bye, wo, avisado, alertas, curtos, descartados, grave, nWO, nEI, formacao, titulares, foraFormacao: !!(formacao && !formacao.ok), reservaForte, reservaMedia, reservaVermelha });
   }
   times.sort((a, b) => a.gm.localeCompare(b.gm, "pt-BR", { sensitivity: "base" }));
   return { liga, times, avisos, terca: true };
@@ -4597,7 +4606,9 @@ function desenharTerca(resultados, ctx) {
     el("span", { class: "pill info", text: totAl + " times para analisar" }),
     resultados.some(r => r.times.some(t => t.grave)) ? el("span", { class: "pill wo", text: "🚨 " + resultados.reduce((s, r) => s + r.times.filter(t => t.grave).length, 0) + " sem QB (grave)" }) : null,
     el("span", { class: "pill warn", text: resultados.reduce((s, r) => s + irregularesDa(r, ctx).length, 0) + " escalação irregular marcada" }),
-    el("span", { class: "pill warn", text: "🔍 " + resultados.reduce((s, r) => s + r.times.filter(t => t.reservaForte).length, 0) + " com reserva forte no banco" }), b1, b2, b3, b4, fb, m4, mAuto));
+    el("span", { class: "pill warn", text: "🔍 " + resultados.reduce((s, r) => s + r.times.filter(t => t.reservaForte).length, 0) + " com reserva forte no banco" }),
+    resultados.some(r => r.times.some(t => t.reservaVermelha)) ? el("span", { class: "pill wo", text: "🔴 " + resultados.reduce((s, r) => s + r.times.filter(t => t.reservaVermelha).length, 0) + " reserva de ataque forte (média, pontos e snap altos)" }) : null,
+    b1, b2, b3, b4, fb, m4, mAuto));
   ctx.avisosSnap.forEach(a => box.appendChild(el("p", { class: "status err", text: a })));
   if (ctx.fontes && ctx.fontes.length) box.appendChild(el("p", { class: "foot", text: "Status usados — " + ctx.fontes.join(" · ") }));
   if (resultados.some(r => r.liga.grupo === "bfa")) box.appendChild(el("p", { class: "foot", text: "Numeração de W.O. e escalação irregular (por time na liga): pelo Registro da planilha" +
@@ -4609,7 +4620,7 @@ function desenharTerca(resultados, ctx) {
     "Para a planilha use \"📊 Copiar linhas para a planilha\": ele copia Semana, Liga, Time, Tipo e GM de cada W.O. e de cada escalação irregular marcada; cole na aba Registro, na coluna Semana (A) da primeira linha vazia. " +
     "A \"💬 mensagem do grupo\" é só para o WhatsApp: na planilha ela é recusada, porque a coluna Semana só aceita número." }));
   for (const r of resultados) {
-    const wo = r.times.filter(t => t.wo), al = r.times.filter(t => t.alertas.length).sort((a, b) => (b.grave ? 1 : 0) - (a.grave ? 1 : 0));
+    const wo = r.times.filter(t => t.wo), al = r.times.filter(t => t.alertas.length).sort((a, b) => ((b.grave ? 2 : 0) + (b.reservaVermelha ? 1 : 0)) - ((a.grave ? 2 : 0) + (a.reservaVermelha ? 1 : 0)));
     const desc = r.times.filter(t => t.descartados && t.descartados.length);
     const fb2 = el("span", { class: "copied" });
     const bc = el("button", { class: "btn ghost", type: "button" }, "💬 Copiar mensagem");
@@ -4630,7 +4641,7 @@ function desenharTerca(resultados, ctx) {
           marcarIrregular(ctx.semana, r.liga.id, t.franquia, cb.checked); ctx.woLancado = null;
           const y = window.scrollY; desenharTerca(resultados, ctx); window.scrollTo(0, y);
         });
-        ul2.appendChild(el("li", { class: marcada || t.grave ? "wo" : t.reservaForte ? "warn" : "info" },
+        ul2.appendChild(el("li", { class: marcada || t.grave || t.reservaVermelha ? "wo" : t.reservaForte ? "warn" : "info" },
           el("label", { class: "marca" }, cb, el("span", { text: "irregular" })),
           (t.reservaForte ? "🔍 " : "") + quemTerca(t, true) + ": " + emFrases(t.alertas) + (t.nEI ? " " + fraseNumEI(t.nEI, !marcada) : "")));
       });
