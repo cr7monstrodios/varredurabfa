@@ -323,7 +323,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 01/12/2026 b (terça: reserva de ataque forte em vermelho)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 01/12/2026 c (terça: pré-escalação irregular e reincidência)</p>
 </div>
 
 <script>
@@ -4321,7 +4321,10 @@ function avaliarTerca(liga, dados, ctx) {
     //    se o titular mais fraco era franchise e tirar daria W.O., não conta, a não ser que houvesse um franchise melhor no banco;
     // 3) titular que não jogou (vazio, sem time, bye, OUT/IR/SUS... na varredura) só conta se havia opção no banco para a vaga;
     //    titular que jogou e era "pior" só conta se o reserva fez mais pontos que ele.
-    const alertas = [], descartados = [], curtos = [];   // curtos: versão enxuta para a mensagem do grupo (quem não jogou e quem tinha no banco)
+    const alertas = [], descartados = [], curtos = [];
+    // jogadores envolvidos nos casos: "banco" = reserva que ficou no banco; "titular" = titular que não jogou e ficou escalado (pré-EI e reincidência)
+    const envolvidos = [];
+    const envolver = (id, papel, nome) => { if (id && !envolvidos.some(e => e.id === id && e.papel === papel)) envolvidos.push({ id, nome: nome || nomeNatural(ctx.players[id]), papel }); };   // curtos: versão enxuta para a mensagem do grupo (quem não jogou e quem tinha no banco)
     const rp = (league && league.roster_positions) || [];
     const pts = id => { const v = (m.players_points || {})[id]; return v == null ? null : v; };
     const foraBanco = new Set([...titulares, ...(r.reserve || []), ...(r.taxi || [])]);
@@ -4383,6 +4386,7 @@ function avaliarTerca(liga, dados, ctx) {
       const qbByeElenco = [...new Set(m.players || r.players || [])].find(id => ctx.players[id] && ehQB(ctx.players[id]) && ctx.players[id].team && (ctx.cal[ctx.players[id].team] || "normal") === "bye");
       if (ops.length) {
         grave = true; usadosB.add(ops[0]);
+        naVaga.forEach(x => { if (x.id) envolver(x.id, "titular"); }); envolver(ops[0], "banco");
         alertas.push("🚨 Jogou sem QB, que é posição premium (delito grave): " + comeco + ", mesmo com " + txtOp(ops) + " no banco.");
         curtos.push("🚨 sem QB (" + comecoC + ") · " + txtOpCurto(ops));
       } else if (qbByeElenco && rosters.length >= 32) {
@@ -4409,7 +4413,7 @@ function avaliarTerca(liga, dados, ctx) {
       const ops = opcoesPara(x.slot, x.p);
       const sv = ops.length ? snapVermelho(ops[0], med[ops[0]]) : null;
       if (sv != null) reservaVermelha = true;
-      if (ops.length) { usadosB.add(ops[0]); alertas.push((sv != null ? "🔴 " : "") + maiuscula(x.txt) + (x.vazio ? "" : " e ficou como titular") + ", mesmo com " + txtOp(ops) + " no banco." +
+      if (ops.length) { usadosB.add(ops[0]); if (x.id) envolver(x.id, "titular"); envolver(ops[0], "banco"); alertas.push((sv != null ? "🔴 " : "") + maiuscula(x.txt) + (x.vazio ? "" : " e ficou como titular") + ", mesmo com " + txtOp(ops) + " no banco." +
           (sv != null ? " " + nomeNatural(ctx.players[ops[0]]) + " tem média " + num(med[ops[0]]) + " e jogou " + Math.round(sv) + "% dos snaps de ataque." : ""));
         curtos.push(maiuscula(x.curto) + " · " + txtOpCurto(ops)); }
       else descartados.push(maiuscula(x.txt) + semOpcao(x.slot, x.p) + ".");
@@ -4426,7 +4430,7 @@ function avaliarTerca(liga, dados, ctx) {
       const quem = pB ? quemN(pB) : x.nome;
       if (!entrou(x.id)) { descartados.push(maiuscula(quem) + ", apontado na varredura como reserva forte, não entrou em campo na rodada: não conta."); return; }
       // sem os pontos da rodada no Sleeper não dá para conferir: fica o alerta, avisando
-      if (!temPontos) { reservaForte = true; alertas.push(quem + ", apontado na varredura como reserva forte (média " + num(x.media || 0) + "), ficou no banco; o Sleeper ainda não trouxe os pontos da rodada para conferir.");
+      if (!temPontos) { reservaForte = true; envolver(x.id, "banco", pB ? null : x.nome); alertas.push(quem + ", apontado na varredura como reserva forte (média " + num(x.media || 0) + "), ficou no banco; o Sleeper ainda não trouxe os pontos da rodada para conferir.");
         curtos.push("banco: " + quem + " média " + num(x.media || 0)); return; }
       // o titular que ele substituiria: o apontado na varredura; se não houver (varredura antiga), o que menos pontuou numa vaga em que ele cabe e podia sair.
       // Franchise que, se saísse, deixaria o time abaixo do mínimo (W.O.) não podia sair, a não ser trocado por outro franchise do banco.
@@ -4446,7 +4450,7 @@ function avaliarTerca(liga, dados, ctx) {
       if (x.media && feitos >= PERTO_DA_MEDIA * x.media && feitos > fT) {
         // pontuou perto da média e mais que o titular
         const entreFranchises = franqB && pT && pT.team === sig;
-        reservaForte = true;
+        reservaForte = true; envolver(x.id, "banco", pB ? null : x.nome);
         // vermelho: ataque, média alta, pontuou alto e jogou de verdade (snaps de ataque na rodada)
         const snapB = snapVermelho(x.id, x.media), vermelho = snapB != null;
         if (vermelho) reservaVermelha = true;
@@ -4457,16 +4461,27 @@ function avaliarTerca(liga, dados, ctx) {
         return;
       }
       // média alta, mas pontuou mal (ou não mais que o titular): vai para a análise e os comissários decidem
-      reservaMedia = true;
+      reservaMedia = true; envolver(x.id, "banco", pB ? null : x.nome);
       alertas.push((franqB ? "O franchise " + quem : maiuscula(quem)) + ", com média " + num(x.media || 0) + ", ficou no banco enquanto " + comoTit +
         (x.mediaTit != null ? ", com média " + num(x.mediaTit) + "," : "") + " jogou. Na rodada, " + nomeNatural(pB) + " fez " + num(feitos) + " e " + nomeNatural(pT) + " fez " + num(fT) + ".");
       curtos.push(jmc(tId, x.mediaTit) + " · banco: " + jmc(x.id, x.media));
     });
     const formacao = liga.formacao ? avaliarFormacao(league, titulares, ctx.players) : null;
     if (formacao && !formacao.ok) { alertas.push(descFormacao(formacao)); curtos.push(descFormacao(formacao)); }
+    let reincidente = null;
+    const prevs = ((ctx.preAnt || {})[liga.id] || {})[f] || [];
+    if (prevs.length && envolvidos.length) {
+      const rein = prevs.filter(pv => envolvidos.some(e => e.papel === pv.papel && (pv.id ? e.id === pv.id : normReg(e.nome) === normReg(pv.nome))));
+      if (rein.length) {
+        reincidente = rein;
+        const quemR = juntarN([...new Set(rein.map(pv => pv.nome + (pv.papel === "banco" ? " ficou de novo no banco" : " ficou de novo escalado sem jogar")))]);
+        alertas.unshift("🔁 Reincidente: " + quemR + " (foi pré-escalação irregular na semana " + (ctx.semana - 1) + ").");
+        curtos.unshift("🔁 reincidente da S" + (ctx.semana - 1) + " (" + juntarN([...new Set(rein.map(pv => pv.nome))]) + ")");
+      }
+    }
     const avisado = (ctx.flags[liga.id] || []).includes(f);
     const nWO = numeroOcorrencia(liga.nome, f, "WO", ctx.semana), nEI = numeroOcorrencia(liga.nome, f, "Escalação irregular", ctx.semana);
-    times.push({ franquia: f, gm: u.display_name || "?", camp: campanhaDe(rosters, r), validos, jogadores: daFranquia, bye, wo, avisado, alertas, curtos, descartados, grave, nWO, nEI, formacao, titulares, foraFormacao: !!(formacao && !formacao.ok), reservaForte, reservaMedia, reservaVermelha });
+    times.push({ franquia: f, gm: u.display_name || "?", camp: campanhaDe(rosters, r), validos, jogadores: daFranquia, bye, wo, avisado, alertas, curtos, descartados, grave, nWO, nEI, formacao, titulares, foraFormacao: !!(formacao && !formacao.ok), reservaForte, reservaMedia, reservaVermelha, envolvidos, reincidente });
   }
   times.sort((a, b) => a.gm.localeCompare(b.gm, "pt-BR", { sensitivity: "base" }));
   return { liga, times, avisos, terca: true };
@@ -4496,6 +4511,27 @@ function marcarIrregular(semana, ligaId, franquia, sim) {
   m[ligaId] = [...l]; armazenar.set(chaveIrr(semana), m);
 }
 const irregularesDa = (res, ctx) => res.times.filter(t => t.alertas && t.alertas.length && irregularMarcada(ctx.semana, res.liga.id, t.franquia));
+// pré-escalação irregular: caso isolado, só aviso (não pune nem vai para a mensagem do grupo). Guarda os jogadores envolvidos:
+// se o mesmo jogador, no mesmo papel, repetir na semana seguinte, o time aparece como reincidente (🔁) para marcar como irregular.
+const chavePre = semana => "bfa-pre-" + temporadaAtual() + "-" + semana;
+const preMarcada = (semana, ligaId, franquia) => !!(((armazenar.get(chavePre(semana)) || {})[ligaId] || {})[franquia]);
+function marcarPre(semana, ligaId, franquia, envolvidos) {
+  const m = armazenar.get(chavePre(semana)) || {}; const l = m[ligaId] || {};
+  if (envolvidos) l[franquia] = envolvidos.map(e => ({ id: e.id, nome: e.nome, papel: e.papel })); else delete l[franquia];
+  m[ligaId] = l; armazenar.set(chavePre(semana), m);
+}
+const preEIsDa = (res, ctx) => res.times.filter(t => t.alertas && t.alertas.length && preMarcada(ctx.semana, res.liga.id, t.franquia) && !irregularMarcada(ctx.semana, res.liga.id, t.franquia));
+// pré-EIs da semana anterior: marcados neste aparelho e os lançados no Registro (histórico do site)
+function preAnteriores(semana) {
+  const out = {};
+  const add = (lid, fq, lst) => { const L = (out[lid] = out[lid] || {}); L[fq] = [...(L[fq] || []), ...lst]; };
+  Object.entries(armazenar.get(chavePre(semana - 1)) || {}).forEach(([lid, porTime]) => Object.entries(porTime || {}).forEach(([fq, lst]) => add(lid, fq, lst || [])));
+  REGISTRO_WO_EI.linhas.filter(r => r[0] === semana - 1 && normReg(r[3]) === "pré-ei" && r[4] !== "Anulado").forEach(r => {
+    const L = LIGAS.find(l => normReg(l.nome) === normReg(r[1]));
+    if (L) add(L.id, r[2], (r[5] || []).map(x => { const [nome, papel] = String(x).split("|"); return { nome, papel: papel || "banco" }; }));
+  });
+  return out;
+}
 function mensagemWO(res, ctx) {
   const L = res.liga; const wo = res.times.filter(t => t.wo); const irr = irregularesDa(res, ctx);
   const linhas = ["*W.O. SEMANA " + ctx.semana + " — " + L.nome.toUpperCase() + "* (mínimo " + L.min + " franchises)", ""];
@@ -4515,7 +4551,8 @@ function textoAlertas(resultados, ctx, titulo) {
     const ts = r.times.filter(t => (t.alertas && t.alertas.length) || (t.banco && t.banco.length)).sort((a, b) => (b.grave ? 1 : 0) - (a.grave ? 1 : 0));
     if (!ts.length) continue; algum = true;
     linhas.push("", "*" + r.liga.nome.toUpperCase() + "*");
-    ts.forEach(t => linhas.push("• " + (t.reservaForte ? "🔍 " : "") + quemTerca(t, true) + ": " + (r.terca ? emFrases(t.alertas || []) : juntar([...(t.alertas || []), ...(t.banco || [])]))));
+    ts.forEach(t => linhas.push("• " + (t.reservaForte ? "🔍 " : "") + quemTerca(t, true) + ": " + (r.terca ? emFrases(t.alertas || []) : juntar([...(t.alertas || []), ...(t.banco || [])])) +
+      (r.terca && preMarcada(ctx.semana, r.liga.id, t.franquia) && !irregularMarcada(ctx.semana, r.liga.id, t.franquia) ? " [pré-EI]" : "")));
   }
   if (!algum) linhas.push("", "Nada para analisar.");
   return linhas.join("\n");
@@ -4529,12 +4566,16 @@ function linhasLancar(resultados, ctx) {
   }
   if (ctx) for (const r of resultados) for (const t of irregularesDa(r, ctx))
     out.push({ liga: r.liga.nome, time: t.franquia, tipo: "Escalação irregular", gm: t.gm, detalhe: t.curtos && t.curtos.length ? t.curtos.join("; ") : emFrases(t.alertas) });
+  if (ctx) for (const r of resultados) for (const t of preEIsDa(r, ctx))
+    out.push({ liga: r.liga.nome, time: t.franquia, tipo: "Pré-EI", gm: t.gm, detalhe: (t.curtos && t.curtos.length ? t.curtos.join("; ") : emFrases(t.alertas)) +
+      " · pré-EI (só aviso): " + juntarN((t.envolvidos || []).map(e => e.nome + (e.papel === "banco" ? " no banco" : " escalado sem jogar"))) });
   return out;
 }
 function rotuloLancar(linhas) {
   if (!linhas.length) return "Nada para lançar no Registro";
-  const nWo = linhas.filter(l => l.tipo === "WO").length, nIrr = linhas.length - nWo;
-  return nIrr ? "Lançar " + linhas.length + " no Registro (" + nWo + " W.O. + " + nIrr + (nIrr > 1 ? " irregulares)" : " irregular)") : "Lançar " + nWo + " W.O. no Registro";
+  const nWo = linhas.filter(l => l.tipo === "WO").length, nPre = linhas.filter(l => l.tipo === "Pré-EI").length, nIrr = linhas.length - nWo - nPre;
+  const partes = [nWo + " W.O.", nIrr ? nIrr + (nIrr > 1 ? " irregulares" : " irregular") : "", nPre ? nPre + " pré-EI" : ""].filter(Boolean);
+  return partes.length > 1 ? "Lançar " + linhas.length + " no Registro (" + partes.join(" + ") + ")" : "Lançar " + nWo + " W.O. no Registro";
 }
 async function lancarRegistro(ctx, linhas, b, msg) {
   if (b.dataset.conf !== "1") {
@@ -4573,6 +4614,7 @@ function linhasRegistro(resultados, ctx) {
   for (const r of resultados) {
     for (const t of r.times) if (t.wo) out.push([ctx.semana, r.liga.nome, t.franquia, "WO", t.gm].join("\t"));
     for (const t of irregularesDa(r, ctx)) out.push([ctx.semana, r.liga.nome, t.franquia, "Escalação irregular", t.gm].join("\t"));
+    for (const t of preEIsDa(r, ctx)) out.push([ctx.semana, r.liga.nome, t.franquia, "Pré-EI", t.gm].join("\t"));
   }
   return out.join("\n");
 }
@@ -4583,7 +4625,7 @@ function desenharTerca(resultados, ctx) {
   const fb = el("span", { class: "copied" });
   const b1 = el("button", { class: "btn ghost", type: "button" }, "💬 Copiar mensagem do grupo (todas)");
   const mAuto = el("span", { class: "status", role: "status" });
-  b1.addEventListener("click", () => { copiar(resultados.map(r => mensagemWO(r, ctx)).join("\n\n"), fb); lancarAuto(ctx, linhasLancar(resultados.filter(r => r.liga.grupo === "bfa"), ctx), mAuto); });
+  b1.addEventListener("click", () => { copiar(resultados.map(r => mensagemWO(r, ctx)).join("\n\n"), fb); lancarAuto(ctx, linhasLancar(resultados.filter(r => r.liga.grupo === "bfa"), ctx).filter(l => l.tipo !== "Pré-EI"), mAuto); });
   const b2 = el("button", { class: "btn ghost", type: "button" }, "Copiar alertas (só comissários)");
   b2.addEventListener("click", () => copiar(textoAlertas(resultados, ctx, "PARA ANÁLISE DE ESCALAÇÃO IRREGULAR"), fb));
   // a planilha de controle só tem as abas das ligas BFA
@@ -4612,6 +4654,8 @@ function desenharTerca(resultados, ctx) {
     el("span", { class: "pill info", text: totAl + " times para analisar" }),
     resultados.some(r => r.times.some(t => t.grave)) ? el("span", { class: "pill wo", text: "🚨 " + resultados.reduce((s, r) => s + r.times.filter(t => t.grave).length, 0) + " sem QB (grave)" }) : null,
     el("span", { class: "pill warn", text: resultados.reduce((s, r) => s + irregularesDa(r, ctx).length, 0) + " escalação irregular marcada" }),
+    resultados.some(r => preEIsDa(r, ctx).length) ? el("span", { class: "pill info", text: resultados.reduce((s, r) => s + preEIsDa(r, ctx).length, 0) + " pré-EI marcada" }) : null,
+    resultados.some(r => r.times.some(t => t.reincidente)) ? el("span", { class: "pill wo", text: "🔁 " + resultados.reduce((s, r) => s + r.times.filter(t => t.reincidente).length, 0) + " reincidente de pré-EI" }) : null,
     el("span", { class: "pill warn", text: "🔍 " + resultados.reduce((s, r) => s + r.times.filter(t => t.reservaForte).length, 0) + " com reserva forte no banco" }),
     resultados.some(r => r.times.some(t => t.reservaVermelha)) ? el("span", { class: "pill wo", text: "🔴 " + resultados.reduce((s, r) => s + r.times.filter(t => t.reservaVermelha).length, 0) + " reserva de ataque forte (média, pontos e snap altos)" }) : null,
     b1, b2, b3, b4, fb, m4, mAuto));
@@ -4626,30 +4670,42 @@ function desenharTerca(resultados, ctx) {
     "Para a planilha use \"📊 Copiar linhas para a planilha\": ele copia Semana, Liga, Time, Tipo e GM de cada W.O. e de cada escalação irregular marcada; cole na aba Registro, na coluna Semana (A) da primeira linha vazia. " +
     "A \"💬 mensagem do grupo\" é só para o WhatsApp: na planilha ela é recusada, porque a coluna Semana só aceita número." }));
   for (const r of resultados) {
-    const wo = r.times.filter(t => t.wo), al = r.times.filter(t => t.alertas.length).sort((a, b) => ((b.grave ? 2 : 0) + (b.reservaVermelha ? 1 : 0)) - ((a.grave ? 2 : 0) + (a.reservaVermelha ? 1 : 0)));
+    const wo = r.times.filter(t => t.wo), al = r.times.filter(t => t.alertas.length).sort((a, b) => ((b.grave ? 2 : 0) + (b.reincidente ? 2 : 0) + (b.reservaVermelha ? 1 : 0)) - ((a.grave ? 2 : 0) + (a.reincidente ? 2 : 0) + (a.reservaVermelha ? 1 : 0)));
     const desc = r.times.filter(t => t.descartados && t.descartados.length);
     const fb2 = el("span", { class: "copied" });
     const bc = el("button", { class: "btn ghost", type: "button" }, "💬 Copiar mensagem");
-    bc.addEventListener("click", () => { copiar(mensagemWO(r, ctx), fb2); if (r.liga.grupo === "bfa") lancarAuto(ctx, linhasLancar([r], ctx), mAuto); });
+    bc.addEventListener("click", () => { copiar(mensagemWO(r, ctx), fb2); if (r.liga.grupo === "bfa") lancarAuto(ctx, linhasLancar([r], ctx).filter(l => l.tipo !== "Pré-EI"), mAuto); });
     const body = el("div", { class: "card-b" });
     if (r.erro) body.appendChild(el("div", { class: "status err", text: r.erro }));
     if (r.avisos && r.avisos.length) body.appendChild(el("div", { class: "status err", text: "Não identifiquei a franquia de: " + r.avisos.join(", ") + "." }));
     if (wo.length) { const ul = el("ul", { class: "lst" }); wo.forEach(t => ul.appendChild(el("li", { class: "wo" }, fraseWO(t, true, r.liga.min)))); body.appendChild(ul); }
     else if (!r.erro) body.appendChild(el("div", { class: "pill ok", text: "Nenhum W.O." }));
     if (al.length) {
-      body.appendChild(el("div", { class: "foot", text: "Para análise (só comissários): marque \"irregular\" em quem se enquadra; entra na mensagem de W.O. e no Registro" }));
+      body.appendChild(el("div", { class: "foot", text: "Para análise (só comissários): marque \"irregular\" em quem se enquadra (entra na mensagem de W.O. e no Registro) ou \"pré-EI\" num caso isolado: é só aviso, não pune nem vai para o grupo; se o mesmo jogador repetir na semana seguinte, o time aparece em vermelho como reincidente (🔁)" }));
       const ul2 = el("ul", { class: "lst" });
       al.forEach(t => {
         const marcada = irregularMarcada(ctx.semana, r.liga.id, t.franquia);
         const cb = el("input", { type: "checkbox", "aria-label": "Escalação irregular: " + t.franquia + " em " + r.liga.nome });
         cb.checked = marcada;
+        const pre = !marcada && preMarcada(ctx.semana, r.liga.id, t.franquia);
+        const cbP = el("input", { type: "checkbox", "aria-label": "Pré-escalação irregular (só aviso): " + t.franquia + " em " + r.liga.nome });
+        cbP.checked = pre;
+        const redesenhar = () => { ctx.woLancado = null; const y = window.scrollY; desenharTerca(resultados, ctx); window.scrollTo(0, y); };
         cb.addEventListener("change", () => {
-          marcarIrregular(ctx.semana, r.liga.id, t.franquia, cb.checked); ctx.woLancado = null;
-          const y = window.scrollY; desenharTerca(resultados, ctx); window.scrollTo(0, y);
+          marcarIrregular(ctx.semana, r.liga.id, t.franquia, cb.checked);
+          if (cb.checked) marcarPre(ctx.semana, r.liga.id, t.franquia, null);   // um ou outro
+          redesenhar();
         });
-        ul2.appendChild(el("li", { class: marcada || t.grave || t.reservaVermelha ? "wo" : t.reservaForte ? "warn" : "info" },
+        cbP.addEventListener("change", () => {
+          marcarPre(ctx.semana, r.liga.id, t.franquia, cbP.checked ? (t.envolvidos || []) : null);
+          if (cbP.checked) marcarIrregular(ctx.semana, r.liga.id, t.franquia, false);
+          redesenhar();
+        });
+        ul2.appendChild(el("li", { class: marcada || t.grave || t.reservaVermelha || t.reincidente ? "wo" : t.reservaForte || pre ? "warn" : "info" },
           el("label", { class: "marca" }, cb, el("span", { text: "irregular" })),
-          (t.reservaForte ? "🔍 " : "") + quemTerca(t, true) + ": " + emFrases(t.alertas) + (t.nEI ? " " + fraseNumEI(t.nEI, !marcada) : "")));
+          el("label", { class: "marca" }, cbP, el("span", { text: "pré-EI" })),
+          (t.reservaForte ? "🔍 " : "") + quemTerca(t, true) + ": " + emFrases(t.alertas) + (t.nEI ? " " + fraseNumEI(t.nEI, !marcada) : "") +
+          (pre ? " Marcado como pré-EI (só aviso): se " + juntarN((t.envolvidos || []).map(e => e.nome)) + " repetir na semana " + (ctx.semana + 1) + ", vira escalação irregular." : "")));
       });
       body.appendChild(ul2);
     }
@@ -4940,7 +4996,7 @@ async function rodarTerca(ligas, grupo, semana, btn, status) {
     const timesComJogo = new Set();
     if (Ssem) Object.entries(Ssem).forEach(([id, v]) => { const p = players[id]; if (p && p.team && v && ((v.tm_off_snp || 0) > 0 || (v.tm_def_snp || 0) > 0)) timesComJogo.add(p.team); });
     const entrouEmCampo = id => { const p = players[id]; if (!p || !p.team || !timesComJogo.has(p.team)) return true; return jogouNaSemana(Ssem, id, p, cal); };
-    const ctx = { semana, cal, players, statusDe, quando, flags, avisosSnap, reservas, fontes, trocados, Ssem, entrouEmCampo };
+    const ctx = { semana, cal, players, statusDe, quando, flags, avisosSnap, reservas, fontes, trocados, Ssem, entrouEmCampo, preAnt: preAnteriores(semana) };
     const resultados = []; let feitas = 0;
     await Promise.all(ligas.map(async (liga) => {
       try {
