@@ -323,7 +323,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 03/12/2026 a (terça: quem jogou conta; tank: time da semana e franchise)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 03/12/2026 b (terça: quem jogou conta; tank: time da semana e relacionado sem snap)</p>
 </div>
 
 <script>
@@ -1685,6 +1685,9 @@ async function rodarTank() {
           const slot = rp[i]; if (!slot || slot === "BN") return;
           const vazio = !sid || sid === "0", p = vazio ? null : PL[sid];
           if (!vazio && (!p || jogouNaSemana(S, sid, p, cal))) return;
+          // estava relacionado (a linha dele na semana tem os snaps do time) mas não entrou: o GM não tinha como saber, não é tank
+          // (ex.: Christian Harris, LB do ATL, S6). Quem ficou inativo (OUT, IR, fora da lista) não tem linha e segue contando.
+          if (!vazio && S[sid] && ((S[sid].tm_def_snp || 0) > 0 || (S[sid].tm_off_snp || 0) > 0)) return;
           const bye = !vazio && p.team && (cal[p.team] || "normal") === "bye";
           if (bye && liga32 && ehQbOuK(p)) return;   // liga de 32: QB e kicker de bye são inevitáveis
           if (!vazio) semJogo.add(sid);
@@ -1693,10 +1696,8 @@ async function rodarTank() {
           const cedo = id => (cal[(PL[id] || {}).team] || "normal") === "early";
           const perdeuW = perdeuAte(w, true);
           const fraco = b => !((pp[b] || 0) > 0) || !!(perdeuW && perdeuW(b));
-          // franchise que o time precisava para o mínimo de franchises: só conta se havia outro franchise no banco que jogou
-          const franqPreso = !vazio && sig && minimo && p.team === sig && tit.filter(i => PL[i] && PL[i].team === sig).length - 1 < minimo;
           const opc = banco.filter(b => !usados.has(b) && PL[b] && cabeNoSlot(PL[b], slot) && jogouNaSemana(S, b, PL[b], cal)
-              && (vazio || !cedo(b) || cedo(sid)) && (!franqPreso || PL[b].team === sig))
+              && (vazio || !cedo(b) || cedo(sid)))
             .sort((a, b) => (fraco(a) - fraco(b)) || ((pp[b] || 0) - (pp[a] || 0)));
           const quem = vazio ? "SPOT VAZIO (" + (SLOT_NOME[slot] || slot) + ")" : nomeDe(p) + (bye ? " ESTAVA DE BYE" : " NÃO JOGOU");
           const pos = p ? [p.position, p.team].filter(Boolean).join(" · ") : "";
@@ -1706,7 +1707,7 @@ async function rodarTank() {
           if (!mostra) return;
           if (opc.length) t.antes.push({ w, txt: "S" + w + ": " + quemPT + " · NO BANCO JOGOU " + nomePosTime(PL[opc[0]]) + (fraco(opc[0]) ? "" : " · FEZ " + num(pp[opc[0]] || 0) + " PTS · " + txtMedia(opc[0], w)), tipo: "wo", forte: true });
           else if (vazio) t.antes.push({ w, txt: "S" + w + ": " + quem + " · SEM OPÇÃO NO BANCO", tipo: "warn" });
-          else if (semJogoAntes.has(sid) && !franqPreso) t.antes.push({ w, txt: "S" + w + ": " + nomeDe(p) + " FICOU SEM JOGAR DE NOVO E SEGUIU TITULAR · SEM OPÇÃO NO BANCO", pos, tipo: "warn" });
+          else if (semJogoAntes.has(sid)) t.antes.push({ w, txt: "S" + w + ": " + nomeDe(p) + " FICOU SEM JOGAR DE NOVO E SEGUIU TITULAR · SEM OPÇÃO NO BANCO", pos, tipo: "warn" });
         });
         semJogoAntes = semJogo;
         if (mostra && w > 1) {
