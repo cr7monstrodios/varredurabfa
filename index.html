@@ -4203,7 +4203,7 @@ function textoDefesas(res) {
 // Histórico do Registro da planilha (semana, liga, time, tipo e, se for o caso, "GM trocado"; sem os anulados). Linha sem semana = migrada da planilha antiga, conta como anterior.
 // Troca de GM (regra): as escalações irregulares do GM anterior deixam de valer e os W.O. dele contam como 1 só.
 // REGISTRO_INICIO
-const REGISTRO_WO_EI = { em: "24/11/2026", linhas: [
+const REGISTRO_WO_EI = { em: "03/12/2026", linhas: [
   [null, "BFA Franchise", "Buccaneers", "WO"],
   [null, "BFA Franchise", "Panthers", "Escalação irregular"],
   [null, "BFA Sloucos", "Commanders", "WO"],
@@ -4283,7 +4283,9 @@ const REGISTRO_WO_EI = { em: "24/11/2026", linhas: [
   [11, "BFA John Randle", "Patriots", "Escalação irregular"],
   [11, "BFA BGL", "Chargers", "WO"],
   [11, "BFA BGL", "Ravens", "Escalação irregular"],
-  [11, "BFA BGL", "Falcons", "Escalação irregular"]
+  [11, "BFA BGL", "Falcons", "Escalação irregular"],
+  [12, "BFA Indiana Jones", "Packers", "Escalação irregular"],
+  [12, "BFA Fab One", "Steelers", "Escalação irregular"]
 ] };
 // REGISTRO_FIM
 const normReg = x => String(x || "").trim().toLowerCase().replace(/\s+/g, " ");
