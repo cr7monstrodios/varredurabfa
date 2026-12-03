@@ -323,7 +323,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 01/12/2026 c (terça: pré-escalação irregular e reincidência)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 03/12/2026 a (terça: quem jogou conta; tank: time da semana e franchise)</p>
 </div>
 
 <script>
@@ -1636,7 +1636,18 @@ async function rodarTank() {
       }
       return EMP[w].has(rid);
     };
-    const folgaDe = (tit, sig, conta) => sig && minimo ? Math.max(0, tit.filter(i => players[i] && players[i].team === sig && conta(i)).length - minimo) : Infinity;
+    const folgaDe = (tit, sig, conta, PL = players) => sig && minimo ? Math.max(0, tit.filter(i => PL[i] && PL[i].team === sig && conta(i)).length - minimo) : Infinity;
+    // time de cada jogador em cada semana: quem foi cortado ou trocado depois conta pelo time que tinha naquela semana
+    // (ex.: Christian Harris, LB do ATL até 24/11, franchise do Falcons na Salary CAP). Semana sem linha dele: o time da semana mais próxima.
+    status("Lendo o time de cada jogador nas semanas…");
+    const HIST = {};
+    await Promise.all(proc.map(async w => { try { (await lerRodada(temporada, w)).forEach(x => { if (x && x.player_id && x.team) (HIST[x.player_id] = HIST[x.player_id] || {})[w] = x.team; }); } catch (e) {} }));
+    const timeNaSemana = (id, w) => { const h = HIST[id]; if (!h) return null; if (h[w]) return h[w];
+      for (let k = w - 1; k >= 1; k--) if (h[k]) return h[k]; for (let k = w + 1; k <= 18; k++) if (h[k]) return h[k]; return null; };
+    const PLW = {};
+    const playersNaSemana = w => { if (PLW[w]) return PLW[w]; const pw = Object.assign({}, players0);
+      for (const pid in HIST) { const p = players0[pid]; const t = p && timeNaSemana(pid, w); if (t && t !== p.team) pw[pid] = Object.assign({}, p, { team: t }); }
+      return (PLW[w] = pw); };
     const times = rosters.map(r => {
       const u = byUser[r.owner_id] || {}, s = r.settings || {};
       const fq = fr[r.roster_id] || null, sig = fq ? ABBR[fq] : null;
@@ -1663,6 +1674,7 @@ async function rodarTank() {
       for (const w of proc) {
         const mostra = feitas.includes(w);   // semana anterior lida só para "ficou sem jogar de novo"
         const mt = doTime(MT[w - 1], r), S = STATS[w], cal = calendarioDaSemana(w);
+        const PL = playersNaSemana(w);   // time de cada um naquela semana
         if (!mt || !S) { semJogoAntes = new Set(); continue; }
         if (emEmpate(w, cal, r.roster_id)) { semJogoAntes = new Set(); continue; }   // franquia de bye (dele ou do adversário) = empate nesta liga
         const tit = mt.starters, pp = mt.players_points || {};
@@ -1671,18 +1683,20 @@ async function rodarTank() {
         const semJogo = new Set(), usados = new Set();
         tit.forEach((sid, i) => {
           const slot = rp[i]; if (!slot || slot === "BN") return;
-          const vazio = !sid || sid === "0", p = vazio ? null : players[sid];
+          const vazio = !sid || sid === "0", p = vazio ? null : PL[sid];
           if (!vazio && (!p || jogouNaSemana(S, sid, p, cal))) return;
           const bye = !vazio && p.team && (cal[p.team] || "normal") === "bye";
           if (bye && liga32 && ehQbOuK(p)) return;   // liga de 32: QB e kicker de bye são inevitáveis
           if (!vazio) semJogo.add(sid);
           // opção: cabe na vaga e jogou; jogo antecipado (quinta) não conta para titular de domingo, que pode ter caído depois.
           // Primeiro quem pontuou e não perdeu snap; quem perdeu snap sem lesão ou zerou ainda serve para a vaga não ficar sem ninguém (só o nome)
-          const cedo = id => (cal[(players[id] || {}).team] || "normal") === "early";
+          const cedo = id => (cal[(PL[id] || {}).team] || "normal") === "early";
           const perdeuW = perdeuAte(w, true);
           const fraco = b => !((pp[b] || 0) > 0) || !!(perdeuW && perdeuW(b));
-          const opc = banco.filter(b => !usados.has(b) && players[b] && cabeNoSlot(players[b], slot) && jogouNaSemana(S, b, players[b], cal)
-              && (vazio || !cedo(b) || cedo(sid)))
+          // franchise que o time precisava para o mínimo de franchises: só conta se havia outro franchise no banco que jogou
+          const franqPreso = !vazio && sig && minimo && p.team === sig && tit.filter(i => PL[i] && PL[i].team === sig).length - 1 < minimo;
+          const opc = banco.filter(b => !usados.has(b) && PL[b] && cabeNoSlot(PL[b], slot) && jogouNaSemana(S, b, PL[b], cal)
+              && (vazio || !cedo(b) || cedo(sid)) && (!franqPreso || PL[b].team === sig))
             .sort((a, b) => (fraco(a) - fraco(b)) || ((pp[b] || 0) - (pp[a] || 0)));
           const quem = vazio ? "SPOT VAZIO (" + (SLOT_NOME[slot] || slot) + ")" : nomeDe(p) + (bye ? " ESTAVA DE BYE" : " NÃO JOGOU");
           const pos = p ? [p.position, p.team].filter(Boolean).join(" · ") : "";
@@ -1690,14 +1704,14 @@ async function rodarTank() {
           const quemPT = vazio ? quem : nomePosTime(p) + (bye ? " ESTAVA DE BYE" : " NÃO JOGOU");
           if (opc.length) usados.add(opc[0]);
           if (!mostra) return;
-          if (opc.length) t.antes.push({ w, txt: "S" + w + ": " + quemPT + " · NO BANCO JOGOU " + nomePosTime(players[opc[0]]) + (fraco(opc[0]) ? "" : " · FEZ " + num(pp[opc[0]] || 0) + " PTS · " + txtMedia(opc[0], w)), tipo: "wo", forte: true });
+          if (opc.length) t.antes.push({ w, txt: "S" + w + ": " + quemPT + " · NO BANCO JOGOU " + nomePosTime(PL[opc[0]]) + (fraco(opc[0]) ? "" : " · FEZ " + num(pp[opc[0]] || 0) + " PTS · " + txtMedia(opc[0], w)), tipo: "wo", forte: true });
           else if (vazio) t.antes.push({ w, txt: "S" + w + ": " + quem + " · SEM OPÇÃO NO BANCO", tipo: "warn" });
-          else if (semJogoAntes.has(sid)) t.antes.push({ w, txt: "S" + w + ": " + nomeDe(p) + " FICOU SEM JOGAR DE NOVO E SEGUIU TITULAR · SEM OPÇÃO NO BANCO", pos, tipo: "warn" });
+          else if (semJogoAntes.has(sid) && !franqPreso) t.antes.push({ w, txt: "S" + w + ": " + nomeDe(p) + " FICOU SEM JOGAR DE NOVO E SEGUIU TITULAR · SEM OPÇÃO NO BANCO", pos, tipo: "warn" });
         });
         semJogoAntes = semJogo;
         if (mostra && w > 1) {
-          const ctxW = { players, cal, statusDe: i => jogouNaSemana(S, i, players[i], cal) ? null : "NA", liga32, formacao, proj: projDe(w), snap: snapAte(w), perdeuSnap: perdeuAte(w, true), ...margens };
-          const folga = folgaDe(tit, sig, i => jogouNaSemana(S, i, players[i], cal));
+          const ctxW = { players: PL, cal, statusDe: i => jogouNaSemana(S, i, PL[i], cal) ? null : "NA", liga32, formacao, proj: projDe(w), snap: snapAte(w), perdeuSnap: perdeuAte(w, true), ...margens };
+          const folga = folgaDe(tit, sig, i => jogouNaSemana(S, i, PL[i], cal), PL);
           const rs = sugestoesBanco({ players: [...tit, ...banco], reserve: [], taxi: [] }, tit, ctxW, mediasAte(w), () => true, sig, folga, rp);
           // quanto o reserva fez naquela semana (e o titular que ficou no lugar dele)
           if (rs.length) reservasW.push({ w, txt: rs[0].txt + " · NA SEMANA O RESERVA FEZ " + num(pp[rs[0].id] || 0) + (rs[0].tit ? " E O TITULAR " + num(pp[rs[0].tit] || 0) : "") });
@@ -4329,7 +4343,7 @@ function avaliarTerca(liga, dados, ctx) {
     const pts = id => { const v = (m.players_points || {})[id]; return v == null ? null : v; };
     const foraBanco = new Set([...titulares, ...(r.reserve || []), ...(r.taxi || [])]);
     const banco = [...new Set(m.players || r.players || [])].filter(id => id && id !== "0" && !foraBanco.has(id));
-    const aptoNaVarredura = id => { const p = ctx.players[id]; if (!p || !p.team || (ctx.cal[p.team] || "normal") === "bye") return false; const s = ctx.statusDe(id, p); return !s || s === "Questionable"; };
+    const aptoNaVarredura = id => { const p = ctx.players[id]; if (!p || !p.team || (ctx.cal[p.team] || "normal") === "bye") return false; const s = (ctx.statusVarredura || ctx.statusDe)(id, p); return !s || s === "Questionable"; };
     // e entrou em campo (snaps): quem estava Q na varredura e ficou inativo no jogo (ex.: Denzel Boston, S12) não era opção
     const entrou = id => !ctx.entrouEmCampo || ctx.entrouEmCampo(id);
     const aptoBanco = id => aptoNaVarredura(id) && entrou(id);
@@ -4520,6 +4534,7 @@ function marcarPre(semana, ligaId, franquia, envolvidos) {
   if (envolvidos) l[franquia] = envolvidos.map(e => ({ id: e.id, nome: e.nome, papel: e.papel })); else delete l[franquia];
   m[ligaId] = l; armazenar.set(chavePre(semana), m);
 }
+// (o pré-EI nunca entra na mensagem do grupo: o GM cuida do próprio time; se repetir, vira escalação irregular)
 const preEIsDa = (res, ctx) => res.times.filter(t => t.alertas && t.alertas.length && preMarcada(ctx.semana, res.liga.id, t.franquia) && !irregularMarcada(ctx.semana, res.liga.id, t.franquia));
 // pré-EIs da semana anterior: marcados neste aparelho e os lançados no Registro (histórico do site)
 function preAnteriores(semana) {
@@ -4568,7 +4583,7 @@ function linhasLancar(resultados, ctx) {
     out.push({ liga: r.liga.nome, time: t.franquia, tipo: "Escalação irregular", gm: t.gm, detalhe: t.curtos && t.curtos.length ? t.curtos.join("; ") : emFrases(t.alertas) });
   if (ctx) for (const r of resultados) for (const t of preEIsDa(r, ctx))
     out.push({ liga: r.liga.nome, time: t.franquia, tipo: "Pré-EI", gm: t.gm, detalhe: (t.curtos && t.curtos.length ? t.curtos.join("; ") : emFrases(t.alertas)) +
-      " · pré-EI (só aviso): " + juntarN((t.envolvidos || []).map(e => e.nome + (e.papel === "banco" ? " no banco" : " escalado sem jogar"))) });
+      " · pré-EI (só comissários, não vai para o grupo): " + juntarN((t.envolvidos || []).map(e => e.nome + (e.papel === "banco" ? " no banco" : " escalado sem jogar"))) });
   return out;
 }
 function rotuloLancar(linhas) {
@@ -4681,7 +4696,7 @@ function desenharTerca(resultados, ctx) {
     if (wo.length) { const ul = el("ul", { class: "lst" }); wo.forEach(t => ul.appendChild(el("li", { class: "wo" }, fraseWO(t, true, r.liga.min)))); body.appendChild(ul); }
     else if (!r.erro) body.appendChild(el("div", { class: "pill ok", text: "Nenhum W.O." }));
     if (al.length) {
-      body.appendChild(el("div", { class: "foot", text: "Para análise (só comissários): marque \"irregular\" em quem se enquadra (entra na mensagem de W.O. e no Registro) ou \"pré-EI\" num caso isolado: é só aviso, não pune nem vai para o grupo; se o mesmo jogador repetir na semana seguinte, o time aparece em vermelho como reincidente (🔁)" }));
+      body.appendChild(el("div", { class: "foot", text: "Para análise (só comissários): marque \"irregular\" em quem se enquadra (entra na mensagem de W.O. e no Registro) ou \"pré-EI\" num caso isolado: fica só entre os comissários (não pune e não vai para o grupo); se o mesmo jogador repetir na semana seguinte, o time aparece em vermelho como reincidente (🔁)" }));
       const ul2 = el("ul", { class: "lst" });
       al.forEach(t => {
         const marcada = irregularMarcada(ctx.semana, r.liga.id, t.franquia);
@@ -4705,7 +4720,7 @@ function desenharTerca(resultados, ctx) {
           el("label", { class: "marca" }, cb, el("span", { text: "irregular" })),
           el("label", { class: "marca" }, cbP, el("span", { text: "pré-EI" })),
           (t.reservaForte ? "🔍 " : "") + quemTerca(t, true) + ": " + emFrases(t.alertas) + (t.nEI ? " " + fraseNumEI(t.nEI, !marcada) : "") +
-          (pre ? " Marcado como pré-EI (só aviso): se " + juntarN((t.envolvidos || []).map(e => e.nome)) + " repetir na semana " + (ctx.semana + 1) + ", vira escalação irregular." : "")));
+          (pre ? " Pré-EI (só para os comissários, não vai para o grupo): se " + juntarN((t.envolvidos || []).map(e => e.nome)) + " repetir na semana " + (ctx.semana + 1) + ", vira escalação irregular." : "")));
       });
       body.appendChild(ul2);
     }
@@ -4969,7 +4984,11 @@ async function rodarTerca(ligas, grupo, semana, btn, status) {
     const sE = oE.snap, sD = oD.snap;
     const onde = urlPlanilha() ? "(nem na planilha nem neste aparelho)" : "neste aparelho";
     const cal = st.cal;
-    const statusDe = (id, p) => { const ant = p && p.team && (cal[p.team] || "normal") === "early"; const snap = ant ? sE : sD; return snap ? (snap.s[id] || null) : ((p && p.injury_status) || null); };
+    const statusVarredura = (id, p) => { const ant = p && p.team && (cal[p.team] || "normal") === "early"; const snap = ant ? sE : sD; return snap ? (snap.s[id] || null) : ((p && p.injury_status) || null); };
+    // titular que entrou em campo na rodada (snaps) jogou, seja qual for o status na varredura (ex.: Michael Pittman Jr., IR na varredura
+    // antecipada de quarta, ativado e jogou na sexta). Para o reserva do banco vale o status da varredura (o GM não tinha como saber).
+    let jogouNaRodada = () => false;
+    const statusDe = (id, p) => jogouNaRodada(id, p) ? null : statusVarredura(id, p);
     const avisosSnap = [];
     if (oD.erro || oE.erro) avisosSnap.push("Não consegui ler a planilha (" + (oD.erro || oE.erro) + "): usei o que está guardado neste aparelho.");
     if (!sD) avisosSnap.push("Não há varredura oficial de sábado da semana " + semana + " guardada " + onde + ": para os jogos de domingo e segunda foi usado o status atual dos jogadores.");
@@ -4991,12 +5010,13 @@ async function rodarTerca(ligas, grupo, semana, btn, status) {
     else if (erroTimes) avisosSnap.push("Não consegui ler o time de cada jogador na rodada (" + erroTimes + ")" + (usar ? ": usei o time guardado na varredura oficial." : ": usei o time atual, então quem foi trocado depois da rodada pode contar errado."));
     if (usar && !(timesR && !semJogos)) fontes.push("time de cada jogador: o da varredura oficial");
     const Ssem = await statsDaSemana(temporadaAtual(), semana).catch(() => null);   // quem jogou na rodada (QB livre na waiver)
+    if (Ssem && Object.keys(Ssem).length) jogouNaRodada = (id, p) => !!(p && !posDe(p).includes("DEF") && jogouNaSemana(Ssem, id, p, cal));
     // quem entrou em campo na rodada (snaps): reserva que estava Q na varredura e ficou inativo no dia do jogo não era opção de verdade.
     // Time cujo jogo ainda não tem estatística (ex.: conferência antes do jogo de segunda) fica pelo status da varredura, como antes.
     const timesComJogo = new Set();
     if (Ssem) Object.entries(Ssem).forEach(([id, v]) => { const p = players[id]; if (p && p.team && v && ((v.tm_off_snp || 0) > 0 || (v.tm_def_snp || 0) > 0)) timesComJogo.add(p.team); });
     const entrouEmCampo = id => { const p = players[id]; if (!p || !p.team || !timesComJogo.has(p.team)) return true; return jogouNaSemana(Ssem, id, p, cal); };
-    const ctx = { semana, cal, players, statusDe, quando, flags, avisosSnap, reservas, fontes, trocados, Ssem, entrouEmCampo, preAnt: preAnteriores(semana) };
+    const ctx = { semana, cal, players, statusDe, statusVarredura, quando, flags, avisosSnap, reservas, fontes, trocados, Ssem, entrouEmCampo, preAnt: preAnteriores(semana) };
     const resultados = []; let feitas = 0;
     await Promise.all(ligas.map(async (liga) => {
       try {
