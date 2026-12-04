@@ -187,8 +187,8 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
 .rel-doc td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .rel-doc tbody tr:last-child td { border-bottom: 0; }
 .rel-doc tr.ap td { background: rgba(255, 201, 92, .07); }
-.rel-doc tr.ap td.liga { box-shadow: inset 4px 0 0 #e6b84a; }
-.rel-doc td.liga { min-width: 170px; }
+.rel-doc tr.ap td.liga { border-left: 4px solid #e6b84a; padding-left: 8px; }
+.rel-doc td.liga { min-width: 170px; padding-left: 12px; }
 .rel-nome { font-weight: 600; font-size: 13.5px; line-height: 1.25; }
 .rel-fmt { color: var(--muted); font-size: 11px; margin-top: 1px; }
 .rel-doc td.rec { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -391,7 +391,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 03/12/2026 c (modo noite; abas Anti-tank e Relatório; senha ao abrir)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 03/12/2026 d (modo noite; abas Anti-tank e Relatório; senha ao abrir)</p>
 </div>
 
 <script>
@@ -5316,7 +5316,7 @@ async function relatorioDaLiga(lg, uid, anos, rodadas) {
   if (!guilhotina && tipo === 0) fmt = "redraft · " + fmt;
   if (!guilhotina && mediana) fmt += " · com mediana";
   if (!guilhotina && inicioPo !== 15) fmt += " · playoffs na S" + inicioPo;
-  const base = { id, nome: lg.name, ap: APOSTA.has(id), semPicks, fmt, rec: "—", picks: {} };
+  const base = { id, nome: String(lg.name || "").replace(/\s+/g, " ").trim(), ap: APOSTA.has(id), semPicks, fmt, rec: "—", picks: {} };
   if (!meu) return Object.assign(base, { st: "pre", seed: 99, gap: 0, det: "não achei o time do usuário nesta liga" });
   // picks: a própria (se não foi cedida) mais as recebidas
   if (!semPicks && anos.length && rodadas.length) {
@@ -5463,17 +5463,20 @@ function docRel(R) {
   d.appendChild(notaRel(R));
   return d;
 }
-// imagens para o WhatsApp: a 1ª leva o resumo; cada uma com até ~18 linhas (seção grande continua na próxima)
+// imagens para o WhatsApp: a 1ª leva o resumo (até ~12 linhas), as outras até ~18; seção que passa por pouco (até 4 linhas) fica inteira,
+// seção grande continua na próxima imagem, e não começa seção no pé de uma imagem quase cheia
 function paginasRel(R) {
-  const pags = [[]]; let livre = 12;
+  const CAP1 = 12, CAP = 18, FOLGA = 4;
+  const pags = [[]]; let livre = CAP1;
   secoesRel(R).forEach(s => {
     let i = 0;
     while (i < s.itens.length) {
-      if (livre < 4 && pags[pags.length - 1].length) { pags.push([]); livre = 18; }
-      const n = Math.min(livre, s.itens.length - i);
-      pags[pags.length - 1].push({ titulo: i ? s.titulo + " (continuação)" : s.titulo, itens: s.itens.slice(i, i + n), total: s.itens.length });
+      const resto = s.itens.length - i, atual = pags[pags.length - 1];
+      if (atual.length && (livre < 4 || (resto > livre + FOLGA && livre < 8))) { pags.push([]); livre = CAP; continue; }
+      const n = resto <= livre + FOLGA ? resto : livre;
+      atual.push({ titulo: i ? s.titulo + " (continuação)" : s.titulo, itens: s.itens.slice(i, i + n), total: s.itens.length });
       i += n; livre -= n + 1;
-      if (i < s.itens.length) { pags.push([]); livre = 18; }
+      if (i < s.itens.length) { pags.push([]); livre = CAP; }
     }
   });
   return pags.filter(p => p.length);
