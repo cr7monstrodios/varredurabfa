@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Varredura BFA</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1d6b45">
+<meta name="theme-color" content="#07090c">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,36 +17,26 @@
 <style>
 /* Layout: uma coluna (cabeçalho, controles, resultados por liga), largura máx. 860px, pensada para celular */
 :root {
-  --bg: #f3f5f2;
-  --surface: #ffffff;
-  --ink: #17211b;
-  --muted: #5c6b62;
-  --line: #d9e0db;
-  --turf: #1d6b45;
-  --turf-soft: #e3f1e9;
-  --wo: #b42318;
-  --wo-soft: #fdecea;
-  --warn: #9a5b00;
-  --warn-soft: #fff3dc;
-  --ok: #1d6b45;
-  --chip: #eef2ef;
-  --info: #2c5a8a;
-  --info-soft: #e7eff8;
+  /* modo noite: preto com azul claro */
+  --bg: #07090c;
+  --surface: #10151b;
+  --ink: #e6eef5;
+  --muted: #94a3b2;
+  --line: #233140;
+  --turf: #7cc8f8;
+  --turf-soft: #0f2536;
+  --on-turf: #04111a;
+  --wo: #ff8a80;
+  --wo-soft: #3a1714;
+  --warn: #ffc55c;
+  --warn-soft: #3a2a0c;
+  --ok: #7cc8f8;
+  --chip: #18212b;
+  --info: #b3b8ff;
+  --info-soft: #1b1f3f;
   --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --body: "Barlow", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1612; --surface: #17211b; --ink: #e8efe9; --muted: #9aaba1; --line: #2a3a31;
-    --turf: #4fbf86; --turf-soft: #183326; --wo: #ff8a80; --wo-soft: #3a1714; --warn: #ffc55c; --warn-soft: #3a2a0c;
-    --ok: #4fbf86; --chip: #22302a; --info: #8db8ea; --info-soft: #172739; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1612; --surface: #17211b; --ink: #e8efe9; --muted: #9aaba1; --line: #2a3a31;
-  --turf: #4fbf86; --turf-soft: #183326; --wo: #ff8a80; --wo-soft: #3a1714; --warn: #ffc55c; --warn-soft: #3a2a0c;
-  --ok: #4fbf86; --chip: #22302a; --info: #8db8ea; --info-soft: #172739; color-scheme: dark;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -55,7 +45,7 @@ body { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--body); }
 .wrap { max-width: 860px; margin: 0 auto; padding-block: 18px 48px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.mono { width: 44px; height: 44px; border-radius: 10px; background: var(--turf); color: #fff; display: grid; place-items: center;
+.mono { width: 44px; height: 44px; border-radius: 10px; background: var(--turf); color: var(--on-turf); display: grid; place-items: center;
   font: 700 18px/1 var(--display); letter-spacing: .04em; flex: none; }
 h1 { font: 700 30px/1 var(--display); margin: 0; letter-spacing: .01em; text-transform: uppercase; }
 .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
@@ -66,14 +56,14 @@ input[type=number] { width: 84px; padding: 8px 10px; border: 1px solid var(--lin
   font: 600 16px var(--body); font-variant-numeric: tabular-nums; }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
 .seg button { border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); padding: 9px 12px; font: 600 14px var(--body); cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--turf); color: #fff; border-color: var(--turf); }
+.seg button[aria-pressed="true"] { background: var(--turf); color: var(--on-turf); border-color: var(--turf); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { border: 1px solid var(--line); background: var(--chip); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 500 13px var(--body); cursor: pointer; }
 .chip[data-on="false"] { opacity: .45; text-decoration: line-through; }
 .chip.team[data-state="early"] { background: var(--warn-soft); border-color: var(--warn); }
 .chip.team[data-state="bye"] { background: var(--turf-soft); border-color: var(--turf); }
 .btn { border: 0; border-radius: 10px; padding: 12px 18px; font: 700 16px var(--display); letter-spacing: .05em; text-transform: uppercase; cursor: pointer;
-  background: var(--turf); color: #fff; }
+  background: var(--turf); color: var(--on-turf); }
 .btn:disabled { opacity: .55; cursor: progress; }
 .btn.ghost { background: transparent; color: var(--turf); border: 1px solid var(--turf); padding: 8px 12px; font-size: 14px; }
 button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; }
@@ -116,7 +106,7 @@ td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .abas button { flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px;
   padding: 8px 12px; font: 700 15px var(--display); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
-.abas button[aria-selected="true"] { background: var(--turf); color: #fff; border-color: var(--turf); }
+.abas button[aria-selected="true"] { background: var(--turf); color: var(--on-turf); border-color: var(--turf); }
 .abas a.planilha { flex: none; border: 1px solid var(--turf); color: var(--turf); background: transparent; border-radius: 10px; padding: 8px 12px;
   font: 700 15px var(--display); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
 #box-banco select, .op select { font: inherit; padding: 1px 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
@@ -147,7 +137,7 @@ td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ftab tr.sobra:first-of-type td, .ftab tr:not(.sobra) + tr.sobra td { border-top: 1px dashed var(--line); }
 .ftab .cod { color: var(--muted); font-size: 11px; }
 .abas button.chave { font-size: 13px; padding: 6px 10px; border-style: dashed; color: var(--muted); }
-.abas button.chave[aria-selected="true"] { color: #fff; border-style: solid; }
+.abas button.chave[aria-selected="true"] { color: var(--on-turf); border-style: solid; }
 .navliga { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 5; }
 .navliga button { flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 11px;
   font: 600 13px var(--body); cursor: pointer; white-space: nowrap; }
@@ -172,6 +162,64 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
 .msg { white-space: pre-wrap; overflow-wrap: anywhere; font: 13.5px/1.45 var(--body); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 6px 0 0; }
 .msgliga { margin-top: 10px; }
 .msgliga-h { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .03em; }
+/* relatório (panorama dos times): o mesmo visual na tela, nas imagens e no PDF */
+.rel-acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 10px; }
+.rel-doc { background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 10px; }
+.rel-cab { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 12px; }
+.rel-tit { font: 700 26px/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.rel-tit b { color: var(--turf); }
+.rel-meta { color: var(--muted); font-size: 13px; }
+.rel-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+.rel-card { border-radius: 12px; padding: 9px 11px; background: var(--surface); border: 1px solid var(--line); }
+.rel-card b { display: block; font: 700 32px/1 var(--display); }
+.rel-card span { color: var(--muted); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.rel-card.clas b { color: var(--turf); } .rel-card.dentro b { color: var(--info); } .rel-card.fora b { color: var(--warn); } .rel-card.elim b { color: var(--wo); }
+.rel-linha { margin: 6px 0; font-size: 13px; color: var(--muted); }
+.rel-linha b { color: var(--ink); }
+.rel-linha.ouro { background: #261e07; border: 1px solid #5c4a12; border-radius: 10px; padding: 7px 10px; color: #f3d27a; }
+.rel-linha.ouro b { color: #ffe7a3; }
+.rel-sec { font: 700 18px/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; margin: 16px 0 8px; display: flex; align-items: center; gap: 8px; }
+.rel-sec .n { font: 700 12px var(--body); background: var(--chip); color: var(--muted); border-radius: 999px; padding: 2px 8px; }
+.rel-tab { overflow-x: auto; }
+.rel-doc table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 0; font-size: 13px; }
+.rel-doc th { font: 700 10.5px var(--body); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 7px 8px; background: var(--chip); border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.rel-doc th.l { text-align: left; }
+.rel-doc td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.rel-doc tbody tr:last-child td { border-bottom: 0; }
+.rel-doc tr.ap td { background: rgba(255, 201, 92, .07); }
+.rel-doc tr.ap td.liga { box-shadow: inset 4px 0 0 #e6b84a; }
+.rel-doc td.liga { min-width: 170px; }
+.rel-nome { font-weight: 600; font-size: 13.5px; line-height: 1.25; }
+.rel-fmt { color: var(--muted); font-size: 11px; margin-top: 1px; }
+.rel-doc td.rec { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rel-b { display: inline-block; font: 700 10.5px var(--body); letter-spacing: .05em; border-radius: 6px; padding: 3px 7px; white-space: nowrap; }
+.rel-b.clas { background: var(--turf); color: var(--on-turf); }
+.rel-b.dentro { background: var(--info-soft); color: var(--info); }
+.rel-b.vivo { background: var(--turf-soft); color: var(--turf); }
+.rel-b.fora { background: var(--warn-soft); color: var(--warn); }
+.rel-b.elim { background: var(--wo-soft); color: var(--wo); }
+.rel-b.pre { background: var(--chip); color: var(--muted); }
+.rel-det { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.rel-doc td.pk { text-align: center; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; width: 46px; }
+.rel-doc td.pk.zero { color: var(--wo); } .rel-doc td.pk.mais { color: var(--turf); } .rel-doc td.pk.na { color: var(--muted); opacity: .55; font-weight: 500; }
+.rel-nota { margin-top: 12px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.rel-pag { position: absolute; left: -100000px; top: 0; width: 900px; }
+.rel-pag .rel-doc { margin: 0; border: 0; border-radius: 0; padding: 24px; }
+.rel-pag .rel-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rel-imgs { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0; margin-top: 8px; }
+.rel-imgs img { height: 220px; border: 1px solid var(--line); border-radius: 8px; display: block; }
+@media (max-width: 600px) { .rel-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rel-doc { padding: 12px; } }
+@media print {
+  @page { margin: 10mm; }
+  html, body { background: var(--bg) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.imprimir-rel .wrap { max-width: none; padding: 0; }
+  body.imprimir-rel .wrap > :not(#resultado), body.imprimir-rel #resultado > :not(.rel-doc) { display: none !important; }
+  body.imprimir-rel .rel-doc { border: 0; margin: 0; padding: 0; }
+  body.imprimir-rel .rel-tab { overflow: visible; }
+  body.imprimir-rel .rel-doc tr { break-inside: avoid; }
+  body.imprimir-rel .rel-sec { break-after: avoid; }
+  body.imprimir-rel .rel-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 @media (prefers-reduced-motion: no-preference) { .card { animation: in .25s ease both; } @keyframes in { from { transform: translateY(4px); opacity: .6; } } }
 </style>
 </head>
@@ -233,8 +281,9 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
       <div id="planilhaMsg" class="hint">Com a planilha anexada, as posições perdidas de cada time vêm da coluna "Posições perdidas" da aba de cada liga. Sem ela, digite na tabela. Regra: anti-tank da regra 6 e punições da regra 6.1.</div>
     </div>
     <div id="painel-senha" class="meus" hidden>
-      <div class="hint">Área dos comissários. Digite a senha (fica guardada neste aparelho).</div>
-      <div class="toolbar"><input id="senha" type="password" autocomplete="current-password" aria-label="Senha dos comissários" class="txt"><button id="entrar" class="btn" type="button">Entrar</button></div>
+      <div class="hint">Área dos comissários. Digite a senha para entrar. Ela fica guardada neste aparelho; numa aba anônima o site pede de novo toda vez que abrir.</div>
+      <div class="toolbar"><input id="senha" type="password" autocomplete="current-password" aria-label="Senha dos comissários" class="txt"><button id="entrar" class="btn" type="button">Entrar</button>
+        <button id="semEntrar" class="btn ghost" type="button">Seguir sem entrar (Meus times)</button></div>
       <div id="senhaMsg" class="status err" role="status"></div>
     </div>
     <div id="painel-meus" class="meus" hidden>
@@ -260,7 +309,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
         No ataque, igual ao tank, só aponta se o reserva também estiver projetado acima do titular nesta semana (projeção do Sleeper na pontuação da liga) e não aponta quem perdeu snap sem lesão (2 jogos seguidos abaixo de 50% e bem abaixo do que jogava antes, como um TE reserva com o titular de volta).
         Na defesa, o reserva também precisa ter jogado pelo menos
         <select id="pSnapDef" aria-label="Snap mínimo do reserva na defesa"><option value="0">0</option><option value="40">40</option><option value="50" selected>50</option><option value="60">60</option><option value="70">70</option></select>%
-        dos snaps, em média, nos últimos 4 jogos do time (jogo em que não entrou conta 0): reserva de média alta que só entrou em um ou outro jogo não aparece. Vale também para o tank.
+        dos snaps, em média, nos últimos 4 jogos do time (jogo em que não entrou conta 0): reserva de média alta que só entrou em um ou outro jogo não aparece.
         Nas ligas com formação defensiva (Sonserina, Lufa Lufa, FCL, NFL Full e Lions NFC/AFC), o reserva de defesa só aparece se tiver a mesma posição do FBB do titular (DE por DE, S por S; híbrido vale as duas), em todas as abas</span></label>
       <label class="op"><input id="pWaiver" type="checkbox" checked> <span>Garimpar a waiver (até 6 livres por liga; nas ligas de cap, só se o elenco tiver vaga). No resultado dá para trocar entre
         os melhores da <b>última semana</b>, a melhor média da <b>temporada</b> e quem está com o <b>snap subindo</b> (pelo menos
@@ -272,20 +321,6 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
         <button id="rodarPessoal" class="btn" type="button">Revisar meus times</button>
         <span id="statusPessoal" class="status" role="status" aria-live="polite"></span>
       </div>
-      <details id="tankBox" class="cal" style="margin-top:12px">
-        <summary>🕵️ Caçar tank numa liga</summary>
-        <div class="cal-body">
-          <div class="hint">Confere todos os times de uma liga, não só o seu: titular OUT, IR, SUS ou de bye, spot vazio e reserva com média acima da do titular (as mesmas diferenças de cima). Nas semanas que já acabaram vale quem jogou; na semana em andamento, o status de agora (quem já entrou em campo e se machucou no jogo não conta).</div>
-          <select id="tankLiga" aria-label="Liga para caçar tank" style="max-width:100%"><option value="">Abra para carregar suas ligas</option></select>
-          <label class="f">Ou cole o link (ou o número) de outra liga <input id="tankId" type="text" class="txt" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sleeper.com/leagues/…"></label>
-          <div>
-            <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600">Semanas (toque para marcar ou desmarcar; dá para escolher várias)</div>
-            <div id="tankSemanas" class="chips" style="margin-top:6px" role="group" aria-label="Semanas da caça ao tank"></div>
-            <div class="toolbar" style="margin-top:6px"><button id="tankTodas" class="btn ghost" type="button">Todas</button><button id="tankUltima" class="btn ghost" type="button">Só a última</button></div>
-          </div>
-          <div class="toolbar"><button id="rodarTank" class="btn" type="button">Caçar tank</button><span id="statusTank" class="status" role="status" aria-live="polite"></span></div>
-        </div>
-      </details>
     </div>
     <div id="painel-contender" class="meus" hidden>
       <label class="f">Franquia ou usuário do Sleeper <input id="cBusca" type="text" class="txt" placeholder="Ex.: Bears, Giants ou um usuário" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
@@ -296,6 +331,39 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
         <button id="rodarContender" class="btn" type="button">Analisar</button>
         <span id="statusContender" class="status" role="status" aria-live="polite"></span>
       </div>
+    </div>
+    <div id="painel-tank" class="meus" hidden>
+      <label class="f">Liga <select id="tankLiga" class="selw" aria-label="Liga para caçar tank" style="font-size:15px;padding:8px 10px"><option value="">Carregando as ligas…</option></select></label>
+      <label class="f">Ou cole o link (ou o número) de outra liga <input id="tankId" type="text" class="txt" style="width:min(420px,100%)" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sleeper.com/leagues/…"></label>
+      <label class="f">Seu usuário do Sleeper (opcional: põe as suas ligas na lista) <input id="tankUsuario" type="text" class="txt" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex.: Apenastraja"></label>
+      <div>
+        <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600">Semanas (toque para marcar ou desmarcar; dá para escolher várias)</div>
+        <div id="tankSemanas" class="chips" style="margin-top:6px" role="group" aria-label="Semanas da caça ao tank"></div>
+        <div class="toolbar" style="margin-top:6px"><button id="tankTodas" class="btn ghost" type="button">Todas</button><button id="tankUltima" class="btn ghost" type="button">Só a última</button></div>
+      </div>
+      <label class="op"><span>Reserva forte: média maior que a do titular da vaga em pelo menos
+        <select id="tMargemA" aria-label="Diferença mínima no ataque"><option value="2">2</option><option value="3" selected>3</option><option value="5">5</option><option value="8">8</option></select> pontos no ataque e <select id="tMargemD" aria-label="Diferença mínima na defesa"><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option><option value="10">10</option></select> na defesa.
+        Na defesa, o reserva também precisa ter jogado pelo menos
+        <select id="tSnapDef" aria-label="Snap mínimo do reserva na defesa"><option value="0">0</option><option value="40">40</option><option value="50" selected>50</option><option value="60">60</option><option value="70">70</option></select>%
+        dos snaps, em média, nos 4 jogos do time antes da semana</span></label>
+      <label class="op"><input id="tEarly" type="checkbox"> <span>Ignorar jogadores dos jogos antecipados desta semana, que já travaram</span></label>
+      <div class="toolbar"><button id="rodarTank" class="btn" type="button">Caçar tank</button><span id="statusTank" class="status" role="status" aria-live="polite"></span></div>
+    </div>
+    <div id="painel-relatorio" class="meus" hidden>
+      <div class="toolbar" style="align-items:end">
+        <label class="f">Usuário do Sleeper <input id="relUsuario" type="text" class="txt" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex.: Apenastraja"></label>
+        <button id="relCarregar" class="btn ghost" type="button">Carregar as ligas</button>
+      </div>
+      <div id="relLigasBox" hidden>
+        <div class="toolbar" style="margin-bottom:6px"><span class="hint" id="relLigasTxt">Ligas (toque para tirar ou pôr)</span>
+          <button id="relTodas" class="btn ghost" type="button">Todas</button><button id="relNenhuma" class="btn ghost" type="button">Nenhuma</button><button id="relApostadas" class="btn ghost" type="button">Só 💰</button></div>
+        <div id="relLigas" class="chips"></div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600">Picks (anos e rodadas; desmarque tudo para não mostrar picks)</div>
+        <div class="toolbar" style="margin-top:6px"><div id="relAnos" class="chips" role="group" aria-label="Anos das picks"></div><div id="relRodadas" class="chips" role="group" aria-label="Rodadas das picks"></div></div>
+      </div>
+      <div class="toolbar"><button id="rodarRel" class="btn" type="button">Montar relatório</button><span id="statusRel" class="status" role="status" aria-live="polite"></span></div>
     </div>
     <div id="painel-oficiais" class="meus" hidden>
       <div id="oficiaisEstado" class="hint"></div>
@@ -323,7 +391,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 03/12/2026 b (terça: quem jogou conta; tank: time da semana e relacionado sem snap)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 03/12/2026 c (modo noite; abas Anti-tank e Relatório; senha ao abrir)</p>
 </div>
 
 <script>
@@ -354,6 +422,8 @@ const GRUPOS = [
   { id: "hp",    nome: "Sonserina e Lufa Lufa",  nota: "Ligas de 16 times (só NFC na Sonserina, só AFC na Lufa Lufa): mínimo de 8 franchises e defesa titular em uma das 4 formações (4-3, 4-4, 3-4 ou 3-3-5). Posições do FBB (Fantasy Black Belt, o site oficial da liga) congeladas em 18/10/2026: os híbridos DE/LB, DE/DT, CB/S e LB/S valem as duas posições.", restrito: true },
   { id: "ricos", nome: "Franchise Ricos",        nota: "Liga em que o Trajano auxilia. Mínimo de 7 franchises.", restrito: true },
   { id: "oficiais", nome: "Varreduras oficiais",  nota: "Toda varredura marcada como oficial fica guardada aqui, semana por semana, com a mensagem de cada liga. Com a planilha ligada, todo comissário vê as mesmas, em qualquer aparelho, e a conferência de terça usa a daqui.", restrito: true },
+  { id: "tank",  nome: "Anti-tank",              nota: "Caça ao tank em qualquer liga do Sleeper, todos os times: titular OUT, IR, SUS ou de bye, spot vazio e reserva com média acima da do titular. Escolha a liga (as do site, ou as suas com o seu usuário) ou cole o link, e as semanas.", restrito: true },
+  { id: "relatorio", nome: "Relatório",          nota: "Panorama dos times de um usuário do Sleeper: campanha, situação nos playoffs (garantido, classificando, fora ou eliminado, pela conta das rodadas que faltam) e picks dos anos e rodadas escolhidos. Sai em imagem e em PDF para mandar no WhatsApp.", restrito: true },
   { id: "meus",  nome: "Meus times",             nota: "Todas as ligas da temporada de um usuário do Sleeper, sem entrar uma por uma: titulares de bye, sem time, OUT, DOUB, IR, SUS, NA ou DNR, spots vazios e reservas fortes no banco. Usa a semana e o calendário escolhidos acima." },
   { id: "pessoal", nome: "Meu painel",            nota: "Só seu: revisa os seus times em todas as ligas, confere as franchises nas suas ligas franchise e aponta reservas fortes no banco.", restrito: true, pessoal: true },
   { id: "contender", nome: "Contender?",          nota: "Digite uma franquia (Bears, Giants…) para ver esse time em todas as ligas do site, ou um usuário do Sleeper para ver todas as ligas dele. Mostra a campanha e, onde ela é positiva e o time tem pick de 1ª e de 2ª, jogadores bons de times com campanha ruim que melhorariam o time.", restrito: true },
@@ -454,6 +524,8 @@ function desenharAbas() {
     b.textContent = n ? g.nome + " · " + n + (n > 1 ? " ligas" : " liga") : g.nome;
     b.addEventListener("click", () => { st.grupo = g.id; desenharAbas(); desenharLigas(); redesenhar(); $("status").textContent = "";
       if (g.id === "oficiais") carregarListaOficial(true);
+      if (g.id === "tank") abrirTank();
+      if (g.id === "relatorio") abrirRelatorio();
       if (g.soTravado) setTimeout(() => $("senha").focus(), 0); });
     box.appendChild(b);
   });
@@ -572,7 +644,8 @@ function redesenhar() {
   const r = st.res[st.grupo];
   const g = GRUPOS.find(x => x.id === st.grupo);
   if (st.grupo === "oficiais" && !travadoAgora(g)) { desenharOficiais(); return; }
-  if (st.grupo === "pessoal" && !travadoAgora(g) && st.vistaPessoal === "tank" && st.res.tank) { desenharTank(st.res.tank); return; }
+  if (st.grupo === "tank" && !travadoAgora(g)) { if (st.res.tank) desenharTank(st.res.tank); else $("resultado").textContent = ""; return; }
+  if (st.grupo === "relatorio" && !travadoAgora(g)) { if (st.res.relatorio) desenharRelatorio(st.res.relatorio); else $("resultado").textContent = ""; return; }
   if (st.grupo === "contender" && !travadoAgora(g)) { $("resultado").textContent = ""; desenharContender(); return; }
   if (!r || travadoAgora(g)) { $("resultado").textContent = ""; return; }
   if (st.grupo === "meus") desenharMeus(r);
@@ -605,7 +678,7 @@ function atualizarSnapBox() {
   const loc = lerLocal(st.semana, st.modo, st.grupo);
   const rem = (st.listaOficial || []).find(x => x.id === idOficial(temporadaAtual(), st.semana, st.modo, st.grupo));
   const s = rem && (!loc || String(loc.salvoEm || "") <= String(rem.salvoEm || "")) ? rem : loc;
-  $("snapbox").hidden = !s || ["meus", "pessoal", "oficiais", "contender"].includes(st.grupo) || travadoAgora(g) || !(st.modo === "early" || st.modo === "dom");
+  $("snapbox").hidden = !s || ["meus", "pessoal", "oficiais", "contender", "tank", "relatorio"].includes(st.grupo) || travadoAgora(g) || !(st.modo === "early" || st.modo === "dom");
   if (s) $("snapTxt").textContent = "Conferência: usar o status da varredura oficial de " + s.quando + (s === rem ? " (planilha)" : " (este aparelho)");
   else $("usarSnap").checked = false;
 }
@@ -632,7 +705,7 @@ function ultimaSemanaCompleta(semana) {
 // semana certa para a tela: a conferência de terça é sempre da última rodada encerrada; o resto segue a semana exibida no Sleeper
 function semanaAlvo() {
   if (!st.semanaSleeper) return null;
-  const terca = st.modo === "terca" && !["meus", "pessoal", "oficiais", "contender"].includes(st.grupo);
+  const terca = st.modo === "terca" && !["meus", "pessoal", "oficiais", "contender", "tank", "relatorio"].includes(st.grupo);
   return terca ? Math.max(1, ultimaSemanaCompleta(st.semanaSleeper)) : st.semanaSleeper;
 }
 const avisoSemana = w => { const a = semanaAlvo(); return a && w !== a ? "Atenção: esta é a semana " + w + ", escolhida à mão. A semana atual no Sleeper é a " + a + "." : ""; };
@@ -1427,7 +1500,7 @@ async function rodarPessoal() {
     res.ligas.sort((a, b) => a.ordem - b.ordem);
     const agora = new Date();
     res.quando = agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-    st.res.pessoal = res; st.vistaPessoal = "times";
+    st.res.pessoal = res;
     if (st.grupo === "pessoal") desenharPessoal(res);
     status("Pronto. " + res.quando + ".");
   } catch (e) {
@@ -1461,8 +1534,7 @@ function desenharPessoal(r) {
     r.conferirFr ? el("span", { class: "pill wo", text: abaixo + " abaixo do mínimo de franchises" }) : null,
     r.banco ? el("span", { class: "pill warn", text: "🔍 " + comBanco + " com reserva forte no banco" }) : null,
     r.waiver ? el("span", { class: "pill info", text: "💡 " + comWaiver + " com dica de waiver" }) : null, selW,
-    el("span", { class: "foot", text: "semana " + r.semana }), bc, fb,
-    st.res.tank ? (() => { const b = el("button", { class: "btn ghost", type: "button" }, "Ver caça ao tank"); b.addEventListener("click", () => { st.vistaPessoal = "tank"; redesenhar(); }); return b; })() : null));
+    el("span", { class: "foot", text: "semana " + r.semana }), bc, fb));
   notaWaiver(r).forEach(p => box.appendChild(p));
   if (r.banco && r.erroProj) box.appendChild(el("p", { class: "status err", text: "Não consegui ler a projeção da semana (" + r.erroProj + "): a reserva forte no ataque ficou só pela média. " + DICA_LIMITE }));
   if (r.semMedias && r.semMedias.length) box.appendChild(el("p", { class: "status err", text: "As reservas fortes ficaram de fora em " + r.semMedias.length + (r.semMedias.length > 1 ? " ligas" : " liga") +
@@ -1519,7 +1591,7 @@ function jogouNaSemana(S, id, p, cal) {
   return !!(v && (v.gp > 0 || v.off_snp > 0 || v.def_snp > 0 || v.st_snp > 0));
 }
 async function carregarLigasTank(forcar) {
-  const sel = $("tankLiga"), usuario = $("usuarioP").value.trim();
+  const sel = $("tankLiga"), usuario = $("tankUsuario").value.trim();
   if (!forcar && TANK.ligas && TANK.usuario === usuario.toLowerCase()) return;
   sel.textContent = ""; sel.appendChild(el("option", { value: "" }, "Carregando suas ligas…"));
   let minhas = [], erro = null, nomeU = usuario;
@@ -1612,7 +1684,7 @@ async function rodarTank() {
     const minimo = ligaSite ? ligaSite.min : c && c.on ? c.min : null;
     const empate = ligaEmpateBye(league.name), liga32 = rosters.length >= 32, rp = league.roster_positions || [];
     const formacao = ligaFormacao(league.name) || !!(ligaSite && ligaSite.formacao);   // defesa por posição do FBB
-    const margens = { margemAtaque: parseInt($("pMargemA").value, 10) || 3, margemDefesa: parseInt($("pMargemD").value, 10) || 5, snapMin: parseInt($("pSnapDef").value, 10) || 0 };
+    const margens = { margemAtaque: parseInt($("tMargemA").value, 10) || 3, margemDefesa: parseInt($("tMargemD").value, 10) || 5, snapMin: parseInt($("tSnapDef").value, 10) || 0 };
     // snap de defesa dos 4 jogos antes de cada semana (reserva de média alta que quase não joga não vira reserva forte)
     const SN = margens.snapMin > 0 ? await lerSemanasDoSnap(temporada, [...feitas, ...(agoraW ? [agoraW] : [])]) : {};
     const SNP = {}, snapAte = w => margens.snapMin > 0 && w > 1 ? (SNP[w] = SNP[w] || snapMedioIdp(SN, w, players)) : null;
@@ -1657,7 +1729,7 @@ async function rodarTank() {
         const mt = doTime(MT[semana - 1], r), tit = mt ? mt.starters : (r.starters || []);
         if (emEmpate(semana, calAgora, r.roster_id)) t.empate = true;
         else {
-          const ctx = { players, cal: calAgora, semanaCal: agoraW, ignorarAntecipados: $("pEarly").checked, mostrarQ: false, statusDe: statusDaSemana(jaEntrouEmCampo(Sagora, mt && mt.players_points)), semQbKBye: liga32,
+          const ctx = { players, cal: calAgora, semanaCal: agoraW, ignorarAntecipados: $("tEarly").checked, mostrarQ: false, statusDe: statusDaSemana(jaEntrouEmCampo(Sagora, mt && mt.players_points)), semQbKBye: liga32,
             medias: semana > 1 ? mediasAte(semana) : null, proj: projDe(semana), snap: snapAte(semana), perdeuSnap: perdeuAte(semana, false), ...margens };
           problemasDoTime(tit, ctx, { roster: r, rp, cap: ligaCap(league.name), temVaga: temVagaNoElenco(r, league) })
             .forEach(i => t.agora.push({ txt: i.txt, pos: i.pos, tipo: i.corrige || i.semTime ? "wo" : "warn", forte: !!(i.corrige || i.semTime) }));
@@ -1732,10 +1804,9 @@ async function rodarTank() {
     const quando = agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     st.res.tank = { liga: { id, nome: league.name }, semana, acabou, sel, feitas: feitas.filter(w => STATS[w]), times, quando, margens, erroStats, semDados: semDados.filter(w => feitas.includes(w)),
       erroProj, comProj: Object.keys(PROJ).length > 0, marcados: new Set(),
-      ignorouEarly: !acabou && $("pEarly").checked,
+      ignorouEarly: !acabou && $("tEarly").checked,
       erroMt: falhasMt.length ? falhasMt.length + " de " + maxW + " rodadas (" + falhasMt[0] + ")" : null };
-    st.vistaPessoal = "tank";
-    if (st.grupo === "pessoal") desenharTank(st.res.tank);
+    if (st.grupo === "tank") desenharTank(st.res.tank);
     status("Pronto. " + quando + ".");
   } catch (e) {
     status("Não consegui falar com o Sleeper: " + e.message + ". Verifique a internet e tente de novo.", true);
@@ -1782,13 +1853,11 @@ function desenharTank(t) {
   const atualizaBm = () => { bm.textContent = "Copiar marcados (" + t.marcados.size + ")"; bm.disabled = !t.marcados.size; };
   bm.addEventListener("click", () => copiar(textoTank(t, t.times.filter(x => t.marcados.has(x.gm))), fb));
   atualizaBm();
-  let volta = null;
-  if (st.res.pessoal) { volta = el("button", { class: "btn ghost", type: "button" }, "Ver meus times"); volta.addEventListener("click", () => { st.vistaPessoal = "times"; redesenhar(); }); }
   box.appendChild(el("div", { class: "summary" },
     el("span", { class: "count", text: "🕵️ " + t.liga.nome }),
     el("span", { class: "pill " + (fortes.length ? "wo" : "ok"), text: fortes.length + " de " + t.times.length + " times com sinal forte" }),
     el("span", { class: "pill warn", text: leves.length + " só com sinal leve" }),
-    el("span", { class: "foot", text: rotSemanas(t.sel || [t.semana]).toLowerCase() }), bc, bm, fb, volta));
+    el("span", { class: "foot", text: rotSemanas(t.sel || [t.semana]).toLowerCase() }), bc, bm, fb));
   const regra = ["Vermelho = sinal forte: " + (t.acabou ? "" : "na semana " + t.semana + ", titular OUT, IR, SUS, de bye ou sem time, ou spot vazio, tendo opção no banco para a vaga, e titular sem time mesmo sem opção (vale zero); ") +
     (t.feitas.length ? "nas semanas que já acabaram, titular que não jogou (ou spot vazio) enquanto alguém que cabia na vaga jogou no banco." : "").replace(/; $/, "."),
     "Amarelo = sinal leve: sem opção no banco, titular que ficou sem jogar duas semanas seguidas, ou reserva com média " + t.margens.margemAtaque + " pontos (ataque) ou " + t.margens.margemDefesa + " (defesa) acima do titular da vaga" +
@@ -2426,13 +2495,14 @@ function aplicarPainel() {
   const pess = st.grupo === "pessoal";
   const meus = st.grupo === "meus" || pess;
   const m = st.modo, varre = m === "early" || m === "dom";
-  const ofi = st.grupo === "oficiais", cont = st.grupo === "contender", nada = meus || ofi || cont;
+  const ofi = st.grupo === "oficiais", cont = st.grupo === "contender", tank = st.grupo === "tank", rel = st.grupo === "relatorio";
+  const nada = meus || ofi || cont || tank || rel;
   const vis = {
     "painel-senha": travado,
-    "box-semana": !travado && !ofi && !cont && (meus || (m !== "draft" && m !== "playoffs")),
+    "box-semana": !travado && !ofi && !cont && !tank && !rel && (meus || (m !== "draft" && m !== "playoffs")),
     "box-modo": !travado && !nada,
     "box-ligas": !travado && !nada,
-    "box-cal": !travado && !ofi && !cont && (meus || (m !== "draft" && m !== "playoffs")),
+    "box-cal": !travado && !ofi && !cont && !rel && (meus || tank || (m !== "draft" && m !== "playoffs")),
     "box-outros": !travado && !nada && varre,
     "box-banco": !travado && !nada && varre,
     "box-terca": !travado && !nada && m === "terca",
@@ -2441,6 +2511,8 @@ function aplicarPainel() {
     "painel-pessoal": !travado && pess,
     "painel-oficiais": !travado && ofi,
     "painel-contender": !travado && cont,
+    "painel-tank": !travado && tank,
+    "painel-relatorio": !travado && rel,
     "box-rodar": !travado && !nada,
   };
   for (const [id, v] of Object.entries(vis)) $(id).hidden = !v;
@@ -5132,6 +5204,351 @@ function classificarPO(D, formato) {
     return { conf, seeds, briga };
   });
 }
+// ---------------------------------------------------------------- relatório: panorama dos times de um usuário do Sleeper
+// Para cada liga marcada: campanha, situação nos playoffs e picks dos anos e rodadas escolhidos.
+// Playoffs: regra do Sleeper (campeão de divisão sempre entra; o resto pela campanha, desempate por pontos feitos);
+//   nas ligas do site, o formato de cada grupo (BFA: 8 campeões; Cap e AFC/NFC: 7 por conferência; Sonserina e Lufa Lufa: 4 campeões + 3 wildcards).
+// Garantido e eliminado são conta matemática com os jogos que faltam até os playoffs (liga com mediana: 2 jogos por semana), empate na campanha conta como risco.
+// Picks: a própria de cada ano e rodada mais as recebidas, menos as cedidas (traded_picks). Redraft e guilhotina não têm picks.
+const APOSTA = new Set(["1354637627529138176", "1370763378162696192", "1320912798972129280", "1384253050285195264", "1386073326077632513",
+  "1345486232515252224", "1387653546178019328", "1348041376029229056", "1348041669722804224", "1388751182972862464"]);
+const REL = { usuario: null, uid: null, nome: null, temporada: null, ligas: null, sel: new Set(), anos: null, anosSel: null, rodadasSel: new Set([1, 2]) };
+const ehFwl = nome => /\bfwl\b/.test(norm(nome));
+const ORDEM_REL = { clas: 0, dentro: 1, vivo: 2, fora: 3, elim: 4, pre: 5 };
+const ROTULO_REL = { clas: "GARANTIDO", dentro: "CLASSIFICANDO", vivo: "VIVO", fora: "FORA POR ENQUANTO", elim: "ELIMINADO", pre: "ANTES DO DRAFT" };
+function statusRel(t, err) { $("statusRel").textContent = t; $("statusRel").className = "status" + (err ? " err" : ""); }
+function abrirRelatorio() {
+  if (!$("relUsuario").value.trim() && pessoalLiberado()) $("relUsuario").value = "Apenastraja";
+  montarPicksRel();
+  if ($("relUsuario").value.trim() && !REL.ligas) carregarLigasRel(false).catch(() => {});
+}
+function montarPicksRel() {
+  const t = REL.temporada || st.temporada || new Date().getFullYear();
+  if (!REL.anos || REL.anos[0] !== t + 1) { REL.anos = [t + 1, t + 2, t + 3]; REL.anosSel = new Set([t + 1, t + 2]); }
+  const chips = (box, itens, sel, rot) => {
+    box.textContent = "";
+    itens.forEach(v => {
+      const b = el("button", { type: "button", class: "chip", "data-on": String(sel.has(v)), "aria-pressed": String(sel.has(v)) }, rot(v));
+      b.addEventListener("click", () => { sel.has(v) ? sel.delete(v) : sel.add(v); montarPicksRel(); });
+      box.appendChild(b);
+    });
+  };
+  chips($("relAnos"), REL.anos, REL.anosSel, String);
+  chips($("relRodadas"), [1, 2, 3, 4], REL.rodadasSel, r => r + "ª rodada");
+}
+async function carregarLigasRel(forcar) {
+  const usuario = $("relUsuario").value.trim();
+  if (!usuario) { statusRel("Digite o usuário do Sleeper.", true); return false; }
+  if (!forcar && REL.ligas && REL.usuario === usuario.toLowerCase()) return true;
+  $("relCarregar").disabled = true; statusRel("Lendo as ligas de " + usuario + "…");
+  try {
+    const estado = await getJSON("/state/nfl");
+    const temporada = parseInt(estado.league_season || estado.season, 10);
+    const u = await getJSON("/user/" + encodeURIComponent(usuario));
+    if (!u || !u.user_id) { statusRel("Não achei o usuário \"" + usuario + "\" no Sleeper.", true); return false; }
+    const ligas = ((await getJSON("/user/" + u.user_id + "/leagues/nfl/" + temporada)) || []).filter(l => l && l.league_id);
+    const ordem = ORDEM_POR_USUARIO[String(u.username || usuario).toLowerCase()] || [];
+    const pos = id => { const i = ordem.indexOf(id); return i >= 0 ? i : 1e4; };
+    ligas.sort((a, b) => (pos(a.league_id) - pos(b.league_id)) || String(a.name).localeCompare(String(b.name), "pt-BR", { sensitivity: "base" }));
+    Object.assign(REL, { usuario: usuario.toLowerCase(), uid: u.user_id, nome: u.display_name || u.username || usuario, temporada, ligas,
+      sel: new Set(ligas.filter(l => !ehFwl(l.name)).map(l => l.league_id)) });
+    armazenar.set("bfa-rel-usuario", usuario);
+    montarPicksRel(); desenharLigasRel();
+    const fwl = ligas.filter(l => ehFwl(l.name)).length;
+    statusRel(ligas.length + " ligas em " + temporada + (fwl ? "; as " + fwl + " FWL (redraft) começam desmarcadas" : "") + ".");
+    return true;
+  } catch (e) { statusRel("Não consegui falar com o Sleeper: " + e.message + ".", true); return false; }
+  finally { $("relCarregar").disabled = false; }
+}
+function desenharLigasRel() {
+  const box = $("relLigas"); box.textContent = "";
+  $("relLigasBox").hidden = !REL.ligas;
+  if (!REL.ligas) return;
+  REL.ligas.forEach(l => {
+    const on = REL.sel.has(l.league_id);
+    const b = el("button", { type: "button", class: "chip", "data-on": String(on), "aria-pressed": String(on) }, (APOSTA.has(l.league_id) ? "💰 " : "") + l.name);
+    b.addEventListener("click", () => { on ? REL.sel.delete(l.league_id) : REL.sel.add(l.league_id); desenharLigasRel(); });
+    box.appendChild(b);
+  });
+  $("relLigasTxt").textContent = "Ligas: " + REL.sel.size + " de " + REL.ligas.length + " marcadas (toque para tirar ou pôr)";
+}
+// situação de um time no seu grupo (conferência ou liga inteira): seed, garantido, fora ou eliminado
+function situacaoRel(G, meu, faltam) {
+  const daConf = G.times, divs = [...new Set(daConf.map(x => x.div))];
+  const campeoes = divs.map(d => ordenarPO(daConf.filter(y => y.div === d))[0]);
+  daConf.forEach(x => { x.campeao = campeoes.includes(x); });
+  const naoCamp = ordenarPO(daConf.filter(x => !x.campeao));
+  const seeds = ordenarPO(campeoes).concat(naoCamp.slice(0, G.nWc));
+  const i = seeds.indexOf(meu);
+  if (i >= 0) {
+    const gar = garantiuVaga(meu, daConf, divs, seeds.length, G.nWc, faltam);
+    const papel = G.divisoes ? (meu.campeao ? " · líder da divisão" : " · wildcard") : "";
+    const txt = (i + 1) + "º seed" + (G.conf ? " " + G.conf : "") + papel;
+    return { st: gar ? "clas" : "dentro", seed: i + 1, det: gar ? "vaga garantida · " + txt : txt };
+  }
+  const sc = x => x.w + x.t / 2;
+  const atras = (a, x) => ((a.w - x.w) + (x.l - a.l)) / 2;   // jogos de diferença
+  const lider = campeoes.find(c => c.div === meu.div);
+  const ultWc = G.nWc ? naoCamp[G.nWc - 1] : null;
+  const gap = Math.max(0, Math.min(lider ? atras(lider, meu) : Infinity, ultWc ? atras(ultWc, meu) : Infinity));
+  // eliminado: nem a divisão nem um wildcard, mesmo ganhando tudo o que falta e os rivais perdendo tudo
+  const melhor = sc(meu) + faltam;
+  const certos = daConf.filter(y => y !== meu && sc(y) > melhor);
+  const podeDiv = !certos.some(y => y.div === meu.div);
+  const podeWc = G.nWc > 0 && certos.length < seeds.length;
+  const jogos = g => num(g).replace(",0", "") + (g === 1 ? " jogo" : " jogos");
+  if (faltam <= 0) return { st: "elim", seed: 99, gap, det: "temporada regular acabou, ficou fora" };
+  if (!podeDiv && !podeWc) return { st: "elim", seed: 99, gap, det: "sem chance matemática (a " + jogos(gap) + ")" };
+  return { st: "fora", seed: 99, gap, det: gap === 0 ? "empatado na campanha, fora nos pontos" : "a " + jogos(gap) + " da vaga" };
+}
+async function relatorioDaLiga(lg, uid, anos, rodadas) {
+  const id = lg.league_id, s = lg.settings || {}, md = lg.metadata || {};
+  const rosters = (await getJSON("/league/" + id + "/rosters")) || [];
+  const meu = rosters.find(r => r.owner_id === uid || (r.co_owners || []).includes(uid));
+  const tipo = s.type || 0;
+  const guilhotina = tipo === 3 || rosters.some(r => (r.settings || {}).eliminated) || /guilhotina|guillotine/.test(norm(lg.name));
+  const semPicks = tipo === 0 || guilhotina;
+  const ligaSite = LIGAS.find(l => l.id === id), formato = ligaSite && FORMATO_PO[ligaSite.grupo];
+  const P = s.playoff_teams || 0, nd = s.divisions || 0, mediana = !!s.league_average_match;
+  const inicioPo = s.playoff_week_start || 15;
+  let fmt = guilhotina ? "guilhotina" : formato === "cap" ? "7 por conferência (4 campeões + 3 wildcards)" :
+    nd ? (P > nd ? nd + " campeões + " + (P - nd) + " wildcards" : nd + " campeões de divisão") : P + " melhores campanhas";
+  if (!guilhotina && tipo === 0) fmt = "redraft · " + fmt;
+  if (!guilhotina && mediana) fmt += " · com mediana";
+  if (!guilhotina && inicioPo !== 15) fmt += " · playoffs na S" + inicioPo;
+  const base = { id, nome: lg.name, ap: APOSTA.has(id), semPicks, fmt, rec: "—", picks: {} };
+  if (!meu) return Object.assign(base, { st: "pre", seed: 99, gap: 0, det: "não achei o time do usuário nesta liga" });
+  // picks: a própria (se não foi cedida) mais as recebidas
+  if (!semPicks && anos.length && rodadas.length) {
+    let tp = []; try { tp = (await getJSON("/league/" + id + "/traded_picks")) || []; } catch (e) { base.erroPicks = true; }
+    const dono = {}; tp.forEach(p => { dono[p.season + "-" + p.round + "-" + p.roster_id] = p.owner_id; });
+    const nR = s.draft_rounds || 0;
+    anos.forEach(a => rodadas.forEach(rd => {
+      base.picks[a + "-" + rd] = nR && rd > nR ? null : rosters.filter(r => (dono[a + "-" + rd + "-" + r.roster_id] ?? r.roster_id) === meu.roster_id).length;
+    }));
+  }
+  if (lg.status === "pre_draft" || lg.status === "drafting") return Object.assign(base, { st: "pre", seed: 99, gap: 0, det: "draft ainda não feito" });
+  if (guilhotina) {
+    const caiu = (meu.settings || {}).eliminated, vivos = rosters.filter(r => !(r.settings || {}).eliminated).length;
+    return Object.assign(base, caiu ? { st: "elim", seed: 99, gap: 99, det: "caiu na S" + caiu } : { st: "vivo", seed: 99, gap: 0, det: vivos + " de " + rosters.length + " ainda vivos" });
+  }
+  const times = rosters.map(r => { const x = r.settings || {};
+    const t = { rid: r.roster_id, w: x.wins || 0, l: x.losses || 0, t: x.ties || 0, pf: (x.fpts || 0) + (x.fpts_decimal || 0) / 100, div: nd ? (x.division || 0) : 0 };
+    t.pct = pctDe(t); return t; });
+  const me = times.find(x => x.rid === meu.roster_id);
+  base.rec = recTxt(me);
+  const porSemana = mediana ? 2 : 1;
+  const total = Math.max(0, inicioPo - (s.start_week || 1)) * porSemana;
+  const jogados = Math.max(0, ...times.map(x => x.w + x.l + x.t));
+  const faltam = lg.status === "post_season" || lg.status === "complete" ? 0 : Math.max(0, total - jogados);
+  let grupos;
+  if (formato) {
+    times.forEach(x => { x.conf = formato === "hp" ? "" : divKey(md["division_" + x.div] || "").split(" ")[0]; });
+    grupos = [...new Set(times.map(x => x.conf))].map(c => ({ conf: formato === "cap" ? c : "", times: times.filter(x => x.conf === c), nWc: formato === "bfa" ? 0 : 3, divisoes: true }));
+  } else grupos = [{ conf: "", times, nWc: nd ? Math.max(0, P - nd) : Math.max(0, P - 1), divisoes: nd > 0 }];
+  const G = grupos.find(g => g.times.includes(me));
+  return Object.assign(base, situacaoRel(G, me, faltam));
+}
+async function rodarRelatorio() {
+  const btn = $("rodarRel");
+  if (!(await carregarLigasRel(false))) return;
+  const ligas = REL.ligas.filter(l => REL.sel.has(l.league_id));
+  if (!ligas.length) { statusRel("Marque pelo menos uma liga.", true); return; }
+  const anos = REL.anos.filter(a => REL.anosSel.has(a)), rodadas = [1, 2, 3, 4].filter(r => REL.rodadasSel.has(r));
+  btn.disabled = true;
+  try {
+    await conferirSemana().catch(() => {});
+    const itens = [], erros = []; let feitas = 0;
+    await emLotes(ligas, 4, async lg => {
+      try { itens.push(await relatorioDaLiga(lg, REL.uid, anos, rodadas)); } catch (e) { erros.push(lg.name + " (" + e.message + ")"); }
+      feitas++; statusRel("Lendo as ligas… " + feitas + "/" + ligas.length);
+    });
+    const w = st.semanaSleeper ? Math.max(0, ultimaSemanaCompleta(st.semanaSleeper)) : null;
+    const hoje = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    st.res.relatorio = { nome: REL.nome, temporada: REL.temporada, semana: w, hoje, itens, erros, anos, rodadas, total: REL.ligas.length };
+    if (st.grupo === "relatorio") desenharRelatorio(st.res.relatorio);
+    statusRel("Pronto: " + itens.length + (itens.length > 1 ? " ligas." : " liga.") + (erros.length ? " Não consegui ler " + erros.length + "." : ""), !!erros.length);
+  } catch (e) { statusRel("Não consegui falar com o Sleeper: " + e.message + ".", true); }
+  finally { btn.disabled = false; }
+}
+// ordem e seções iguais ao relatório mandado aos comissários: apostadas primeiro; depois bem, fora, mal
+function secoesRel(R) {
+  const ord = l => l.slice().sort((a, b) => (ORDEM_REL[a.st] - ORDEM_REL[b.st]) || ((a.st === "clas" || a.st === "dentro") ? a.seed - b.seed : a.gap - b.gap) || a.nome.localeCompare(b.nome, "pt-BR", { sensitivity: "base" }));
+  const ap = R.itens.filter(x => x.ap), demais = R.itens.filter(x => !x.ap);
+  const pre = demais.some(x => x.st === "pre"), rot = ap.length ? "Demais ligas · " : "";
+  return [
+    ap.length && { titulo: "💰 Ligas apostadas", itens: ord(ap) },
+    { titulo: rot + (ap.length ? "garantidas e classificando" : "Garantidas e classificando"), itens: ord(demais.filter(x => ["clas", "dentro", "vivo"].includes(x.st))) },
+    { titulo: rot + (ap.length ? "fora por enquanto" : "Fora por enquanto"), itens: ord(demais.filter(x => x.st === "fora")) },
+    { titulo: rot + (ap.length ? "eliminadas" : "Eliminadas") + (pre ? " (e antes do draft)" : ""), itens: ord(demais.filter(x => x.st === "elim" || x.st === "pre")) },
+  ].filter(x => x && x.itens.length);
+}
+const rotRodada = r => r + "ª";
+function somaPicks(R) {
+  const din = R.itens.filter(x => !x.semPicks && x.st !== undefined);
+  const soma = {}; R.anos.forEach(a => R.rodadas.forEach(r => { soma[a + "-" + r] = din.reduce((s, x) => s + (x.picks[a + "-" + r] || 0), 0); }));
+  return { din, soma };
+}
+function cabecalhoRel(R, parte, partes) {
+  const cab = el("div", { class: "rel-cab" },
+    el("div", { class: "rel-tit" }, "Panorama dos times de ", el("b", { text: "@" + R.nome })),
+    el("div", { class: "rel-meta", text: "Sleeper " + R.temporada + (R.semana ? " · após a semana " + R.semana : "") + " · " + R.hoje + (partes > 1 ? " · parte " + parte + " de " + partes : "") }));
+  return cab;
+}
+function resumoRel(R) {
+  const L = R.itens, cont = (l, s) => l.filter(x => x.st === s).length;
+  const frag = document.createDocumentFragment();
+  frag.appendChild(el("div", { class: "rel-cards" }, ...[["clas", "garantidos"], ["dentro", "classificando"], ["fora", "fora por enquanto"], ["elim", "eliminados"]]
+    .map(([k, t]) => el("div", { class: "rel-card " + k }, el("b", { text: String(cont(L, k)) }), el("span", { text: t })))));
+  const vivos = L.filter(x => x.st === "vivo"), pre = L.filter(x => x.st === "pre");
+  const extras = [vivos.length && "vivo na guilhotina em " + vivos.map(x => x.nome).join(", "), pre.length && pre.map(x => x.nome).join(", ") + " ainda sem draft"].filter(Boolean);
+  const p = el("p", { class: "rel-linha" }, L.length + (L.length > 1 ? " ligas" : " liga") + (R.total > L.length ? " (de " + R.total + " no Sleeper)" : "") + (extras.length ? "; " + extras.join("; ") : "") + ".");
+  if (R.anos.length && R.rodadas.length) {
+    const { din, soma } = somaPicks(R);
+    p.appendChild(document.createTextNode(" Picks nas " + din.length + " ligas com draft de calouros: "));
+    R.anos.forEach((a, i) => {
+      if (i) p.appendChild(document.createTextNode("; "));
+      R.rodadas.forEach((r, j) => { if (j) p.appendChild(document.createTextNode(j === R.rodadas.length - 1 ? " e " : ", ")); p.appendChild(el("b", { text: String(soma[a + "-" + r]) })); p.appendChild(document.createTextNode(" de " + rotRodada(r))); });
+      p.appendChild(document.createTextNode(" em " + a));
+    });
+    p.appendChild(document.createTextNode("."));
+  }
+  frag.appendChild(p);
+  const ap = L.filter(x => x.ap);
+  if (ap.length) {
+    const partes = [["clas", "garantida", "garantidas"], ["dentro", "classificando", "classificando"], ["vivo", "viva", "vivas"], ["fora", "fora por enquanto", "fora por enquanto"], ["elim", "eliminada", "eliminadas"], ["pre", "antes do draft", "antes do draft"]]
+      .filter(([k]) => cont(ap, k)).map(([k, s1, s2]) => [cont(ap, k), cont(ap, k) === 1 ? s1 : s2]);
+    const q = el("p", { class: "rel-linha ouro" }, "💰 Apostadas: ");
+    partes.forEach(([n, t], i) => { if (i) q.appendChild(document.createTextNode(i === partes.length - 1 ? " e " : ", ")); q.appendChild(el("b", { text: String(n) })); q.appendChild(document.createTextNode(" " + t)); });
+    q.appendChild(document.createTextNode("."));
+    frag.appendChild(q);
+  }
+  return frag;
+}
+function tabelaRel(R, titulo, itens, total) {
+  const comPicks = R.anos.length && R.rodadas.length;
+  const head = el("thead", {},
+    el("tr", {}, el("th", { class: "l", rowspan: comPicks ? "2" : "1" }, "Liga"), el("th", { rowspan: comPicks ? "2" : "1" }, "Campanha"), el("th", { class: "l", rowspan: comPicks ? "2" : "1" }, "Playoffs"),
+      ...(comPicks ? R.rodadas.map(r => el("th", { colspan: String(R.anos.length) }, "Picks de " + rotRodada(r))) : [])),
+    comPicks ? el("tr", {}, ...R.rodadas.flatMap(() => R.anos.map(a => el("th", { text: String(a) })))) : null);
+  const body = el("tbody");
+  itens.forEach(x => {
+    const tr = el("tr", { class: x.ap ? "ap" : "" },
+      el("td", { class: "liga" }, el("div", { class: "rel-nome", text: (x.ap ? "💰 " : "") + x.nome }), el("div", { class: "rel-fmt", text: x.fmt })),
+      el("td", { class: "rec", text: x.rec }),
+      el("td", {}, el("span", { class: "rel-b " + x.st, text: ROTULO_REL[x.st] }), el("div", { class: "rel-det", text: x.det })));
+    if (comPicks) R.rodadas.forEach(r => R.anos.forEach(a => {
+      const v = x.semPicks ? null : x.picks[a + "-" + r];
+      tr.appendChild(el("td", { class: "pk " + (v == null ? "na" : v === 0 ? "zero" : v >= 2 ? "mais" : ""), text: v == null ? "—" : String(v) }));
+    }));
+    body.appendChild(tr);
+  });
+  const frag = document.createDocumentFragment();
+  frag.appendChild(el("div", { class: "rel-sec" }, titulo, el("span", { class: "n", text: String(total != null ? total : itens.length) })));
+  frag.appendChild(el("div", { class: "rel-tab" }, el("table", {}, head, body)));
+  return frag;
+}
+function notaRel(R) {
+  const t = ["Garantido e eliminado: conta matemática com os jogos que faltam até os playoffs (liga com mediana: 2 por semana), tratando empate na campanha como risco. Classificando: dentro das vagas hoje.",
+    "Formato: vagas e divisões configuradas no Sleeper (campeão de divisão sempre entra, desempate por pontos feitos); nas BFA Cap e AFC/NFC, 7 por conferência."];
+  if (R.anos.length && R.rodadas.length) t.push("Picks: " + R.rodadas.map(rotRodada).join(", ").replace(/, ([^,]*)$/, " e $1") + " rodada de " + R.anos.join(", ").replace(/, ([^,]*)$/, " e $1") +
+    ", já com as trocas (0 em vermelho, 2 ou mais em azul). Redraft e guilhotina não têm picks.");
+  if (R.itens.some(x => x.ap)) t.push("💰 = ligas apostadas.");
+  return el("div", { class: "rel-nota" }, ...t.map(x => el("div", { text: x })));
+}
+function docRel(R) {
+  const d = el("div", { class: "rel-doc", id: "relDoc" });
+  d.appendChild(cabecalhoRel(R, 1, 1)); d.appendChild(resumoRel(R));
+  secoesRel(R).forEach(s => d.appendChild(tabelaRel(R, s.titulo, s.itens)));
+  d.appendChild(notaRel(R));
+  return d;
+}
+// imagens para o WhatsApp: a 1ª leva o resumo; cada uma com até ~18 linhas (seção grande continua na próxima)
+function paginasRel(R) {
+  const pags = [[]]; let livre = 12;
+  secoesRel(R).forEach(s => {
+    let i = 0;
+    while (i < s.itens.length) {
+      if (livre < 4 && pags[pags.length - 1].length) { pags.push([]); livre = 18; }
+      const n = Math.min(livre, s.itens.length - i);
+      pags[pags.length - 1].push({ titulo: i ? s.titulo + " (continuação)" : s.titulo, itens: s.itens.slice(i, i + n), total: s.itens.length });
+      i += n; livre -= n + 1;
+      if (i < s.itens.length) { pags.push([]); livre = 18; }
+    }
+  });
+  return pags.filter(p => p.length);
+}
+function carregarScript(src) {
+  return new Promise((ok, erro) => { if (window.html2canvas) return ok(); const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = () => erro(new Error("não carregou o gerador de imagem")); document.head.appendChild(sc); });
+}
+async function gerarImagensRel(R, box, fb) {
+  fb.textContent = "Gerando as imagens…";
+  try {
+    await carregarScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const pags = paginasRel(R), arquivos = [];
+    for (let i = 0; i < pags.length; i++) {
+      const pag = el("div", { class: "rel-pag" }), d = el("div", { class: "rel-doc" });
+      d.appendChild(cabecalhoRel(R, i + 1, pags.length));
+      if (!i) d.appendChild(resumoRel(R));
+      pags[i].forEach(s => d.appendChild(tabelaRel(R, s.titulo, s.itens, s.total)));
+      if (i === pags.length - 1) d.appendChild(notaRel(R));
+      pag.appendChild(d); document.body.appendChild(pag);
+      try {
+        const cv = await window.html2canvas(d, { backgroundColor: getComputedStyle(document.body).backgroundColor, scale: 2, logging: false });
+        const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+        arquivos.push(new File([blob], "Panorama @" + R.nome + (pags.length > 1 ? " - " + (i + 1) : "") + ".png", { type: "image/png" }));
+      } finally { pag.remove(); }
+    }
+    box.textContent = "";
+    const tiras = el("div", { class: "rel-imgs" });
+    arquivos.forEach(f => { const url = URL.createObjectURL(f); const a = el("a", { href: url, download: f.name, title: "Baixar " + f.name }); a.appendChild(el("img", { src: url, alt: f.name })); tiras.appendChild(a); });
+    const acoes = el("div", { class: "toolbar" });
+    if (navigator.canShare && navigator.canShare({ files: arquivos })) {
+      const bs = el("button", { class: "btn", type: "button" }, "Compartilhar (WhatsApp…)");
+      bs.addEventListener("click", async () => { try { await navigator.share({ files: arquivos, title: "Panorama @" + R.nome }); } catch (e) {} });
+      acoes.appendChild(bs);
+    }
+    const bd = el("button", { class: "btn ghost", type: "button" }, arquivos.length > 1 ? "Baixar as " + arquivos.length + " imagens" : "Baixar a imagem");
+    bd.addEventListener("click", () => tiras.querySelectorAll("a").forEach((a, i) => setTimeout(() => a.click(), i * 400)));
+    acoes.appendChild(bd);
+    box.appendChild(acoes); box.appendChild(tiras);
+    box.appendChild(el("div", { class: "hint", text: "No celular, também dá para segurar o dedo numa imagem para salvar ou compartilhar." }));
+    fb.textContent = arquivos.length + (arquivos.length > 1 ? " imagens prontas." : " imagem pronta.");
+  } catch (e) { fb.textContent = "Não consegui gerar a imagem: " + e.message + ". Use o PDF."; }
+}
+function textoRel(R) {
+  const L = R.itens, cont = s => L.filter(x => x.st === s).length;
+  const lin = ["*PANORAMA DOS TIMES DE @" + R.nome.toUpperCase() + "*" + (R.semana ? " (após a semana " + R.semana + ", " + R.hoje.slice(0, 5) + ")" : ""),
+    cont("clas") + " garantidos · " + cont("dentro") + " classificando · " + cont("fora") + " fora por enquanto · " + cont("elim") + " eliminados"];
+  const comPicks = R.anos.length && R.rodadas.length;
+  if (comPicks) { const { soma } = somaPicks(R); lin.push("Picks " + R.anos.join("/") + ": " + R.rodadas.map(r => rotRodada(r) + " " + R.anos.map(a => soma[a + "-" + r]).join("/")).join(" · ")); }
+  secoesRel(R).forEach(s => {
+    lin.push("", "*" + s.titulo.toUpperCase() + "*");
+    s.itens.forEach(x => lin.push("• " + x.nome + ": " + (x.rec !== "—" ? x.rec + " · " : "") + ROTULO_REL[x.st] + " (" + x.det + ")" +
+      (comPicks && !x.semPicks ? " · " + R.rodadas.map(r => rotRodada(r) + " " + R.anos.map(a => x.picks[a + "-" + r] == null ? "—" : x.picks[a + "-" + r]).join("/")).join(" · ") : "")));
+  });
+  return lin.join("\n");
+}
+function desenharRelatorio(R) {
+  const box = $("resultado"); box.textContent = "";
+  const fb = el("span", { class: "copied" }), imgs = el("div");
+  const bi = el("button", { class: "btn", type: "button" }, "🖼️ Gerar imagens");
+  bi.addEventListener("click", async () => { bi.disabled = true; await gerarImagensRel(R, imgs, fb); bi.disabled = false; });
+  const bp = el("button", { class: "btn ghost", type: "button" }, "📄 Salvar PDF");
+  bp.addEventListener("click", () => { document.body.classList.add("imprimir-rel"); fb.textContent = "Na janela de impressão, escolha \"Salvar como PDF\"."; setTimeout(() => window.print(), 50); });
+  const bt = el("button", { class: "btn ghost", type: "button" }, "Copiar texto");
+  bt.addEventListener("click", () => copiar(textoRel(R), fb));
+  box.appendChild(el("div", { class: "rel-acoes" }, bi, bp, bt, fb));
+  box.appendChild(imgs);
+  if (R.erros.length) box.appendChild(el("p", { class: "status err", text: "Não consegui ler: " + R.erros.join("; ") + ". " + DICA_LIMITE }));
+  box.appendChild(docRel(R));
+}
+window.addEventListener("afterprint", () => document.body.classList.remove("imprimir-rel"));
+function abrirTank() {
+  if (!$("tankUsuario").value.trim() && pessoalLiberado()) $("tankUsuario").value = "Apenastraja";
+  carregarLigasTank(false); montarSemanasTank(); conferirSemana().then(montarSemanasTank).catch(() => {});
+}
 // texto curto: em cada conferência, os classificados com a posição de agora (1º a 4º nas BFA; 1º a 7º nas outras, com os wildcards marcados)
 const tagSeed = x => x.campeao ? (x.divNome || "campeão") : "wildcard";
 function textoPlayoffs(r) {
@@ -5228,15 +5645,22 @@ $("semana").addEventListener("change", () => { const w = parseInt($("semana").va
 $("rodar").addEventListener("click", rodar);
 $("rodarMeus").addEventListener("click", rodarMeus);
 $("rodarPessoal").addEventListener("click", rodarPessoal);
-$("tankBox").addEventListener("toggle", () => { if ($("tankBox").open) { carregarLigasTank(false); montarSemanasTank(); conferirSemana().then(montarSemanasTank).catch(() => {}); } });
 $("tankTodas").addEventListener("click", () => { const W = semanaAtualTank(); TANK.sel = new Set(Array.from({ length: W }, (_, i) => i + 1)); TANK.selAte = W; montarSemanasTank(); });
 $("tankUltima").addEventListener("click", () => { const W = semanaAtualTank(); TANK.sel = new Set([W]); TANK.selAte = W; montarSemanasTank(); });
 $("rodarTank").addEventListener("click", rodarTank);
+$("relCarregar").addEventListener("click", () => carregarLigasRel(true));
+$("relUsuario").addEventListener("keydown", (e) => { if (e.key === "Enter") carregarLigasRel(true); });
+$("rodarRel").addEventListener("click", rodarRelatorio);
+$("relTodas").addEventListener("click", () => { if (REL.ligas) { REL.sel = new Set(REL.ligas.map(l => l.league_id)); desenharLigasRel(); } });
+$("relNenhuma").addEventListener("click", () => { REL.sel = new Set(); desenharLigasRel(); });
+$("relApostadas").addEventListener("click", () => { if (REL.ligas) { REL.sel = new Set(REL.ligas.filter(l => APOSTA.has(l.league_id)).map(l => l.league_id)); desenharLigasRel(); } });
 $("rodarContender").addEventListener("click", rodarContender);
 $("cBusca").addEventListener("keydown", (e) => { if (e.key === "Enter") rodarContender(); });
 { const b = armazenar.get("bfa-contender-busca"); $("cBusca").value = b || (pessoalLiberado() ? ($("usuarioP").value || "Apenastraja") : ""); }
 $("tankId").addEventListener("keydown", (e) => { if (e.key === "Enter") rodarTank(); });
-$("usuarioP").addEventListener("change", () => { TANK.ligas = null; if ($("tankBox").open) carregarLigasTank(true); });
+$("tankUsuario").addEventListener("change", () => { armazenar.set("bfa-tank-usuario", $("tankUsuario").value.trim()); TANK.ligas = null; carregarLigasTank(true); });
+$("tankLiga").addEventListener("change", () => { if ($("tankLiga").value) armazenar.set("bfa-tank-liga", $("tankLiga").value); });
+$("semEntrar").addEventListener("click", () => { st.grupo = "meus"; desenharAbas(); desenharLigas(); redesenhar(); });
 $("atualizarOf").addEventListener("click", () => carregarListaOficial(true));
 $("enviarOf").addEventListener("click", enviarLocais);
 $("entrarOf").addEventListener("click", liberarPlanilha);
@@ -5248,7 +5672,8 @@ $("salvarUrlOf").addEventListener("click", () => { const u = $("urlOf").value.tr
 $("usuarioP").addEventListener("keydown", (e) => { if (e.key === "Enter") rodarPessoal(); });
 $("usuario").addEventListener("keydown", (e) => { if (e.key === "Enter") rodarMeus(); });
 { const u = armazenar.get("bfa-usuario"); if (u) $("usuario").value = u; }
-if (!liberado()) st.grupo = "meus";
+// sem a senha guardada (aba anônima, aparelho novo), a página abre no login dos comissários; "Seguir sem entrar" vai para Meus times
+if (!liberado()) st.grupo = "comissario";
 desenharAbas();
 desenharLigas();
 const dia = new Date().getDay(); // 2 = terça, 3 = quarta, 4 = quinta, 5 = sexta
@@ -5256,6 +5681,10 @@ setModo(dia === 4 || dia === 5 || (dia === 3 && antecipadoEmBreve()) ? "early" :
 // quarta/quinta: ainda vale olhar o jogo de quinta; nas semanas com o horário de cada antecipado, ignora só o que já começou
 $("meusEarly").checked = horarioAntecipadosAgora() || !(dia === 3 || dia === 4);
 $("pEarly").checked = $("meusEarly").checked;
+$("tEarly").checked = $("meusEarly").checked;
+{ const u = armazenar.get("bfa-tank-usuario"); $("tankUsuario").value = u != null ? u : (pessoalLiberado() ? "Apenastraja" : (armazenar.get("bfa-usuario") || "")); }
+{ const u = armazenar.get("bfa-rel-usuario"); $("relUsuario").value = u || (pessoalLiberado() ? "Apenastraja" : (armazenar.get("bfa-usuario") || "")); }
+if (!liberado()) setTimeout(() => { try { $("senha").focus({ preventScroll: true }); } catch (e) {} }, 0);
 setSemana(1);
 atualizarEstadoNfl();
 // aba deixada aberta no celular: ao voltar para ela, confere de novo a semana atual no Sleeper
@@ -5281,7 +5710,7 @@ window.addEventListener("focus", conferirVersao);
 setTimeout(conferirVersao, 60 * 1000);
 // opções de Meus times e do Meu painel ficam guardadas neste aparelho: ao recarregar a página, não voltam ao padrão
 const OPCOES_GUARDADAS = ["meusQ", "meusBanco", "meusMargemA", "meusMargemD", "meusWaiver", "meusSnap",   // "ignorar antecipados" segue o dia da semana
-  "pQ", "pFranq", "pBanco", "pMargemA", "pMargemD", "pSnapDef", "pWaiver", "pSnap"];
+  "pQ", "pFranq", "pBanco", "pMargemA", "pMargemD", "pSnapDef", "pWaiver", "pSnap", "tMargemA", "tMargemD", "tSnapDef"];
 (function guardarOpcoes() {
   const salvas = armazenar.get("bfa-opcoes") || {};
   OPCOES_GUARDADAS.forEach(id => {
