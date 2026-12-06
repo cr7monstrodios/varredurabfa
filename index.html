@@ -391,7 +391,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 06/12/2026 c (QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 06/12/2026 d (Copa dos Campeões L1 e L2: mínimo 6; QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
 </div>
 
 <script>
@@ -1385,8 +1385,8 @@ const MINHAS_FRANQUIAS = [
   ["Dynast 1", 7, n => /dynasty franchise/.test(n)],
   ["NFL Full", 6, n => /nfl\s*full/.test(n)],
   ["FCL", 6, n => /\bfcl\b/.test(n)],
-  ["Liga dos Campeões L1", 7, n => /campe/.test(n) && temL(n, 1)],
-  ["Liga dos Campeões L2", 7, n => /campe/.test(n) && temL(n, 2)],
+  ["Copa dos Campeões L1", 6, n => /campe/.test(n) && temL(n, 1)],   // mínimo 6 (corrigido em 06/12/2026; antes estava 7)
+  ["Copa dos Campeões L2", 6, n => /campe/.test(n) && temL(n, 2)],
   ["FBB NFC L4", 6, n => /fbb/.test(n) && /\bnfc\b/.test(n) && temL(n, 4)],
   ["FBB AFC L4", 6, n => /fbb/.test(n) && /\bafc\b/.test(n) && temL(n, 4)],
   ["FBB NFC L3", 6, n => /fbb/.test(n) && /\bnfc\b/.test(n) && temL(n, 3)],
