@@ -391,7 +391,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 06/12/2026 b (QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; anti-tank "Só a última" = rodada encerrada)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 06/12/2026 c (QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
 </div>
 
 <script>
@@ -784,11 +784,38 @@ async function carregarJogadores(status) {
 const REGRA_2QB = liga => !!liga && liga.grupo === "bfa";
 const ehQBdeFato = p => !!p && (p.position ? p.position === "QB" : posDe(p).includes("QB"));
 const qbTitularNFL = p => Number(p && p.depth_chart_order) === 1 && (!p.depth_chart_position || p.depth_chart_position === "QB");
+const idsDoElenco = (r, elenco) => [...new Set(elenco && elenco.length ? elenco : (r.players || []))].filter(id => id && id !== "0");
+const emIR = (r, id, p, statusDe) => (r.reserve || []).includes(id) || (statusDe ? statusDe(id, p) : p.injury_status) === "IR";
+// QBs titulares na NFL do elenco, sem contar quem está em IR
+function qbsTitularesNFL(r, players, elenco, statusDe) {
+  return idsDoElenco(r, elenco).map(id => ({ id, p: players[id] })).filter(x => ehQBdeFato(x.p) && x.p.team && qbTitularNFL(x.p) && !emIR(r, x.id, x.p, statusDe));
+}
+// time sem QB titular no elenco (só comissários): os QBs que ele tem, para saber o porquê
+function descQBsDoElenco(r, players, elenco, statusDe) {
+  const l = idsDoElenco(r, elenco).map(id => ({ id, p: players[id] })).filter(x => ehQBdeFato(x.p))
+    .map(x => nomeNatural(x.p) + " (" + (!x.p.team ? "sem time" : x.p.team + ", " + (emIR(r, x.id, x.p, statusDe) ? "IR" : "reserva")) + ")");
+  return l.length ? "só tem " + juntarN(l) : "nenhum QB no elenco";
+}
+// QBs titulares na NFL que não estão em nenhum elenco da liga (livres na waiver), fora os de IR
+function qbsTitularesLivres(listas, players, statusDe) {
+  const donos = new Set(); listas.forEach(l => (l || []).forEach(id => donos.add(id)));
+  return Object.entries(players).filter(([id, p]) => ehQBdeFato(p) && p.team && qbTitularNFL(p) && !donos.has(id) && (statusDe ? statusDe(id, p) : p.injury_status) !== "IR")
+    .map(([id, p]) => nomeNatural(p) + " (" + p.team + ")").sort();
+}
+// quando a liga tem time com QBs titulares de 2 times: quem ficou sem QB titular e quem está livre (só comissários, nunca no grupo)
+function blocoSemQB(r, comCampanha) {
+  const wrap = el("div");
+  wrap.appendChild(el("div", { class: "foot", text: "🔎 Sem QB titular no elenco (só comissários, não vai para o grupo): o GM também tem que procurar um QB e avisar os comissários que está sem." }));
+  if (r.semQB && r.semQB.length) { const ul = el("ul", { class: "lst" }); r.semQB.forEach(t => ul.appendChild(el("li", { class: "info" }, quemTerca(t, comCampanha) + ": " + t.semQB + "."))); wrap.appendChild(ul); }
+  else wrap.appendChild(el("p", { class: "foot", text: "Nenhum time sem QB titular." }));
+  if (r.qbLivres) wrap.appendChild(el("p", { class: "foot", text: r.qbLivres.length ? "QB titular livre na waiver: " + juntarN(r.qbLivres) + "." : "Nenhum QB titular livre na waiver." }));
+  return wrap;
+}
+const linhasSemQB = (r, comCampanha) => !(r.times || []).some(t => t.qb2) ? [] :
+  [...(r.semQB || []).map(t => "• 🔎 Sem QB titular: " + quemTerca(t, comCampanha) + ", " + t.semQB + "."),
+   ...(r.qbLivres ? [r.qbLivres.length ? "• QB titular livre na waiver: " + juntarN(r.qbLivres) + "." : "• Nenhum QB titular livre na waiver."] : [])];
 function qbsDeTimesDiferentes(r, players, titulares, elenco, statusDe) {
-  const ir = new Set(r.reserve || []);
-  const ids = [...new Set(elenco && elenco.length ? elenco : (r.players || []))].filter(id => id && id !== "0");
-  const qbs = ids.map(id => ({ id, p: players[id] })).filter(x => ehQBdeFato(x.p) && x.p.team && qbTitularNFL(x.p) &&
-    !ir.has(x.id) && (statusDe ? statusDe(x.id, x.p) : x.p.injury_status) !== "IR");
+  const qbs = qbsTitularesNFL(r, players, elenco, statusDe);
   const times = [...new Set(qbs.map(x => x.p.team))];
   if (times.length < 2) return null;
   const tit = new Set(titulares || []), taxi = new Set(r.taxi || []);
@@ -854,12 +881,14 @@ function avaliarLiga(liga, dados, ctx) {
     const formacao = liga.formacao ? avaliarFormacao(league, titulares, ctx.players) : null;
     // QBs titulares: vale também para o time de bye (conferido no sábado); na quinta, só os times dos jogos antecipados
     const qb2 = REGRA_2QB(liga) && (escopo === "verificar" || (escopo === "bye" && ctx.modo === "dom")) ? qbsDeTimesDiferentes(r, ctx.players, titulares, r.players, ctx.statusDe) : null;
-    times.push({ franquia: f, gm: u.display_name || "?", time: (u.metadata || {}).team_name || "", validos, total: daFranquia.length, qb2,
+    const semQB = REGRA_2QB(liga) && !qbsTitularesNFL(r, ctx.players, r.players, ctx.statusDe).length ? descQBsDoElenco(r, ctx.players, r.players, ctx.statusDe) : null;
+    times.push({ franquia: f, gm: u.display_name || "?", time: (u.metadata || {}).team_name || "", validos, total: daFranquia.length, qb2, semQB,
       jogadores: daFranquia, escopo, outros, banco, reservas, abaixo: escopo === "verificar" && validos < liga.min,
       irregular: escopo === "verificar" && daFranquia.some(j => !j.conta), formacao, foraFormacao: !!(formacao && !formacao.ok) });
   }
   times.sort((a, b) => a.gm.localeCompare(b.gm, "pt-BR", { sensitivity: "base" }));
-  return { liga, times, avisos };
+  const comQB2 = times.some(t => t.qb2);
+  return { liga, times, avisos, semQB: comQB2 ? times.filter(t => t.semQB) : [], qbLivres: comQB2 ? qbsTitularesLivres(rosters.map(r => r.players), ctx.players, ctx.statusDe) : null };
 }
 function juntar(a) { return a.length <= 1 ? a.join("") : a.slice(0, -1).join(", ") + " E " + a[a.length - 1]; }
 function frases(t) {
@@ -989,9 +1018,10 @@ function desenharResultado(resultados, ctx) {
     box.appendChild(nav);
   }
   let bBanco = null;
-  if (ctx.banco) {
-    bBanco = el("button", { class: "btn ghost", type: "button" }, "Copiar reservas fortes (só comissários)");
-    bBanco.addEventListener("click", () => copiar(textoAlertas(resultados, ctx, "RESERVAS FORTES NO BANCO"), fb));
+  const algumQB2 = resultados.some(r => r.times.some(t => t.qb2));
+  if (ctx.banco || algumQB2) {
+    bBanco = el("button", { class: "btn ghost", type: "button" }, ctx.banco ? "Copiar reservas fortes" + (algumQB2 ? " e QBs" : "") + " (só comissários)" : "Copiar QBs (só comissários)");
+    bBanco.addEventListener("click", () => copiar(textoAlertas(resultados, ctx, ctx.banco ? (algumQB2 ? "RESERVAS FORTES E QBS" : "RESERVAS FORTES NO BANCO") : "QBS TITULARES"), fb));
   }
   const comFormacao = resultados.some(r => r.liga.formacao);
   const totForm = resultados.reduce((s, r) => s + r.times.filter(t => t.foraFormacao).length, 0);
@@ -1035,6 +1065,7 @@ function desenharResultado(resultados, ctx) {
     if (qb2.length) {
       body.appendChild(el("div", { class: "foot", text: "🚨 Possível W.O.: QBs titulares na NFL (1º no depth chart do Sleeper) de times diferentes no elenco, escalados, no banco ou no taxi; IR não conta" }));
       const ulq = el("ul", { class: "lst" }); qb2.forEach(t => ulq.appendChild(el("li", { class: "wo" }, fraseQB2(t)))); body.appendChild(ulq);
+      body.appendChild(blocoSemQB(r, false));
     }
     if (r.liga.formacao && r.times.length) body.appendChild(blocoFormacao(r));
     if (outros.length) {
@@ -4618,11 +4649,16 @@ function avaliarTerca(liga, dados, ctx) {
     // QBs titulares de times diferentes no elenco da rodada (regra das BFA, vale também na bye): possível W.O., os comissários confirmam
     const qb2 = REGRA_2QB(liga) ? qbsDeTimesDiferentes(r, ctx.players, titulares, m.players, ctx.statusVarredura || ctx.statusDe) : null;
     const avisadoQB = !!qb2 && ((ctx.flagsQB || {})[liga.id] || []).includes(f);
+    const stQB = ctx.statusVarredura || ctx.statusDe;
+    const semQB = REGRA_2QB(liga) && !qbsTitularesNFL(r, ctx.players, m.players, stQB).length ? descQBsDoElenco(r, ctx.players, m.players, stQB) : null;
     const nWO = numeroOcorrencia(liga.nome, f, "WO", ctx.semana), nEI = numeroOcorrencia(liga.nome, f, "Escalação irregular", ctx.semana);
-    times.push({ franquia: f, gm: u.display_name || "?", camp: campanhaDe(rosters, r), validos, jogadores: daFranquia, bye, wo, qb2, avisadoQB, avisado, alertas, curtos, descartados, grave, nWO, nEI, formacao, titulares, foraFormacao: !!(formacao && !formacao.ok), reservaForte, reservaMedia, reservaVermelha, envolvidos, reincidente });
+    times.push({ franquia: f, gm: u.display_name || "?", camp: campanhaDe(rosters, r), validos, jogadores: daFranquia, bye, wo, qb2, avisadoQB, semQB, avisado, alertas, curtos, descartados, grave, nWO, nEI, formacao, titulares, foraFormacao: !!(formacao && !formacao.ok), reservaForte, reservaMedia, reservaVermelha, envolvidos, reincidente });
   }
   times.sort((a, b) => a.gm.localeCompare(b.gm, "pt-BR", { sensitivity: "base" }));
-  return { liga, times, avisos, terca: true };
+  const comQB2 = times.some(t => t.qb2);
+  const elencos = rosters.map(r => (porRoster[r.roster_id] || {}).players || r.players || []);
+  return { liga, times, avisos, terca: true, semQB: comQB2 ? times.filter(t => t.semQB) : [],
+    qbLivres: comQB2 ? qbsTitularesLivres(elencos, ctx.players, ctx.statusVarredura || ctx.statusDe) : null };
 }
 // "@gm (Franquia, 2-8 · 30º de 32)": campanha junto do time, para os comissários (não vai na mensagem do grupo)
 const quemTerca = (t, comCampanha) => "@" + t.gm + " (" + t.franquia + (comCampanha && t.camp ? ", " + txtCampanha(t.camp) : "") + ")";
@@ -4711,7 +4747,8 @@ function textoAlertas(resultados, ctx, titulo) {
   let algum = false;
   for (const r of resultados) {
     const ts = r.times.filter(t => (t.alertas && t.alertas.length) || (t.banco && t.banco.length) || t.qb2).sort((a, b) => ((b.grave || b.qb2) ? 1 : 0) - ((a.grave || a.qb2) ? 1 : 0));
-    if (!ts.length) continue; algum = true;
+    const semQB = linhasSemQB(r, true);
+    if (!ts.length && !semQB.length) continue; algum = true;
     linhas.push("", "*" + r.liga.nome.toUpperCase() + "*");
     ts.forEach(t => {
       const qb = t.qb2 ? "🚨 Possível W.O., QBs titulares de " + t.qb2.times.length + " times no elenco: " + txtQBs(t.qb2) + (r.terca && woQB(r, ctx, t) ? " (W.O. confirmado)." : ".") : "";
@@ -4719,6 +4756,7 @@ function textoAlertas(resultados, ctx, titulo) {
       linhas.push("• " + (t.reservaForte ? "🔍 " : "") + quemTerca(t, true) + ": " + [qb, resto].filter(Boolean).join(" ") +
         (r.terca && preMarcada(ctx.semana, r.liga.id, t.franquia) && !irregularMarcada(ctx.semana, r.liga.id, t.franquia) ? " [pré-EI]" : ""));
     });
+    semQB.forEach(l => linhas.push(l));
   }
   if (!algum) linhas.push("", "Nada para analisar.");
   return linhas.join("\n");
@@ -4866,6 +4904,7 @@ function desenharTerca(resultados, ctx) {
           quemTerca(t, true) + " " + txtQB2Terca(t) + extra));
       });
       body.appendChild(ulq);
+      body.appendChild(blocoSemQB(r, true));
     }
     if (al.length) {
       body.appendChild(el("div", { class: "foot", text: "Para análise (só comissários): marque \"irregular\" em quem se enquadra (entra na mensagem de W.O. e no Registro) ou \"pré-EI\" num caso isolado: fica só entre os comissários (não pune e não vai para o grupo); se o mesmo jogador repetir na semana seguinte, o time aparece em vermelho como reincidente (🔁)" }));
