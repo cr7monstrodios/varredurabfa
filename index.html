@@ -391,7 +391,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 09/12/2026 a (GM trocado conta 0 W.O.; W.O. por status sem aviso na varredura não vale; botão "retirar" W.O. na terça; Copa dos Campeões L1 e L2: mínimo 6; QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 09/12/2026 b (semana 12 da New Gen no histórico; GM trocado conta 0 W.O.; W.O. por status sem aviso na varredura não vale; botão "retirar" W.O. na terça; Copa dos Campeões L1 e L2: mínimo 6; QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
 </div>
 
 <script>
@@ -4433,7 +4433,11 @@ const REGISTRO_WO_EI = { em: "03/12/2026", linhas: [
   [11, "BFA BGL", "Chargers", "WO"],
   [11, "BFA BGL", "Ravens", "Escalação irregular"],
   [11, "BFA BGL", "Falcons", "Escalação irregular"],
-  [12, "BFA New Gen", "Vikings", "WO"],   // W.O. anterior do Vikings (Andreas), que faltava no histórico; lançar na planilha para ficar igual
+  [12, "BFA New Gen", "Vikings", "WO"],   // semana 12 da New Gen (conferência de 01/12), colada pelo Trajano; ainda não está no Registro da planilha
+  [12, "BFA New Gen", "Eagles", "WO"],
+  [12, "BFA New Gen", "Vikings", "Escalação irregular"],
+  [12, "BFA New Gen", "Broncos", "Escalação irregular"],
+  [12, "BFA New Gen", "Dolphins", "Escalação irregular"],
   [12, "BFA Indiana Jones", "Packers", "Escalação irregular"],
   [12, "BFA Fab One", "Steelers", "Escalação irregular"]
 ] };
