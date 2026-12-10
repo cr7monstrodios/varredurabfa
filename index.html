@@ -391,7 +391,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 10/12/2026 a (semanas 12 e 13 completas no histórico; draft: GM trocado ainda perde 1 posição se teve W.O.; GM trocado conta 0 W.O.; W.O. por status sem aviso na varredura não vale; botão "retirar" W.O. na terça; Copa dos Campeões L1 e L2: mínimo 6; QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 10/12/2026 b (quinta: outros avisos só para a franquia que joga hoje; terça: 2 titulares OUT com opção no banco = EI marcada; semanas 12 e 13 completas no histórico; draft: GM trocado ainda perde 1 posição se teve W.O.; GM trocado conta 0 W.O.; W.O. por status sem aviso na varredura não vale; botão "retirar" W.O. na terça; Copa dos Campeões L1 e L2: mínimo 6; QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
 </div>
 
 <script>
@@ -854,7 +854,9 @@ function avaliarLiga(liga, dados, ctx) {
     // outros avisos (não contam para WO): spot vazio, jogador de bye, sem time, não franchise com status ruim
     const outros = [];
     const liga32 = rosters.length >= 32;   // liga de 32: QB e kicker de bye da franquia são inevitáveis, não entram no aviso
-    if (ctx.outros) {
+    // na quinta (antecipados), os outros avisos só vão para quem tem a franquia num jogo de hoje; o resto fica para a varredura de sábado
+    // (jogador do jogo de hoje que estiver OUT num time de outra franquia aparece na terça, como escalação irregular se tiver opção no banco)
+    if (ctx.outros && !(ctx.modo === "early" && escopo !== "verificar")) {
       if (ctx.modo === "dom") {
         const vazios = titulares.filter(id => !id || id === "0").length;
         if (vazios) outros.push(vazios + (vazios > 1 ? " SPOTS VAZIOS" : " SPOT VAZIO"));
@@ -4584,13 +4586,14 @@ function avaliarTerca(liga, dados, ctx) {
       if (est === "bye") { naoJogou.push({ i, slot, id, p, txt: quem + " estava de bye", curto: quemN(p) + " de bye", isento: rosters.length >= 32 && ehQbOuK(p) }); return; }
       const s = ctx.statusDe(id, p);
       if (s && s !== "Questionable" && !(wo && p.team === sig))
-        naoJogou.push({ i, slot, id, p, txt: quem + " estava " + situacaoN(s) + " na varredura", curto: quemN(p) + " " + situacaoN(s) });
+        naoJogou.push({ i, slot, id, p, status: s, txt: quem + " estava " + situacaoN(s) + " na varredura", curto: quemN(p) + " " + situacaoN(s) });
     });
     // 1) sem QB: nenhum QB titular jogou numa liga que tem vaga de QB (grave mesmo sem QB no banco).
     //    Em liga de 32 times, QB de bye não é irregular: todo time tem o seu QB de bye em alguma rodada.
     //    Sem QB no banco para jogar, também não é grave se o QB do elenco naquela semana estava de bye (liga de 32; o elenco é o da rodada,
     //    então vale mesmo que o GM já tenha dispensado o QB de bye depois) ou se não havia QB livre na waiver que tenha jogado a rodada.
     let grave = false;
+    let outComOpcao = 0;   // titulares OUT/IR/etc. na varredura com opção no banco: 2 ou mais = escalação irregular (marcada sozinha na terça)
     const naVagaQB = naoJogou.filter(x => x.slot === "QB");
     const soByeEm32 = rosters.length >= 32 && naVagaQB.length > 0 && naVagaQB.every(x => x.isento);
     if (!soByeEm32 && rp.slice(0, titulares.length).includes("QB") && !titulares.some(id => id && id !== "0" && ctx.players[id] && ehQB(ctx.players[id]) && jogaria(id, ctx.players[id]))) {
@@ -4601,7 +4604,7 @@ function avaliarTerca(liga, dados, ctx) {
       const ops = opcoesPara("QB");
       const qbByeElenco = [...new Set(m.players || r.players || [])].find(id => ctx.players[id] && ehQB(ctx.players[id]) && ctx.players[id].team && (ctx.cal[ctx.players[id].team] || "normal") === "bye");
       if (ops.length) {
-        grave = true; usadosB.add(ops[0]);
+        grave = true; usadosB.add(ops[0]); outComOpcao += naVaga.filter(x => x.status).length;
         naVaga.forEach(x => { if (x.id) envolver(x.id, "titular"); }); envolver(ops[0], "banco");
         alertas.push("🚨 Jogou sem QB, que é posição premium (delito grave): " + comeco + ", mesmo com " + txtOp(ops) + " no banco.");
         curtos.push("🚨 sem QB (" + comecoC + ") · " + txtOpCurto(ops));
@@ -4629,7 +4632,7 @@ function avaliarTerca(liga, dados, ctx) {
       const ops = opcoesPara(x.slot, x.p);
       const sv = ops.length ? snapVermelho(ops[0], med[ops[0]]) : null;
       if (sv != null) reservaVermelha = true;
-      if (ops.length) { usadosB.add(ops[0]); if (x.id) envolver(x.id, "titular"); envolver(ops[0], "banco"); alertas.push((sv != null ? "🔴 " : "") + maiuscula(x.txt) + (x.vazio ? "" : " e ficou como titular") + ", mesmo com " + txtOp(ops) + " no banco." +
+      if (ops.length) { usadosB.add(ops[0]); if (x.status) outComOpcao++; if (x.id) envolver(x.id, "titular"); envolver(ops[0], "banco"); alertas.push((sv != null ? "🔴 " : "") + maiuscula(x.txt) + (x.vazio ? "" : " e ficou como titular") + ", mesmo com " + txtOp(ops) + " no banco." +
           (sv != null ? " " + nomeNatural(ctx.players[ops[0]]) + " tem média " + num(med[ops[0]]) + " e jogou " + Math.round(sv) + "% dos snaps de ataque." : ""));
         curtos.push(maiuscula(x.curto) + " · " + txtOpCurto(ops)); }
       else descartados.push(maiuscula(x.txt) + semOpcao(x.slot, x.p) + ".");
@@ -4702,7 +4705,7 @@ function avaliarTerca(liga, dados, ctx) {
     const stQB = ctx.statusVarredura || ctx.statusDe;
     const semQB = REGRA_2QB(liga) && !qbsTitularesNFL(r, ctx.players, m.players, stQB).length ? descQBsDoElenco(r, ctx.players, m.players, stQB) : null;
     const nWO = numeroOcorrencia(liga.nome, f, "WO", ctx.semana), nEI = numeroOcorrencia(liga.nome, f, "Escalação irregular", ctx.semana);
-    times.push({ franquia: f, gm: u.display_name || "?", camp: campanhaDe(rosters, r), validos, jogadores: daFranquia, bye, wo, woBruto, retirado, semAviso, qb2, avisadoQB, semQB, avisado, alertas, curtos, descartados, grave, nWO, nEI, formacao, titulares, foraFormacao: !!(formacao && !formacao.ok), reservaForte, reservaMedia, reservaVermelha, envolvidos, reincidente });
+    times.push({ franquia: f, gm: u.display_name || "?", camp: campanhaDe(rosters, r), validos, jogadores: daFranquia, bye, wo, woBruto, retirado, semAviso, qb2, avisadoQB, semQB, avisado, alertas, curtos, descartados, grave, outComOpcao, nWO, nEI, formacao, titulares, foraFormacao: !!(formacao && !formacao.ok), reservaForte, reservaMedia, reservaVermelha, envolvidos, reincidente });
   }
   times.sort((a, b) => a.gm.localeCompare(b.gm, "pt-BR", { sensitivity: "base" }));
   const comQB2 = times.some(t => t.qb2);
@@ -4769,6 +4772,20 @@ const irregularesDa = (res, ctx) => res.times.filter(t => t.alertas && t.alertas
 // pré-escalação irregular: caso isolado, só aviso (não pune nem vai para a mensagem do grupo). Guarda os jogadores envolvidos:
 // se o mesmo jogador, no mesmo papel, repetir na semana seguinte, o time aparece como reincidente (🔁) para marcar como irregular.
 const chavePre = semana => "bfa-pre-" + temporadaAtual() + "-" + semana;
+// Regra: 2 ou mais titulares OUT/IR/etc. na varredura com opção no banco = escalação irregular. A terça marca sozinha, uma vez por semana e time;
+// se os comissários desmarcarem, não marca de novo (fica guardado em "bfa-2out-…").
+const chaveDoisOut = semana => "bfa-2out-" + temporadaAtual() + "-" + semana;
+function marcarDoisOut(resultados, semana) {
+  const feitos = new Set(armazenar.get(chaveDoisOut(semana)) || []);
+  let mudou = false;
+  resultados.forEach(r => (r.times || []).forEach(t => {
+    if (!(t.outComOpcao >= 2) || !t.alertas || !t.alertas.length) return;
+    const k = r.liga.id + "|" + t.franquia; if (feitos.has(k)) return;
+    feitos.add(k); mudou = true;
+    if (!irregularMarcada(semana, r.liga.id, t.franquia)) { marcarIrregular(semana, r.liga.id, t.franquia, true); marcarPre(semana, r.liga.id, t.franquia, null); }
+  }));
+  if (mudou) armazenar.set(chaveDoisOut(semana), [...feitos]);
+}
 const preMarcada = (semana, ligaId, franquia) => !!(((armazenar.get(chavePre(semana)) || {})[ligaId] || {})[franquia]);
 function marcarPre(semana, ligaId, franquia, envolvidos) {
   const m = armazenar.get(chavePre(semana)) || {}; const l = m[ligaId] || {};
@@ -4991,10 +5008,10 @@ function desenharTerca(resultados, ctx) {
           if (cbP.checked) marcarIrregular(ctx.semana, r.liga.id, t.franquia, false);
           redesenhar();
         });
-        ul2.appendChild(el("li", { class: marcada || t.grave || t.reservaVermelha || t.reincidente ? "wo" : t.reservaForte || pre ? "warn" : "info" },
+        ul2.appendChild(el("li", { class: marcada || t.grave || t.reservaVermelha || t.reincidente || t.outComOpcao >= 2 ? "wo" : t.reservaForte || pre ? "warn" : "info" },
           el("label", { class: "marca" }, cb, el("span", { text: "irregular" })),
           el("label", { class: "marca" }, cbP, el("span", { text: "pré-EI" })),
-          (t.reservaForte ? "🔍 " : "") + quemTerca(t, true) + ": " + emFrases(t.alertas) + (t.nEI ? " " + fraseNumEI(t.nEI, !marcada) : "") +
+          (t.reservaForte ? "🔍 " : "") + quemTerca(t, true) + ": " + emFrases(t.alertas) + (t.outComOpcao >= 2 ? " " + t.outComOpcao + " titulares fora (OUT, IR...) com opção no banco: pela regra, escalação irregular" + (marcada ? " (marcado pelo site; dá para desmarcar)." : ".") : "") + (t.nEI ? " " + fraseNumEI(t.nEI, !marcada) : "") +
           (pre ? " Pré-EI (só para os comissários, não vai para o grupo): se " + juntarN((t.envolvidos || []).map(e => e.nome)) + " repetir na semana " + (ctx.semana + 1) + ", vira escalação irregular." : "")));
       });
       body.appendChild(ul2);
@@ -5317,6 +5334,7 @@ async function rodarTerca(ligas, grupo, semana, btn, status) {
       feitas++; status("Lendo ligas… " + feitas + "/" + ligas.length);
     }));
     resultados.sort((a, b) => LIGAS.indexOf(a.liga) - LIGAS.indexOf(b.liga));
+    marcarDoisOut(resultados, semana);
     st.res[grupo] = { tipo: "terca", resultados, ctx };
     if (st.grupo === grupo) desenharTerca(resultados, ctx);
     if (resultados.some(r => r.times.some(t => ehWO(r, ctx, t)))) conferirZerados();   // o aviso de W.O. para zerar passa a incluir os desta conferência
