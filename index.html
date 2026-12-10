@@ -391,7 +391,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 06/12/2026 d (Copa dos Campeões L1 e L2: mínimo 6; QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 09/12/2026 a (GM trocado conta 0 W.O.; W.O. por status sem aviso na varredura não vale; botão "retirar" W.O. na terça; Copa dos Campeões L1 e L2: mínimo 6; QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
 </div>
 
 <script>
@@ -4350,7 +4350,7 @@ function textoDefesas(res) {
 
 // ---------------------------------------------------------------- terça: numeração de W.O. e EI
 // Histórico do Registro da planilha (semana, liga, time, tipo e, se for o caso, "GM trocado"; sem os anulados). Linha sem semana = migrada da planilha antiga, conta como anterior.
-// Troca de GM (regra): as escalações irregulares do GM anterior deixam de valer e os W.O. dele contam como 1 só.
+// Troca de GM (regra): as escalações irregulares e os W.O. do GM anterior contam 0 na numeração (a perda de 1 posição no draft, pelo regulamento, vem da planilha).
 // REGISTRO_INICIO
 const REGISTRO_WO_EI = { em: "03/12/2026", linhas: [
   [null, "BFA Franchise", "Buccaneers", "WO"],
@@ -4367,8 +4367,8 @@ const REGISTRO_WO_EI = { em: "03/12/2026", linhas: [
   [null, "BFA New Gen", "Jets", "WO"],
   [null, "BFA New Gen", "Jets", "WO"],
   [null, "BFA New Gen", "Panthers", "WO"],
-  [null, "BFA Sorte", "Commanders", "WO"],
-  [null, "BFA Sorte", "Commanders", "WO"],
+  [null, "BFA Sorte", "Commanders", "WO", "GM trocado"],   // GM novo (Victor): os W.O. do GM anterior contam 0 na numeração
+  [null, "BFA Sorte", "Commanders", "WO", "GM trocado"],
   [null, "BFA Sorte", "Titans", "WO"],
   [null, "BFA Indiana Jones", "Cardinals", "WO"],
   [null, "BFA Indiana Jones", "Chiefs", "WO"],
@@ -4433,6 +4433,7 @@ const REGISTRO_WO_EI = { em: "03/12/2026", linhas: [
   [11, "BFA BGL", "Chargers", "WO"],
   [11, "BFA BGL", "Ravens", "Escalação irregular"],
   [11, "BFA BGL", "Falcons", "Escalação irregular"],
+  [12, "BFA New Gen", "Vikings", "WO"],   // W.O. anterior do Vikings (Andreas), que faltava no histórico; lançar na planilha para ficar igual
   [12, "BFA Indiana Jones", "Packers", "Escalação irregular"],
   [12, "BFA Fab One", "Steelers", "Escalação irregular"]
 ] };
@@ -4443,7 +4444,7 @@ function numeroOcorrencia(ligaNome, time, tipo, semana) {
   const L = normReg(ligaNome), T = normReg(time), K = normReg(tipo);
   const ant = REGISTRO_WO_EI.linhas.filter(r => normReg(r[1]) === L && normReg(r[2]) === T && normReg(r[3]) === K && (r[0] == null || r[0] < semana));
   const doAnterior = ant.filter(r => r[4] === "GM trocado").length;
-  return ant.length - doAnterior + (K === "wo" ? Math.min(1, doAnterior) : 0) + 1;
+  return ant.length - doAnterior + 1;   // GM trocado: o que era do GM anterior conta 0 (a perda de 1 posição do regulamento fica na planilha)
 }
 
 // ---------------------------------------------------------------- terça: textos em frases (sem caixa alta)
@@ -4479,7 +4480,12 @@ function avaliarTerca(liga, dados, ctx) {
       return { id, nome: nomeDe(p), nomeN: quemN(p), status: s, conta: !s || s === "Questionable" };
     });
     const validos = daFranquia.filter(j => j.conta).length;
-    const wo = !bye && validos < liga.min;
+    const woBruto = !bye && validos < liga.min;
+    // W.O. causado só por jogador OUT/IR/etc. na varredura: se o GM não foi avisado na varredura oficial, não vale como W.O.
+    const porStatus = woBruto && validos + daFranquia.filter(j => !j.conta).length >= liga.min;
+    const semAviso = porStatus && !!ctx.temOficial && !(ctx.flags[liga.id] || []).includes(f);
+    const retirado = woBruto && woRetirado(ctx.semana, liga.id, f);   // retirado à mão pelos comissários
+    const wo = woBruto && !semAviso && !retirado;
     // Para análise de escalação irregular (regras dos comissários):
     // 1) jogar sem QB é delito grave (posição premium);
     // 2) reserva forte que ficou no banco: se pontuou perto da média usada na varredura (80% ou mais) e mais que o titular, alerta forte;
@@ -4488,6 +4494,7 @@ function avaliarTerca(liga, dados, ctx) {
     // 3) titular que não jogou (vazio, sem time, bye, OUT/IR/SUS... na varredura) só conta se havia opção no banco para a vaga;
     //    titular que jogou e era "pior" só conta se o reserva fez mais pontos que ele.
     const alertas = [], descartados = [], curtos = [];
+    if (semAviso) descartados.push("Ficou com " + validos + " de " + liga.min + " franchises por status na varredura (" + juntarN(daFranquia.filter(j => !j.conta).map(j => j.nomeN + " " + situacaoN(j.status))) + "), mas não foi avisado na varredura: não vale como W.O.");
     // jogadores envolvidos nos casos: "banco" = reserva que ficou no banco; "titular" = titular que não jogou e ficou escalado (pré-EI e reincidência)
     const envolvidos = [];
     const envolver = (id, papel, nome) => { if (id && !envolvidos.some(e => e.id === id && e.papel === papel)) envolvidos.push({ id, nome: nome || nomeNatural(ctx.players[id]), papel }); };   // curtos: versão enxuta para a mensagem do grupo (quem não jogou e quem tinha no banco)
@@ -4652,7 +4659,7 @@ function avaliarTerca(liga, dados, ctx) {
     const stQB = ctx.statusVarredura || ctx.statusDe;
     const semQB = REGRA_2QB(liga) && !qbsTitularesNFL(r, ctx.players, m.players, stQB).length ? descQBsDoElenco(r, ctx.players, m.players, stQB) : null;
     const nWO = numeroOcorrencia(liga.nome, f, "WO", ctx.semana), nEI = numeroOcorrencia(liga.nome, f, "Escalação irregular", ctx.semana);
-    times.push({ franquia: f, gm: u.display_name || "?", camp: campanhaDe(rosters, r), validos, jogadores: daFranquia, bye, wo, qb2, avisadoQB, semQB, avisado, alertas, curtos, descartados, grave, nWO, nEI, formacao, titulares, foraFormacao: !!(formacao && !formacao.ok), reservaForte, reservaMedia, reservaVermelha, envolvidos, reincidente });
+    times.push({ franquia: f, gm: u.display_name || "?", camp: campanhaDe(rosters, r), validos, jogadores: daFranquia, bye, wo, woBruto, retirado, semAviso, qb2, avisadoQB, semQB, avisado, alertas, curtos, descartados, grave, nWO, nEI, formacao, titulares, foraFormacao: !!(formacao && !formacao.ok), reservaForte, reservaMedia, reservaVermelha, envolvidos, reincidente });
   }
   times.sort((a, b) => a.gm.localeCompare(b.gm, "pt-BR", { sensitivity: "base" }));
   const comQB2 = times.some(t => t.qb2);
@@ -4675,6 +4682,14 @@ function woCurto(t, min) {
   const ruins = t.jogadores.filter(j => !j.conta).map(j => String(j.nomeN || j.nome).replace(/ \(.*\)$/, "") + " " + (SITUACAO_N[j.status] || j.status).replace(/^em /, ""));
   return "@" + t.gm + " (" + t.franquia + "): " + t.validos + " de " + min + " franchises" + (ruins.length ? " (" + ruins.join(", ") + ")" : "") + (t.avisado ? ", avisado" : "") +
     (t.nWO ? " · " + t.nWO + "º W.O.: " + ESCADA_WO_N[Math.min(t.nWO, 5) - 1] : "");
+}
+// W.O. retirado à mão pelos comissários na terça (guardado neste aparelho, por semana)
+const chaveWoRet = semana => "bfa-woret-" + temporadaAtual() + "-" + semana;
+const woRetirado = (semana, ligaId, franquia) => ((armazenar.get(chaveWoRet(semana)) || {})[ligaId] || []).includes(franquia);
+function retirarWo(semana, ligaId, franquia, sim) {
+  const m = armazenar.get(chaveWoRet(semana)) || {}; const l = new Set(m[ligaId] || []);
+  if (sim) l.add(franquia); else l.delete(franquia);
+  m[ligaId] = [...l]; armazenar.set(chaveWoRet(semana), m);
 }
 // W.O. por QBs titulares de times diferentes no elenco (regra das BFA): confirmado pelos comissários na terça (guardado neste aparelho, por semana)
 const chaveWoQB = semana => "bfa-woqb-" + temporadaAtual() + "-" + semana;
@@ -4868,7 +4883,7 @@ function desenharTerca(resultados, ctx) {
   ctx.avisosSnap.forEach(a => box.appendChild(el("p", { class: "status err", text: a })));
   if (ctx.fontes && ctx.fontes.length) box.appendChild(el("p", { class: "foot", text: "Status usados — " + ctx.fontes.join(" · ") }));
   if (resultados.some(r => r.liga.grupo === "bfa")) box.appendChild(el("p", { class: "foot", text: "Numeração de W.O. e escalação irregular (por time na liga): pelo Registro da planilha" +
-    (REGISTRO_WO_EI.em ? " como estava em " + REGISTRO_WO_EI.em : "") + ", mais a ocorrência desta semana. Anulados não contam; com GM trocado, as escalações irregulares do GM anterior não contam e os W.O. dele contam como 1." }));
+    (REGISTRO_WO_EI.em ? " como estava em " + REGISTRO_WO_EI.em : "") + ", mais a ocorrência desta semana. Anulados não contam; com GM trocado, as escalações irregulares e os W.O. do GM anterior contam 0 (a perda de 1 posição fica na planilha)." }));
   const trocEsc = (ctx.trocados || []).filter(x => resultados.some(r => r.times.some(t => (t.titulares || []).includes(x.id))));
   if (trocEsc.length) box.appendChild(el("p", { class: "foot", text: "Trocados depois da rodada (contam pelo time em que jogaram a semana " + ctx.semana + "): " +
     trocEsc.map(x => x.nome + " pelo " + x.naRodada + " (hoje " + x.hoje + ")").join(", ") + "." }));
@@ -4884,7 +4899,13 @@ function desenharTerca(resultados, ctx) {
     const body = el("div", { class: "card-b" });
     if (r.erro) body.appendChild(el("div", { class: "status err", text: r.erro }));
     if (r.avisos && r.avisos.length) body.appendChild(el("div", { class: "status err", text: "Não identifiquei a franquia de: " + r.avisos.join(", ") + "." }));
-    if (wo.length) { const ul = el("ul", { class: "lst" }); wo.forEach(t => ul.appendChild(el("li", { class: "wo" }, fraseWOTerca(t, r.liga.min, woQB(r, ctx, t))))); body.appendChild(ul); }
+    const alternar = (t, retirar) => { retirarWo(ctx.semana, r.liga.id, t.franquia, retirar); t.retirado = retirar; t.wo = !retirar && !t.semAviso && t.woBruto; ctx.woLancado = null;
+      const y = window.scrollY; desenharTerca(resultados, ctx); window.scrollTo(0, y); conferirZerados(); };
+    const caixaRet = (t, marcado) => { const cb = el("input", { type: "checkbox", "aria-label": (marcado ? "Desfazer a retirada do W.O. de " : "Retirar o W.O. de ") + t.franquia + " em " + r.liga.nome });
+      cb.checked = marcado; cb.addEventListener("change", () => alternar(t, cb.checked)); return el("label", { class: "marca" }, cb, el("span", { text: marcado ? "retirado" : "retirar" })); };
+    if (wo.length) { const ul = el("ul", { class: "lst" }); wo.forEach(t => ul.appendChild(el("li", { class: "wo" }, t.woBruto && !t.semAviso ? caixaRet(t, false) : "", fraseWOTerca(t, r.liga.min, woQB(r, ctx, t))))); body.appendChild(ul); }
+    const retirados = r.times.filter(t => t.retirado);
+    if (retirados.length) { const ulr = el("ul", { class: "lst" }); retirados.forEach(t => ulr.appendChild(el("li", { class: "warn" }, caixaRet(t, true), "W.O. retirado pelos comissários: " + fraseWO(Object.assign({}, t, { nWO: 0, avisado: t.avisado }), true, r.liga.min)))); body.appendChild(ulr); }
     else if (!r.erro) body.appendChild(el("div", { class: "pill ok", text: "Nenhum W.O." }));
     // possível W.O. por QBs titulares de times diferentes no elenco: os comissários confirmam (entra na mensagem do grupo e no Registro)
     if (qb2.length) {
@@ -5231,7 +5252,7 @@ async function rodarTerca(ligas, grupo, semana, btn, status) {
     const timesComJogo = new Set();
     if (Ssem) Object.entries(Ssem).forEach(([id, v]) => { const p = players[id]; if (p && p.team && v && ((v.tm_off_snp || 0) > 0 || (v.tm_def_snp || 0) > 0)) timesComJogo.add(p.team); });
     const entrouEmCampo = id => { const p = players[id]; if (!p || !p.team || !timesComJogo.has(p.team)) return true; return jogouNaSemana(Ssem, id, p, cal); };
-    const ctx = { semana, cal, players, statusDe, statusVarredura, quando, flags, flagsQB, avisosSnap, reservas, fontes, trocados, Ssem, entrouEmCampo, preAnt: preAnteriores(semana) };
+    const ctx = { semana, cal, players, statusDe, statusVarredura, temOficial: !!(sE || sD), quando, flags, flagsQB, avisosSnap, reservas, fontes, trocados, Ssem, entrouEmCampo, preAnt: preAnteriores(semana) };
     const resultados = []; let feitas = 0;
     await Promise.all(ligas.map(async (liga) => {
       try {
