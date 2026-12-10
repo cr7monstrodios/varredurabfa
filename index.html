@@ -278,7 +278,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
     <div id="box-draft" class="meus" hidden>
       <label class="f">Temporada encerrada <input id="temporada" type="number" min="2020" max="2100" value="2026"></label>
       <label class="f">Planilha de WO (opcional) <input id="planilha" type="file" accept=".xlsx,.xls"></label>
-      <div id="planilhaMsg" class="hint">Com a planilha anexada, as posições perdidas de cada time vêm da coluna "Posições perdidas" da aba de cada liga. Sem ela, digite na tabela. Regra: anti-tank da regra 6 e punições da regra 6.1.</div>
+      <div id="planilhaMsg" class="hint">Com a planilha anexada, as posições perdidas de cada time vêm da coluna "Posições perdidas" da aba de cada liga. Sem ela, vêm do histórico do site (cada W.O. e cada escalação irregular = 1; com GM trocado, o do GM anterior zera, mas o time ainda perde 1 se ele teve W.O.), e dá para corrigir na tabela. Regra: anti-tank da regra 6 e punições da regra 6.1.</div>
     </div>
     <div id="painel-senha" class="meus" hidden>
       <div class="hint">Área dos comissários. Digite a senha para entrar. Ela fica guardada neste aparelho; numa aba anônima o site pede de novo toda vez que abrir.</div>
@@ -391,7 +391,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 09/12/2026 c (semana 12: W.O. da Jalen Reagor e da BGL no histórico; semana 12 da New Gen no histórico; GM trocado conta 0 W.O.; W.O. por status sem aviso na varredura não vale; botão "retirar" W.O. na terça; Copa dos Campeões L1 e L2: mínimo 6; QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 10/12/2026 a (semanas 12 e 13 completas no histórico; draft: GM trocado ainda perde 1 posição se teve W.O.; GM trocado conta 0 W.O.; W.O. por status sem aviso na varredura não vale; botão "retirar" W.O. na terça; Copa dos Campeões L1 e L2: mínimo 6; QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
 </div>
 
 <script>
@@ -4352,7 +4352,7 @@ function textoDefesas(res) {
 // Histórico do Registro da planilha (semana, liga, time, tipo e, se for o caso, "GM trocado"; sem os anulados). Linha sem semana = migrada da planilha antiga, conta como anterior.
 // Troca de GM (regra): as escalações irregulares e os W.O. do GM anterior contam 0 na numeração (a perda de 1 posição no draft, pelo regulamento, vem da planilha).
 // REGISTRO_INICIO
-const REGISTRO_WO_EI = { em: "03/12/2026", linhas: [
+const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [null, "BFA Franchise", "Buccaneers", "WO"],
   [null, "BFA Franchise", "Panthers", "Escalação irregular"],
   [null, "BFA Sloucos", "Commanders", "WO"],
@@ -4443,7 +4443,42 @@ const REGISTRO_WO_EI = { em: "03/12/2026", linhas: [
   [12, "BFA Jalen Reagor", "Browns", "WO"],   // W.O. da semana 12 com a pontuação zerada no Sleeper (conferido em 09/12); faltam as EIs e os detalhes da conferência
   [12, "BFA BGL", "Packers", "WO"],
   [12, "BFA BGL", "Titans", "WO"],
-  [12, "BFA BGL", "Bengals", "WO"]
+  [12, "BFA BGL", "Bengals", "WO"],
+  // semanas 12 e 13: mensagens das conferências de 01/12 e 08/12 coladas pelo Trajano em 10/12; pré-EI da S12 tiradas das reincidências da S13
+  [12, "BFA Franchise", "Commanders", "WO"],
+  [12, "BFA Sloucos", "Rams", "WO"],
+  [12, "BFA Sloucos", "Chargers", "Escalação irregular"],
+  [12, "BFA Sloucos", "Rams", "Escalação irregular"],
+  [12, "BFA Lucky", "Rams", "WO"],
+  [12, "BFA Lucky", "Colts", "Escalação irregular"],
+  [12, "BFA Sorte", "Niners", "Escalação irregular"],
+  [12, "BFA Jalen Reagor", "Jaguars", "Escalação irregular"],
+  [12, "BFA Jalen Reagor", "Browns", "Escalação irregular"],
+  [12, "BFA Fab One", "Raiders", "Pré-EI", null, ["Jonah Laulu", "Dylan Sampson"]],
+  [12, "BFA XFL", "Chargers", "Escalação irregular"],
+  [12, "BFA XFL", "Niners", "Escalação irregular"],
+  [12, "BFA XFL", "Jets", "Escalação irregular"],
+  [12, "BFA XFL", "Browns", "Pré-EI", null, ["Mason Graham"]],
+  [12, "BFA BGL", "Falcons", "Escalação irregular"],
+  [12, "BFA BGL", "Vikings", "Pré-EI", null, ["Dylan Sampson"]],
+  [13, "BFA Lucky", "Colts", "Escalação irregular"],
+  [13, "BFA New Gen", "Vikings", "WO"],
+  [13, "BFA New Gen", "Browns", "WO"],
+  [13, "BFA New Gen", "Chargers", "Escalação irregular"],
+  [13, "BFA Sorte", "Lions", "WO"],
+  [13, "BFA Sorte", "Commanders", "WO"],
+  [13, "BFA Jalen Reagor", "Titans", "WO"],
+  [13, "BFA Jalen Reagor", "Lions", "WO"],
+  [13, "BFA Jalen Reagor", "Browns", "WO"],
+  [13, "BFA Jalen Reagor", "Ravens", "Escalação irregular"],
+  [13, "BFA Fab One", "Raiders", "Escalação irregular"],
+  [13, "BFA XFL", "Browns", "Escalação irregular"],
+  [13, "BFA XFL", "Niners", "Escalação irregular"],
+  [13, "BFA XFL", "Jets", "Escalação irregular"],
+  [13, "BFA John Randle", "Giants", "WO"],
+  [13, "BFA John Randle", "Cowboys", "WO"],
+  [13, "BFA BGL", "Bengals", "WO"],
+  [13, "BFA BGL", "Vikings", "Escalação irregular"]
 ] };
 // REGISTRO_FIM
 const normReg = x => String(x || "").trim().toLowerCase().replace(/\s+/g, " ");
@@ -5033,7 +5068,16 @@ function penalidade(liga, franquia) {
   const man = (st.penManual[liga.id] || {})[franquia];
   if (man != null) return man;
   const pl = (st.penPlanilha || {})[liga.nome];
-  return pl && pl[franquia] != null ? pl[franquia] : 0;
+  if (pl && pl[franquia] != null) return pl[franquia];
+  return posicoesDoHistorico(liga.nome, franquia);
+}
+// Posições perdidas no draft pelo histórico do site (igual à coluna "Posições perdidas" do Registro): cada W.O. e cada escalação irregular = 1; pré-EI e anulado = 0.
+// GM trocado: o que era do GM anterior zera (W.O. e EI), mas o time ainda perde 1 posição se o GM anterior teve pelo menos 1 W.O. (pontuação zerada).
+function posicoesDoHistorico(ligaNome, franquia) {
+  const L = normReg(ligaNome), T = normReg(franquia);
+  const rs = REGISTRO_WO_EI.linhas.filter(r => normReg(r[1]) === L && normReg(r[2]) === T && r[4] !== "Anulado");
+  const doGmAtual = rs.filter(r => r[4] !== "GM trocado" && ["wo", "escalação irregular"].includes(normReg(r[3]))).length;
+  return doGmAtual + (rs.some(r => r[4] === "GM trocado" && normReg(r[3]) === "wo") ? 1 : 0);
 }
 function mensagemDraft(res) {
   const linhas = ["*ORDEM DO DRAFT " + (Number(res.temporada) + 1) + " — " + res.liga.nome.toUpperCase() + "*", ""];
@@ -5048,7 +5092,7 @@ function desenharDraft(resultados) {
   const temPl = st.penPlanilha ? Object.keys(st.penPlanilha).length : 0;
   const tmp = (resultados.find(r => r.temporada) || {}).temporada;
   box.appendChild(el("div", { class: "summary" }, el("span", { class: "count", text: tmp ? "Draft " + (Number(tmp) + 1) : "Draft" }),
-    el("span", { class: "pill " + (temPl ? "ok" : "warn"), text: temPl ? "punições da planilha (" + temPl + (temPl > 1 ? " ligas)" : " liga)") : "sem planilha: punições digitadas" }), b1, fb));
+    el("span", { class: "pill " + (temPl ? "ok" : "warn"), text: temPl ? "punições da planilha (" + temPl + (temPl > 1 ? " ligas)" : " liga)") : "punições do histórico do site (Registro até " + REGISTRO_WO_EI.em + "); dá para corrigir na tabela" }), b1, fb));
   for (const r of resultados) {
     const fb2 = el("span", { class: "copied" });
     const bc = el("button", { class: "btn ghost", type: "button" }, "Copiar ordem");
