@@ -179,7 +179,11 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
 .regras tbody tr:last-child td { border-bottom: 0; }
 .regras .n { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
 .regras th.n { font-weight: 700; white-space: normal; }
-.regras tr.grave td { color: var(--wo); }
+.regras table.aviso td { background: var(--turf-soft); border: 1px solid var(--line); border-radius: 0; color: var(--ink); padding: 9px 12px; }
+.regras table.aviso { border: 1px solid var(--turf); border-radius: 10px; border-collapse: separate; overflow: hidden; }
+.regras table.aviso b { color: var(--turf); }
+.regras tr.w2 td.n { color: var(--warn); } .regras tr.w3 td.n, .regras tr.w4 td.n { color: #ffa26b; } .regras tr.w5 td { color: var(--wo); font-weight: 700; }
+.regras .foot a { color: var(--turf); }
 /* relatório (panorama dos times): o mesmo visual na tela, nas imagens e no PDF */
 .rel-acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 10px; }
 .rel-doc { background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 10px; }
@@ -305,91 +309,10 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
       <div id="senhaMsg" class="status err" role="status"></div>
     </div>
     <div id="painel-regras" class="regras" hidden>
-      <p class="rg-lead">Regras das 11 ligas BFA: Franchise, Sloucos, Lucky, New Gen, Sorte, Indiana Jones, Jalen Reagor, BGL, John Randle, XFL e Fab One.</p>
-      <nav class="rg-indice" aria-label="Seções das regras">
-        <a href="#rg1">1. Franchises</a><a href="#rg2">2. Quarterback</a><a href="#rg3">3. Franquia</a><a href="#rg4">4. Punições (W.O.)</a><a href="#rg5">5. Playoffs</a><a href="#rg6">6. Ordem do draft</a><a href="#rg7">7. Elenco</a><a href="#rg8">8. Trades</a><a href="#rg9">Comissão</a>
-      </nav>
-      <section id="rg1"><h2>1. Franchises</h2>
-        <p>São obrigatórios 7 jogadores da sua franquia no time titular, salvo na semana de bye. As exceções são a Jalen Reagor e a John Randle (6 franchises) e a XFL (8 franchises).</p>
-        <table><thead><tr><th>Liga</th><th class="n">Franchises titulares</th></tr></thead><tbody>
-          <tr><td>Franchise, Sloucos, Lucky, New Gen, Sorte, Indiana Jones, BGL e Fab One</td><td class="n">7</td></tr>
-          <tr><td>Jalen Reagor e John Randle</td><td class="n">6</td></tr>
-          <tr><td>XFL</td><td class="n">8</td></tr></tbody></table>
-      </section>
-      <section id="rg2"><h2>2. Quarterback</h2>
-        <ul>
-          <li>São permitidos até 3 QBs por equipe, desde que todos sejam da mesma franquia na NFL.</li>
-          <li>Nenhuma equipe pode ter 2 QBs starters, nem se um deles estiver no TX.</li>
-          <li>Se um QB no TX for declarado starter, o time tem até a primeira partida após a confirmação para escolher um starter para dropar. Se não dropar, a equipe leva W.O.</li>
-          <li>O GM que ficar sem QB e não avisar os comissários toma escalação irregular (EI) automaticamente.</li>
-          <li>Em jogos de quinta, a prioridade para a solicitação é de quem tem o GM da franquia (para quando droparmos 1 de 2 QBs à força).</li>
-        </ul>
-        <h3>2.1 Kicker</h3>
-        <p>O kicker não é automático, mas o limite é de 1 por franquia.</p>
-      </section>
-      <section id="rg3"><h2>3. Franquia</h2>
-        <p>É obrigatório trocar o nome e o logotipo no Sleeper para os da franquia designada, e também colocar a etiqueta com a franquia no WhatsApp.</p>
-        <h3>3.1 Sorteio (New Gen e Sorte)</h3>
-        <p>Nessas ligas os sorteios são bienais: Sorte e John Randle em 2027, New Gen em 2028. Depois disso, as franquias não serão mais sorteadas.</p>
-        <h3>3.2 Sorteio (Indiana Jones)</h3>
-        <p>Na Indiana Jones, o sorteio é anual, em 2027.</p>
-      </section>
-      <section id="rg4"><h2>4. Punições para quem não escalar os franchises obrigatórios</h2>
-        <p>Todo W.O. também é uma escalação irregular.</p>
-        <ul>
-          <li>Jogadores em IR ou Doubtful nunca contam.</li>
-          <li>Sempre fazemos a varredura. Os jogadores indicados na varredura como fora de condição de jogo também não contam.</li>
-        </ul>
-        <table><thead><tr><th class="n">W.O.</th><th>Punição</th></tr></thead><tbody>
-          <tr><td class="n">1º</td><td>Apenas a derrota da partida</td></tr>
-          <tr><td class="n">2º</td><td>Derrota + perda da escolha de 3ª rodada</td></tr>
-          <tr><td class="n">3º</td><td>Derrota + perda da escolha de 2ª rodada</td></tr>
-          <tr><td class="n">4º</td><td>Derrota + perda da escolha de 1ª rodada</td></tr>
-          <tr class="grave"><td class="n">5º</td><td>Exclusão da liga</td></tr></tbody></table>
-      </section>
-      <section id="rg5"><h2>5. Playoffs</h2>
-        <p>Apenas o primeiro de cada divisão se classifica. Os confrontos são editados para que times da mesma conferência sempre se enfrentem: o melhor classificado da conferência enfrenta o pior, e o segundo enfrenta o terceiro.</p>
-        <p>O Sleeper não permite que mais de 8 times se classifiquem para os playoffs.</p>
-      </section>
-      <section id="rg6"><h2>6. Ordem do draft das próximas temporadas (campanha anti-tank)</h2>
-        <p>A ordem de escolha do draft dos próximos anos é definida por 3 fatores: a posição em que o time terminou a liga, o MAX PF (a pontuação máxima que o time teria feito se o GM sempre escalasse os melhores do elenco) e a tabela de punições, com perda de pick nos casos de W.O. e EI.</p>
-        <p>A nota de cada time é a média entre a posição final e a posição pelo MAX PF: (posição final + posição pelo MAX PF) ÷ 2. Exemplo com dois times sem W.O. nem EI:</p>
-        <table><thead><tr><th>Time</th><th class="n">Posição final</th><th class="n">Posição pelo MAX PF</th><th class="n">Nota</th></tr></thead><tbody>
-          <tr><td>A</td><td class="n">32</td><td class="n">28</td><td class="n">30</td></tr>
-          <tr><td>B</td><td class="n">30</td><td class="n">32</td><td class="n">31</td></tr></tbody></table>
-        <p>Nesse caso, o time B fica à frente do A na ordem do draft.</p>
-        <ul>
-          <li>Times dos playoffs: as picks 32, 31, 30 e 29 ficam, nessa ordem, com o campeão, o vice, o terceiro e o quarto lugar.</li>
-          <li>Os 4 times eliminados na primeira fase dos playoffs entram no cálculo acima para definir as posições 28, 27, 26 e 25.</li>
-          <li>Se houver empate, prevalece a posição real.</li>
-        </ul>
-        <h3>6.1 Draft</h3>
-        <p>Times identificados com escalação irregular (jogadores entre as maiores pontuações da equipe no banco) ou W.O. perdem uma posição no draft por ocorrência: com 2 escalações irregulares, quem seria a pick 2 vira a pick 4. As escalações irregulares são anunciadas no grupo, junto com o documento de cada uma.</p>
-        <p>Times herdados durante a temporada não pagam 100% pelas irregularidades do GM anterior: as escalações irregulares deixam de valer, mas, como no W.O. a pontuação é zerada, a perda de posição no draft pelo W.O. é mantida.</p>
-      </section>
-      <section id="rg7"><h2>7. Cortes no elenco</h2>
-        <p>Uma semana antes de a temporada começar, os 10 lugares extras do banco de reservas são retirados, e os GMs com jogadores acima do permitido precisam fazer cortes. O banco final tem 18 lugares, mais 8 vagas no IR e 6 vagas no TX.</p>
-        <h3>7.2 Ajustes de temporada</h3>
-        <ul>
-          <li>IR: são permitidos jogadores em PUP e IR.</li>
-          <li>TX: apenas rookies e segundanistas. Mudanças no TX só até a semana 1.</li>
-          <li>Waivers rodam às quartas, quintas e sábados; no domingo é FA.</li>
-        </ul>
-      </section>
-      <section id="rg8"><h2>8. Trades</h2>
-        <ul>
-          <li>Trades são decididas com 51% dos votos.</li>
-          <li>O prazo máximo para aprovar ou vetar é de 24 horas, salvo quando houver partidas das franquias envolvidas em horário próximo: aí tentamos agilizar para dar tempo de substituir os atletas.</li>
-          <li>Trade feita perto do horário do jogo: o GM pode postar a foto e marcar os comissários para que façam a enquete. Não é autorizado colocar a enquete por conta própria.</li>
-          <li>O grupo não é fechado durante as trades e as conversas são permitidas. Se sair do controle ou houver ofensas, os comissários podem fechar o grupo.</li>
-          <li>Não votar significa aceitar o resultado da votação; por isso, marcamos só quem ainda falta ver a trade.</li>
-          <li><b>Trade deadline:</b> trades só até a semana 10. A partir do início da semana 11, apenas waiver de jogadores.</li>
-        </ul>
-      </section>
-      <section id="rg9"><h2>Comissão</h2>
-        <p>Qualquer dúvida, chame um dos comissários: Trajano, Leo Victor, Cauã, Lessandro, Leo Silva, Rafa, Julio Barbosa e Pandolfi.</p>
-      </section>
-      <p class="foot">Regras atualizadas em 13/12/2026.</p>
+      <p class="rg-lead">Valem para as 11 ligas BFA: Franchise, Sloucos, Lucky, New Gen, Sorte, Indiana Jones, Jalen Reagor, BGL, John Randle, XFL e Fab One.</p>
+      <nav class="rg-indice" aria-label="Seções das regras"><a href="#rg0">Resumo</a><a href="#rg1">1. Franchises</a><a href="#rg2">2. Quarterback</a><a href="#rg3">3. Franquia</a><a href="#rg4">4. Punições (W.O.)</a><a href="#rg5">5. Playoffs</a><a href="#rg6">6. Ordem do draft</a><a href="#rg7">7. Elenco</a><a href="#rg8">8. Trades</a><a href="#rg9">Comissão</a></nav>
+      <section id="rg0"><h2>Resumo rápido</h2><table><thead><tr><th>Tema</th><th>Regra</th></tr></thead><tbody><tr><td>Franchises titulares</td><td>7 por semana (6 na Jalen Reagor e na John Randle, 8 na XFL); a semana de bye é isenta</td></tr><tr><td>QBs no elenco</td><td>Até 3, todos da mesma franquia na NFL; nunca 2 starters</td></tr><tr><td>Kicker</td><td>1 por franquia, não é automático</td></tr><tr><td>W.O.</td><td>1º derrota · 2º perde a escolha de 3ª rodada · 3º a de 2ª · 4º a de 1ª · 5º exclusão da liga</td></tr><tr><td>Playoffs</td><td>Só os campeões de divisão (8 times)</td></tr><tr><td>Ordem do draft</td><td>Média entre a posição final e a posição pelo MAX PF; cada W.O. ou EI tira 1 posição</td></tr><tr><td>Trades</td><td>51% dos votos, em até 24 horas; deadline na semana 10</td></tr></tbody></table></section><section id="rg1"><h2>1. Franchises</h2><p>São obrigatórios 7 jogadores da sua franquia no time titular, salvo na semana de bye. As exceções são a Jalen Reagor e a John Randle (6 franchises) e a XFL (8 franchises).</p><table><thead><tr><th>Liga</th><th class="n">Franchises titulares</th></tr></thead><tbody><tr><td>Franchise, Sloucos, Lucky, New Gen, Sorte, Indiana Jones, BGL e Fab One</td><td class="n">7</td></tr><tr><td>Jalen Reagor e John Randle</td><td class="n">6</td></tr><tr><td>XFL</td><td class="n">8</td></tr></tbody></table></section><section id="rg2"><h2>2. Quarterback</h2><table><thead><tr><th>Situação</th><th>O que vale</th></tr></thead><tbody><tr><td>QBs no elenco</td><td>Até 3, desde que todos sejam da mesma franquia na NFL</td></tr><tr><td>2 QBs starters</td><td>Proibido, mesmo que um deles esteja no TX</td></tr><tr><td>QB do TX declarado starter</td><td>O time tem até a primeira partida após a confirmação para escolher um starter para dropar; se não dropar, leva W.O.</td></tr><tr><td>Ficou sem QB e não avisou os comissários</td><td>Escalação irregular (EI) automática</td></tr><tr><td>Jogos de quinta</td><td>A prioridade para a solicitação é de quem tem o GM da franquia (para quando droparmos 1 de 2 QBs à força)</td></tr></tbody></table><h3>2.1 Kicker</h3><p>O kicker não é automático, mas o limite é de 1 por franquia.</p></section><section id="rg3"><h2>3. Franquia</h2><p>É obrigatório trocar o nome e o logotipo no Sleeper para os da franquia designada, e também colocar a etiqueta com a franquia no WhatsApp.</p><h3>3.1 e 3.2 Sorteios de franquia</h3><table><thead><tr><th>Liga</th><th>Sorteio</th><th class="n">Ano</th></tr></thead><tbody><tr><td>Sorte</td><td>Bienal</td><td class="n">2027</td></tr><tr><td>John Randle</td><td>Bienal</td><td class="n">2027</td></tr><tr><td>New Gen</td><td>Bienal</td><td class="n">2028</td></tr><tr><td>Indiana Jones</td><td>Anual</td><td class="n">2027</td></tr></tbody></table><p>Na Sorte, na John Randle e na New Gen, depois desses sorteios as franquias não serão mais sorteadas.</p></section><section id="rg4"><h2>4. Punições para quem não escalar os franchises obrigatórios</h2><table class="aviso"><tbody><tr><td><b>Todo W.O. também é uma escalação irregular.</b> Jogadores em IR ou Doubtful nunca contam. Sempre fazemos a varredura, e os jogadores indicados nela como fora de condição de jogo também não contam.</td></tr></tbody></table><table><thead><tr><th class="n">W.O.</th><th>Punição</th></tr></thead><tbody><tr class="w1"><td class="n">1º</td><td>Apenas a derrota da partida</td></tr><tr class="w2"><td class="n">2º</td><td>Derrota + perda da escolha de 3ª rodada</td></tr><tr class="w3"><td class="n">3º</td><td>Derrota + perda da escolha de 2ª rodada</td></tr><tr class="w4"><td class="n">4º</td><td>Derrota + perda da escolha de 1ª rodada</td></tr><tr class="w5"><td class="n">5º</td><td>Exclusão da liga</td></tr></tbody></table></section><section id="rg5"><h2>5. Playoffs</h2><p>Apenas o primeiro de cada divisão se classifica. Os confrontos são editados para que times da mesma conferência sempre se enfrentem.</p><table><thead><tr><th>Jogo (em cada conferência)</th><th>Confronto</th></tr></thead><tbody><tr><td>1</td><td>Melhor classificado × pior classificado (1º × 4º)</td></tr><tr><td>2</td><td>2º × 3º</td></tr></tbody></table><p>O Sleeper não permite que mais de 8 times se classifiquem para os playoffs.</p></section><section id="rg6"><h2>6. Ordem do draft das próximas temporadas (campanha anti-tank)</h2><p>A ordem de escolha do draft dos próximos anos é definida por 3 fatores: a posição em que o time terminou a liga, o MAX PF (a pontuação máxima que o time teria feito se o GM sempre escalasse os melhores do elenco) e a tabela de punições, com perda de pick nos casos de W.O. e EI.</p><table class="aviso"><tbody><tr><td><b>Nota = (posição final + posição pelo MAX PF) ÷ 2</b></td></tr></tbody></table><p>Exemplo com dois times sem W.O. nem EI:</p><table><thead><tr><th>Time</th><th class="n">Posição final</th><th class="n">Posição pelo MAX PF</th><th class="n">Nota</th></tr></thead><tbody><tr><td>A</td><td class="n">32</td><td class="n">28</td><td class="n">30</td></tr><tr><td>B</td><td class="n">30</td><td class="n">32</td><td class="n">31</td></tr></tbody></table><p>Nesse caso, o time B fica à frente do A na ordem do draft.</p><table><thead><tr><th>Colocação</th><th class="n">Pick</th></tr></thead><tbody><tr><td>Campeão</td><td class="n">32</td></tr><tr><td>Vice</td><td class="n">31</td></tr><tr><td>3º lugar</td><td class="n">30</td></tr><tr><td>4º lugar</td><td class="n">29</td></tr><tr><td>Eliminados na 1ª fase dos playoffs</td><td class="n">25 a 28, pela nota</td></tr><tr><td>Demais times</td><td class="n">Pela nota</td></tr></tbody></table><p>Se houver empate, prevalece a posição real.</p><h3>6.1 Draft</h3><p>Times identificados com escalação irregular (jogadores entre as maiores pontuações da equipe no banco) ou W.O. perdem uma posição no draft por ocorrência. As escalações irregulares são anunciadas no grupo, junto com o documento de cada uma.</p><table><thead><tr><th>Ocorrência</th><th class="n">Posições perdidas</th></tr></thead><tbody><tr><td>Cada W.O.</td><td class="n">1</td></tr><tr><td>Cada escalação irregular</td><td class="n">1</td></tr><tr><td>Time herdado: escalações irregulares do GM anterior</td><td class="n">0</td></tr><tr><td>Time herdado: W.O. do GM anterior</td><td class="n">Mantida (a pontuação foi zerada)</td></tr></tbody></table><p>Exemplo: com 2 escalações irregulares, quem seria a pick 2 vira a pick 4.</p></section><section id="rg7"><h2>7. Cortes no elenco</h2><p>Uma semana antes de a temporada começar, os 10 lugares extras do banco de reservas são retirados, e os GMs com jogadores acima do permitido precisam fazer cortes.</p><table><thead><tr><th>Lugar</th><th class="n">Vagas</th><th>Quem pode ficar</th></tr></thead><tbody><tr><td>Banco</td><td class="n">18</td><td>Depois dos cortes da pré-temporada</td></tr><tr><td>IR</td><td class="n">8</td><td>Jogadores em PUP e IR</td></tr><tr><td>TX</td><td class="n">6</td><td>Só rookies e segundanistas; mudanças no TX só até a semana 1</td></tr></tbody></table><h3>7.2 Ajustes de temporada</h3><table><thead><tr><th>Dia</th><th>Mercado</th></tr></thead><tbody><tr><td>Quartas, quintas e sábados</td><td>Waiver</td></tr><tr><td>Domingos</td><td>FA</td></tr></tbody></table></section><section id="rg8"><h2>8. Trades</h2><table><thead><tr><th>Item</th><th>Regra</th></tr></thead><tbody><tr><td>Aprovação</td><td>51% dos votos</td></tr><tr><td>Prazo para votar</td><td>Até 24 horas; mais rápido quando há jogo das franquias envolvidas em horário próximo, para dar tempo de substituir os atletas</td></tr><tr><td>Quem não vota</td><td>Aceita o resultado da votação (marcamos só quem ainda falta ver a trade)</td></tr><tr><td>Trade deadline</td><td>Semana 10; a partir do início da semana 11, apenas waiver de jogadores</td></tr></tbody></table><ul><li>Trade feita perto do horário do jogo: o GM pode postar a foto e marcar os comissários para que façam a enquete. Não é autorizado colocar a enquete por conta própria.</li><li>O grupo não é fechado durante as trades e as conversas são permitidas. Se sair do controle ou houver ofensas, os comissários podem fechar o grupo.</li></ul></section><section id="rg9"><h2>Comissão</h2><table class="aviso"><tbody><tr><td>Qualquer dúvida, chame um dos comissários: <b>Trajano, Leo Victor, Cauã, Lessandro, Leo Silva, Rafa, Julio Barbosa e Pandolfi.</b></td></tr></tbody></table></section>
+      <p class="foot">Regras atualizadas em 13/12/2026 · <a href="regras.html" target="_blank" rel="noopener">versão para imprimir</a></p>
     </div>
     <div id="painel-meus" class="meus" hidden>
       <label class="f">Usuário do Sleeper <input id="usuario" type="text" value="Apenastraja" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
@@ -496,7 +419,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 13/12/2026 a (aba Regras; quinta: outros avisos só para a franquia que joga hoje; terça: 2 titulares OUT com opção no banco = EI marcada; semanas 12 e 13 completas no histórico; draft: GM trocado ainda perde 1 posição se teve W.O.; GM trocado conta 0 W.O.; W.O. por status sem aviso na varredura não vale; botão "retirar" W.O. na terça; Copa dos Campeões L1 e L2: mínimo 6; QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 13/12/2026 b (aba Regras com tabelas e versão para imprimir; quinta: outros avisos só para a franquia que joga hoje; terça: 2 titulares OUT com opção no banco = EI marcada; semanas 12 e 13 completas no histórico; draft: GM trocado ainda perde 1 posição se teve W.O.; GM trocado conta 0 W.O.; W.O. por status sem aviso na varredura não vale; botão "retirar" W.O. na terça; Copa dos Campeões L1 e L2: mínimo 6; QBs titulares de times diferentes no elenco = possível W.O., sem IR e sem livrar a bye; quem ficou sem QB, só para os comissários; anti-tank "Só a última" = rodada encerrada)</p>
 </div>
 
 <script>
