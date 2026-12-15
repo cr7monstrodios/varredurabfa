@@ -302,7 +302,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
     <div id="box-draft" class="meus" hidden>
       <label class="f">Temporada <input id="temporada" type="number" min="2020" max="2100" value="2026"></label>
       <label class="f">Planilha de WO (opcional) <input id="planilha" type="file" accept=".xlsx,.xls"></label>
-      <div id="planilhaMsg" class="hint">Com a planilha anexada, as posições perdidas de cada time vêm da coluna "Posições perdidas" da aba de cada liga. Sem ela, vêm do histórico do site (cada W.O. e cada escalação irregular = 1; com GM trocado, o do GM anterior zera, mas o time ainda perde 1 se ele teve W.O.), e dá para corrigir na tabela. BFA: ordem pelo anti-tank sem punições; depois cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round. Funciona antes do fim dos playoffs: as picks dos classificados ficam "a definir". Cap e AFC/NFC: regra antiga (anti-tank da regra 6 e punições da regra 6.1).</div>
+      <div id="planilhaMsg" class="hint">Com a planilha anexada, as posições perdidas de cada time vêm da coluna "Posições perdidas" da aba de cada liga. Sem ela, vêm do histórico do site (cada W.O. e cada escalação irregular = 1; com GM trocado, o do GM anterior zera, mas o time ainda perde 1 se ele teve W.O.), e dá para corrigir na tabela. BFA: ordem pelo anti-tank sem punições (empate pelo MAX PF, o menor escolhe antes); depois cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round. Funciona antes do fim dos playoffs: as picks dos classificados ficam "a definir". Cap e AFC/NFC: regra antiga (anti-tank da regra 6 e punições da regra 6.1).</div>
     </div>
     <div id="painel-senha" class="meus" hidden>
       <div class="hint">Área dos comissários. Digite a senha para entrar. Ela fica guardada neste aparelho; numa aba anônima o site pede de novo toda vez que abrir.</div>
@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 h (draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 i (draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -5151,10 +5151,11 @@ async function dadosDraft(liga, temporada, bfa) {
 }
 // BFA (as 11 da varredura), regra combinada em 15/12/2026:
 // 1) ordem pelo anti-tank sem punições: média entre a posição na classificação e a posição pelo MAX PF (dentro de cada grupo);
-//    empate: a pior campanha escolhe antes (posição real). Campeão, vice, 3º e 4º: picks 32, 31, 30 e 29.
+//    empate: desempate pelo MAX PF, quem tem o MAX PF menor escolhe antes (se ainda empatar, a pior campanha). Campeão, vice, 3º e 4º: picks 32, 31, 30 e 29.
 // 2) confere quem ainda tem a própria pick de 1º round do ano do draft;
 // 3) só quem tem a própria pick perde posição: cada W.O. ou EI desce o time uma posição (era 2º com 1 punição, vira 3º);
 //    os sem punição ocupam, na ordem, as vagas que sobraram. Quem não tem a própria pick não perde posição.
+//    Dois punidos caindo na mesma posição: desempate também pelo MAX PF (o menor fica com a pick de cima). (Regra do Trajano, 15/12/2026.)
 // Antes dos playoffs acabarem, os 8 classificados ficam com as picks que sobram no fim (25 a 32, "a definir").
 function calcularOrdemBFA(times) {
   const N = times.length;
@@ -5172,9 +5173,8 @@ function calcularOrdemBFA(times) {
       t.soma = t.pcl + t.pmp; t.media = t.soma / 2;
     });
     G.forEach(t => {
-      t.base = base0 + 1 + G.filter(u => u.soma > t.soma).length
-        + G.filter(u => u.soma === t.soma && u.cls > t.cls).length
-        + G.filter(u => u.soma === t.soma && u.cls === t.cls && u.idx < t.idx).length;
+      const antes = u => u.soma > t.soma || (u.soma === t.soma && (u.maxpf < t.maxpf || (u.maxpf === t.maxpf && (u.cls > t.cls || (u.cls === t.cls && u.idx < t.idx)))));
+      t.base = base0 + 1 + G.filter(u => u !== t && antes(u)).length;
       t.grupo = nome;
     });
   }
@@ -5185,7 +5185,7 @@ function calcularOrdemBFA(times) {
   times.forEach(t => { t.perde = t.propria === false ? 0 : (t.pen || 0); });
   const livre = new Array(N + 1).fill(true); livre[0] = false;
   const pegar = alvo => { const a = Math.max(1, Math.min(alvo, N)); for (let s = a; s <= N; s++) if (livre[s]) return s; for (let s = a; s >= 1; s--) if (livre[s]) return s; return null; };
-  times.filter(t => t.perde > 0).sort((a, b) => (a.base + a.perde) - (b.base + b.perde) || a.perde - b.perde || a.base - b.base)
+  times.filter(t => t.perde > 0).sort((a, b) => (a.base + a.perde) - (b.base + b.perde) || a.maxpf - b.maxpf || a.base - b.base)
     .forEach(t => { t.final = pegar(t.base + t.perde); livre[t.final] = false; });
   times.filter(t => !(t.perde > 0)).sort((a, b) => a.base - b.base).forEach(t => { t.final = pegar(1); livre[t.final] = false; });
   times.forEach(t => {
@@ -5355,7 +5355,7 @@ function desenharDraft(resultados) {
       });
       body.appendChild(el("div", { class: "tbl draft" }, el("table", {}, el("thead", {}, el("tr", {},
         ...["Pick", "Franquia", "GM"].concat(r.bfa ? ["1º round " + (Number(r.temporada) + 1)] : [], ["Perde", "Conta", "Campanha", "PF", "Max PF", "Grupo", r.bfa ? "Sem punição" : "Pick base"]).map(h => el("th", { text: h })))), tb)));
-      if (r.bfa) body.appendChild(el("div", { class: "foot", style: "margin-top:8px", text: "Regra: ordem pelo anti-tank sem punições (empate de média: a pior campanha escolhe antes). Depois, cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round; quem não tem não perde posição." }));
+      if (r.bfa) body.appendChild(el("div", { class: "foot", style: "margin-top:8px", text: "Regra: ordem pelo anti-tank sem punições (empate de média: quem tem o MAX PF menor escolhe antes). Depois, cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round; quem não tem não perde posição. Dois punidos na mesma posição: o de MAX PF menor fica com a pick de cima." }));
       body.appendChild(imgBox);
     }
     box.appendChild(el("article", { class: "card" },
