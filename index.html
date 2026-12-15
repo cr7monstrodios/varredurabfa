@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 13/12/2026 c (aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 a (playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -5816,16 +5816,29 @@ function abrirTank() {
   if (!$("tankUsuario").value.trim() && pessoalLiberado()) $("tankUsuario").value = "Apenastraja";
   carregarLigasTank(false); montarSemanasTank(); conferirSemana().then(montarSemanasTank).catch(() => {});
 }
+// Temporada regular encerrada: confrontos da 1ª semana de playoffs, pela regra de cada grupo.
+// BFA: o melhor da conferência pega o pior (1º × 4º) e o 2º pega o 3º. Cap e AFC/NFC: 1º folga, 2º a 7º no sextangular (os 2 de maior
+// pontuação avançam), depois triangular com o 1º e Super Bowl. Sonserina e Lufa Lufa: 1º folga e na semana seguinte pega o pior dos que avançarem.
+function confrontosPO(r, c) {
+  const s = c.seeds, w = r.inicioPo || 15, nm = (x, i) => x ? (i + 1) + "º " + x.franquia : "?";
+  if (r.formato === "bfa") return s.length >= 4 ? ["Semana " + w + ": " + nm(s[0], 0) + " × " + nm(s[3], 3) + " · " + nm(s[1], 1) + " × " + nm(s[2], 2)] : [];
+  if (r.formato === "cap") return ["Semana " + w + ": " + nm(s[0], 0) + " folga; " + s.slice(1).map(x => x.franquia).join(", ") + " fazem o sextangular (os 2 de maior pontuação avançam)",
+    "Semana " + (w + 1) + ": triangular com " + s[0].franquia + " (a maior pontuação é campeã da conferência) · semana " + (w + 2) + ": Super Bowl AFC × NFC"];
+  if (r.formato === "hp") return ["Semana " + w + ": " + nm(s[0], 0) + " folga; " + s.slice(1).map(x => x.franquia).join(", ") + " jogam",
+    "Semana " + (w + 1) + ": " + s[0].franquia + " pega o pior dos que avançarem"];
+  return [];
+}
 // texto curto: em cada conferência, os classificados com a posição de agora (1º a 4º nas BFA; 1º a 7º nas outras, com os wildcards marcados)
 const tagSeed = x => x.campeao ? (x.divNome || "campeão") : "wildcard";
 function textoPlayoffs(r) {
-  const linhas = ["*PLAYOFFS AGORA — " + r.liga.nome.toUpperCase() + "* (após a semana " + r.jogados + ")"];
+  const linhas = [r.acabou ? "*PLAYOFFS DEFINIDOS — " + r.liga.nome.toUpperCase() + "*" : "*PLAYOFFS AGORA — " + r.liga.nome.toUpperCase() + "* (após a semana " + r.jogados + ")"];
   r.confs.forEach(c => {
     linhas.push("");
     if (r.confs.length > 1) linhas.push("*" + c.conf + "*");
-    c.seeds.forEach((x, i) => linhas.push((i + 1) + "º " + x.franquia + " (@" + x.gm + ") " + recTxt(x) + (x.empatePts ? " · " + num(x.pf) + " pts" : "") + (r.formato === "bfa" ? "" : " · " + tagSeed(x)) + (x.garantido ? " 👍" : "")));
+    c.seeds.forEach((x, i) => linhas.push((i + 1) + "º " + x.franquia + " (@" + x.gm + ") " + recTxt(x) + (x.empatePts ? " · " + num(x.pf) + " pts" : "") + (r.formato === "bfa" ? "" : " · " + tagSeed(x)) + (x.garantido && !r.acabou ? " 👍" : "")));
+    if (r.acabou) confrontosPO(r, c).forEach(t => linhas.push("➡️ " + t));
   });
-  if (r.confs.some(c => c.seeds.some(x => x.garantido))) linhas.push("", "👍 = vaga garantida");
+  if (!r.acabou && r.confs.some(c => c.seeds.some(x => x.garantido))) linhas.push("", "👍 = vaga garantida");
   return linhas.join("\n");
 }
 async function rodarPlayoffs(ligas, grupo, btn, status) {
@@ -5837,7 +5850,7 @@ async function rodarPlayoffs(ligas, grupo, btn, status) {
     await emLotes(ligas, 3, async liga => {
       try {
         const D = await dadosPlayoffs(liga);
-        resultados.push({ liga, formato, jogados: D.jogados, confs: classificarPO(D, formato), avisos: D.avisos });
+        resultados.push({ liga, formato, jogados: D.jogados, inicioPo: D.inicioPo, acabou: D.jogados >= D.inicioPo - 1, confs: classificarPO(D, formato), avisos: D.avisos });
       } catch (e) { resultados.push({ liga, formato, erro: e.message }); }
       feitas++; status("Lendo ligas… " + feitas + "/" + ligas.length);
     });
@@ -5854,9 +5867,12 @@ function desenharPlayoffs(resultados) {
   const fb = el("span", { class: "copied" });
   const b1 = el("button", { class: "btn ghost", type: "button" }, "Copiar de todas");
   b1.addEventListener("click", () => copiar(resultados.filter(r => r.confs).map(textoPlayoffs).join("\n\n"), fb));
-  const fmt = (resultados[0] || {}).formato;
-  box.appendChild(el("div", { class: "summary" }, el("span", { class: "count", text: "🏆 Classificados agora" }), b1, fb));
-  box.appendChild(el("p", { class: "foot" }, (fmt === "bfa" ? "Os campeões de cada divisão, 4 por conferência, na posição de agora (1º a 4º)."
+  const fmt = (resultados[0] || {}).formato, todasAcabaram = resultados.some(r => r.confs) && resultados.filter(r => r.confs).every(r => r.acabou);
+  box.appendChild(el("div", { class: "summary" }, el("span", { class: "count", text: todasAcabaram ? "🏆 Playoffs definidos" : "🏆 Classificados agora" }), b1, fb));
+  if (todasAcabaram) box.appendChild(el("p", { class: "foot", text: "Temporada regular encerrada: os classificados na ordem final e os jogos da primeira semana de playoffs" +
+    (fmt === "bfa" ? " (em cada conferência, o melhor pega o pior e o 2º pega o 3º)." : fmt === "cap" ? " (1º folga; 2º a 7º no sextangular, os 2 de maior pontuação avançam)." : " (1º folga e depois pega o pior dos que avançarem).") +
+    " Com a mesma campanha, fica à frente quem fez mais pontos (desempate do Sleeper)." }));
+  else box.appendChild(el("p", { class: "foot" }, (fmt === "bfa" ? "Os campeões de cada divisão, 4 por conferência, na posição de agora (1º a 4º)."
     : "Os 4 campeões de divisão e os 3 wildcards de cada conferência, na posição de agora (1º a 7º).") + " ", el("span", { class: "joinha", style: "margin-left:0", text: "👍" }),
     " = vaga garantida: segue classificado mesmo perdendo todos os jogos que faltam. Com a mesma campanha, fica à frente quem fez mais pontos (desempate do Sleeper)."));
   for (const r of resultados) {
@@ -5875,15 +5891,16 @@ function desenharPlayoffs(resultados) {
           col.appendChild(el("div", { style: "display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)" },
             el("span", { class: "pill " + (i === 0 ? "ok" : x.campeao ? "info" : "warn"), style: "min-width:34px;text-align:center;font-weight:700", text: (i + 1) + "º" }),
             el("span", {}, el("b", { text: x.franquia }),
-              x.garantido ? el("span", { class: "joinha", text: "👍", title: x.garantido === "div" && r.formato !== "bfa" ? "Vaga garantida, já como campeão da divisão" : "Vaga garantida" }) : "",
+              x.garantido && !r.acabou ? el("span", { class: "joinha", text: "👍", title: x.garantido === "div" && r.formato !== "bfa" ? "Vaga garantida, já como campeão da divisão" : "Vaga garantida" }) : "",
               el("span", { class: "foot", text: " @" + x.gm + " · " + recTxt(x) + " · " + num(x.pf) + " pts · " + tagSeed(x) }))));
         });
+        if (r.acabou) confrontosPO(r, c).forEach(t => col.appendChild(el("div", { class: "pill info", style: "display:block;margin-top:8px;white-space:normal;line-height:1.4", text: t })));
         grade.appendChild(col);
       });
       body.appendChild(grade);
     }
     box.appendChild(el("article", { class: "card" },
-      el("div", { class: "card-h" }, el("div", {}, el("h2", { text: r.liga.nome }), el("div", { class: "foot", text: r.jogados ? "após a semana " + r.jogados : "" })), el("div", { class: "toolbar" }, bc, fb2)), body));
+      el("div", { class: "card-h" }, el("div", {}, el("h2", { text: r.liga.nome }), el("div", { class: "foot", text: r.acabou ? "temporada regular encerrada (" + r.jogados + " semanas)" : r.jogados ? "após a semana " + r.jogados : "" })), el("div", { class: "toolbar" }, bc, fb2)), body));
   }
 }
 
