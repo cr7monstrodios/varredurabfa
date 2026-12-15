@@ -5930,7 +5930,7 @@ function desenharPlayoffs(resultados) {
     const cs = r.confs && r.acabou ? conferenciaSleeper(r) : null;
     if (cs) body.appendChild(cs.ok ? el("div", { class: "status", style: "margin-bottom:8px", text: "✅ O chaveamento da semana " + r.inicioPo + " no Sleeper está igual a este." })
       : el("div", { class: "status err", style: "margin-bottom:8px", text: "⚠️ O Sleeper ainda está com " + cs.sleeper.map(p => p.join(" x ")).join(", ") + ". É preciso editar os confrontos para: " + paresPO(r).map(p => p.join(" x ")).join(", ") + "." }));
-    if (r.confs && r.formato === "cap" && r.acabou) body.appendChild(el("div", { class: "foot", style: "margin-bottom:8px", text: "O Sleeper não faz sextangular: o chaveamento dele não vale para esta liga." }));
+    if (r.confs && r.formato === "cap" && r.acabou) body.appendChild(el("div", { class: "foot", style: "margin-bottom:8px", text: "Sextangular: o site não compara com o chaveamento do Sleeper nesta liga." }));
     if (r.confs) {
       const grade = el("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px" });
       r.confs.forEach(c => {
