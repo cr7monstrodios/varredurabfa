@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 e (histórico: EI do Panthers na XFL, semana 14; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 f (histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -4514,7 +4514,20 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [13, "BFA John Randle", "Cowboys", "WO"],
   [13, "BFA BGL", "Bengals", "WO"],
   [13, "BFA BGL", "Vikings", "Escalação irregular"],
-  [14, "BFA XFL", "Panthers", "Escalação irregular"]   // lançado pelo Trajano em 15/12 (Waller inativo no domingo com autosub; Sanders herdou a vaga do titular do Browns)
+  [14, "BFA XFL", "Panthers", "Escalação irregular"],   // lançado pelo Trajano em 15/12 (Waller inativo no domingo com autosub; Sanders herdou a vaga do titular do Browns)
+  // semana 14: linhas do site coladas pelo Trajano (conferência de 15/12)
+  [14, "BFA Sloucos", "Buccaneers", "WO"],
+  [14, "BFA New Gen", "Browns", "WO"],
+  [14, "BFA New Gen", "Cowboys", "Escalação irregular"],
+  [14, "BFA Sorte", "Eagles", "WO"],
+  [14, "BFA Indiana Jones", "Cowboys", "Escalação irregular"],
+  [14, "BFA Jalen Reagor", "Eagles", "WO"],
+  [14, "BFA XFL", "Raiders", "WO"],
+  [14, "BFA XFL", "Browns", "Escalação irregular"],
+  [14, "BFA XFL", "Dolphins", "Escalação irregular"],
+  [14, "BFA John Randle", "Jets", "WO"],
+  [14, "BFA BGL", "Ravens", "WO"],
+  [14, "BFA BGL", "Falcons", "WO"]
 ] };
 // REGISTRO_FIM
 const normReg = x => String(x || "").trim().toLowerCase().replace(/\s+/g, " ");
