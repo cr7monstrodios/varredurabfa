@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 m (GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 n (imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -5251,7 +5251,7 @@ function imagemDraft(r) {
     c.textAlign = "left";
     const tx = x + 136, tagW = t.perde ? 64 : 0, maxT = CW - (tx - x) - 14 - tagW;
     c.fillStyle = "#ffffff"; c.font = "800 24px " + F; c.fillText(cabe(nome, maxT), tx, y + 29);
-    c.font = "500 15px " + F; const s1 = "@" + gm; c.fillStyle = "#9fb3d1"; const s1c = cabe(s1, maxT); c.fillText(s1c, tx, y + 50);
+    c.font = "500 15px " + F; const s1 = gm && gm !== "?" ? "@" + gm : "sem GM no momento"; c.fillStyle = "#9fb3d1"; const s1c = cabe(s1, maxT); c.fillText(s1c, tx, y + 50);
     if (comOutro) { const w1 = c.measureText(s1c + "  ").width; c.fillStyle = "#fbbf24"; c.font = "700 15px " + F; c.fillText(cabe("via " + t.franquia, Math.max(0, maxT - w1)), tx + w1, y + 50); }
     if (t.perde) {
       const px = x + CW - 12 - 56, py = y + 17;
@@ -5288,7 +5288,8 @@ function mensagemDraft(res) {
   const pend = res.ordem.filter(t => t.provisorio);
   res.ordem.forEach(t => {
     if (t.provisorio) { linhas.push(t.final + ". a definir (playoffs)"); return; }
-    linhas.push(t.final + ". " + (t.propria === false ? t.donoNome + " (@" + t.donoGm + "), via " + t.franquia : t.franquia + " (@" + t.gm + ")") +
+    const arr = g => g && g !== "?" ? "@" + g : "sem GM";
+    linhas.push(t.final + ". " + (t.propria === false ? t.donoNome + " (" + arr(t.donoGm) + "), via " + t.franquia : t.franquia + " (" + arr(t.gm) + ")") +
       (t.perde ? " · desceu " + t.perde + (t.perde > 1 ? " posições" : " posição") + " por W.O./EI" : ""));
   });
   if (pend.length) linhas.push("", "Nos playoffs: " + pend.map(t => t.franquia).join(", ") + ".");
