@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 l (draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 m (GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -4425,8 +4425,8 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [9, "BFA BGL", "Texans", "WO"],
   [9, "BFA BGL", "Colts", "WO"],
   [9, "BFA BGL", "Ravens", "Escalação irregular"],
-  [9, "BFA BGL", "Titans", "Escalação irregular"],
-  [10, "BFA Sloucos", "Titans", "WO"],
+  [9, "BFA BGL", "Titans", "Escalação irregular", "GM trocado"],
+  [10, "BFA Sloucos", "Titans", "WO", "GM trocado"],
   [10, "BFA Sloucos", "Lions", "Escalação irregular"],
   [10, "BFA Lucky", "Colts", "Escalação irregular"],
   [10, "BFA Lucky", "Cardinals", "Escalação irregular"],
@@ -4449,13 +4449,13 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [10, "BFA XFL", "Falcons", "Escalação irregular"],
   [10, "BFA John Randle", "Cowboys", "Escalação irregular"],
   [10, "BFA BGL", "Texans", "WO"],
-  [10, "BFA BGL", "Titans", "WO"],
+  [10, "BFA BGL", "Titans", "WO", "GM trocado"],
   [11, "BFA Franchise", "Ravens", "WO"],
   [11, "BFA Franchise", "Packers", "Escalação irregular"],
   [11, "BFA Franchise", "Chargers", "Escalação irregular"],
   [11, "BFA Franchise", "Bears", "Escalação irregular"],
   [11, "BFA Franchise", "Jets", "Escalação irregular"],
-  [11, "BFA Sloucos", "Titans", "WO"],
+  [11, "BFA Sloucos", "Titans", "WO", "GM trocado"],
   [11, "BFA Lucky", "Eagles", "Escalação irregular"],
   [11, "BFA New Gen", "Dolphins", "WO"],
   [11, "BFA New Gen", "Browns", "Escalação irregular"],
@@ -4477,7 +4477,7 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [12, "BFA Fab One", "Steelers", "Escalação irregular"],
   [12, "BFA Jalen Reagor", "Browns", "WO"],   // W.O. da semana 12 com a pontuação zerada no Sleeper (conferido em 09/12); faltam as EIs e os detalhes da conferência
   [12, "BFA BGL", "Packers", "WO"],
-  [12, "BFA BGL", "Titans", "WO"],
+  [12, "BFA BGL", "Titans", "WO", "GM trocado"],
   [12, "BFA BGL", "Bengals", "WO"],
   // semanas 12 e 13: mensagens das conferências de 01/12 e 08/12 coladas pelo Trajano em 10/12; pré-EI da S12 tiradas das reincidências da S13
   [12, "BFA Franchise", "Commanders", "WO"],
