@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 j (regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 k (draft BFA: punição não tira ninguém da faixa 1–24 / 25–28 / 29–32; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -5183,11 +5183,18 @@ function calcularOrdemBFA(times) {
   times.filter(t => t.po === "Playoffs").sort(cmp).forEach((t, i) => { t.base = N - nPo + 1 + i; t.provisorio = true; t.grupo = "Nos playoffs"; });
   // punição só para quem tem a própria pick de 1º round
   times.forEach(t => { t.perde = t.propria === false ? 0 : (t.pen || 0); });
-  const livre = new Array(N + 1).fill(true); livre[0] = false;
-  const pegar = alvo => { const a = Math.max(1, Math.min(alvo, N)); for (let s = a; s <= N; s++) if (livre[s]) return s; for (let s = a; s >= 1; s--) if (livre[s]) return s; return null; };
-  times.filter(t => t.perde > 0).sort((a, b) => (a.base + a.perde) - (b.base + b.perde) || a.maxpf - b.maxpf || a.base - b.base)
-    .forEach(t => { t.final = pegar(t.base + t.perde); livre[t.final] = false; });
-  times.filter(t => !(t.perde > 0)).sort((a, b) => a.base - b.base).forEach(t => { t.final = pegar(1); livre[t.final] = false; });
+  // A punição só mexe dentro da faixa do time: fora dos playoffs fica sempre entre 1 e 24, quem caiu na 1ª fase entre 25 e 28,
+  // os 4 primeiros entre 29 e 32 (os classificados nunca saem de 25 a 32). Quem já é o último da faixa não tem para onde descer.
+  const faixas = [[1, N - nPo, times.filter(t => !t.po)], [N - nPo + 1, N - nPo + 4, times.filter(t => t.po === "Eliminado na 1ª fase")],
+    [N - 3, N, times.filter(t => TOP[t.po])], [N - nPo + 1, N, times.filter(t => t.po === "Playoffs")]];
+  for (const [ini, fim, G] of faixas) {
+    if (!G.length) continue;
+    const ocup = new Set(), vaga = {};
+    const pegar = alvo => { let s = Math.max(ini, alvo); while (ocup.has(s)) s++; ocup.add(s); return s; };
+    G.filter(t => t.perde > 0).sort((a, b) => (a.base + a.perde) - (b.base + b.perde) || a.maxpf - b.maxpf || a.base - b.base).forEach(t => { vaga[t.idx] = pegar(t.base + t.perde); });
+    G.filter(t => !(t.perde > 0)).sort((a, b) => a.base - b.base).forEach(t => { vaga[t.idx] = pegar(ini); });
+    G.slice().sort((a, b) => vaga[a.idx] - vaga[b.idx]).forEach((t, i) => { t.final = ini + i; });
+  }
   times.forEach(t => {
     t.conta = t.provisorio ? "" : t.perde ? t.base + " ↓" + t.perde + " = " + t.final : (t.final !== t.base ? t.base + " → " + t.final : "");
     if (t.pen && t.propria === false) t.conta = (t.conta ? t.conta + " · " : "") + "não perde: a pick está com o " + t.donoNome;
