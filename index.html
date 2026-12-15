@@ -300,9 +300,9 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
       <select id="margemAtaque" aria-label="Diferença mínima no ataque"><option value="2">2</option><option value="3" selected>3</option><option value="5">5</option><option value="8">8</option></select> pontos no ataque e <select id="margemDefesa" aria-label="Diferença mínima na defesa"><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option><option value="10">10</option></select> na defesa (pontos da própria liga, mínimo 2 jogos). Ficam guardados na varredura oficial e, se continuarem no banco, aparecem na conferência de terça. Não entra na mensagem do grupo.</span></label>
     <div id="box-terca" class="hint" hidden>Confere a escalação final da semana. Os status usados são os da <b>varredura oficial</b> (a da planilha ou a deste aparelho): a de quinta à tarde para os jogos antecipados e a de sábado à noite para os demais. Quem ficar abaixo do mínimo toma W.O.; o resto aparece só como alerta para os comissários analisarem escalação irregular. 🔍 marca o time que deixou no banco um reserva forte apontado na varredura oficial.</div>
     <div id="box-draft" class="meus" hidden>
-      <label class="f">Temporada encerrada <input id="temporada" type="number" min="2020" max="2100" value="2026"></label>
+      <label class="f">Temporada <input id="temporada" type="number" min="2020" max="2100" value="2026"></label>
       <label class="f">Planilha de WO (opcional) <input id="planilha" type="file" accept=".xlsx,.xls"></label>
-      <div id="planilhaMsg" class="hint">Com a planilha anexada, as posições perdidas de cada time vêm da coluna "Posições perdidas" da aba de cada liga. Sem ela, vêm do histórico do site (cada W.O. e cada escalação irregular = 1; com GM trocado, o do GM anterior zera, mas o time ainda perde 1 se ele teve W.O.), e dá para corrigir na tabela. Regra: anti-tank da regra 6 e punições da regra 6.1.</div>
+      <div id="planilhaMsg" class="hint">Com a planilha anexada, as posições perdidas de cada time vêm da coluna "Posições perdidas" da aba de cada liga. Sem ela, vêm do histórico do site (cada W.O. e cada escalação irregular = 1; com GM trocado, o do GM anterior zera, mas o time ainda perde 1 se ele teve W.O.), e dá para corrigir na tabela. BFA: ordem pelo anti-tank sem punições; depois cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round. Funciona antes do fim dos playoffs: as picks dos classificados ficam "a definir". Cap e AFC/NFC: regra antiga (anti-tank da regra 6 e punições da regra 6.1).</div>
     </div>
     <div id="painel-senha" class="meus" hidden>
       <div class="hint">Área dos comissários. Digite a senha para entrar. Ela fica guardada neste aparelho; numa aba anônima o site pede de novo toda vez que abrir.</div>
@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 f (histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 g (draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -5109,24 +5109,155 @@ function calcularOrdem(times) {
   times.forEach(t => { t.conta = t.pen ? t.base + " - " + t.pen + " = " + t.final : (t.final !== t.base ? t.base + " → " + t.final : ""); });
   return times.slice().sort((a, b) => a.final - b.final);
 }
-async function dadosDraft(liga, temporada) {
+// bfa = true (as 11 ligas BFA): também lê quem tem a própria pick de 1º round do ano do draft e, se os playoffs ainda não acabaram,
+// marca os 8 classificados como "Playoffs" (as picks deles saem depois) em vez de parar.
+async function dadosDraft(liga, temporada, bfa) {
   let league = await getJSON("/league/" + liga.id); let saltos = 0;
   while (league && String(league.season) !== String(temporada) && league.previous_league_id && saltos < 4) { league = await getJSON("/league/" + league.previous_league_id); saltos++; }
   if (!league || String(league.season) !== String(temporada)) throw new Error("não achei a temporada " + temporada + " desta liga no Sleeper");
   const lid = league.league_id;
-  const [users, rosters, chave] = await Promise.all([getJSON("/league/" + lid + "/users"), getJSON("/league/" + lid + "/rosters"), getJSON("/league/" + lid + "/winners_bracket")]);
+  const [users, rosters, chave, trocas] = await Promise.all([getJSON("/league/" + lid + "/users"), getJSON("/league/" + lid + "/rosters"), getJSON("/league/" + lid + "/winners_bracket"),
+    bfa ? getJSON("/league/" + lid + "/traded_picks").catch(() => null) : null]);
   const { fr, avisos, byUser } = mapearFranquias(liga, league, users, rosters);
   const fin = (chave || []).find(m => m.p === 1), ter = (chave || []).find(m => m.p === 3);
   const r1 = (chave || []).filter(m => m.r === 1);
-  if (!fin || !fin.w || !ter || !ter.w || r1.length < 4 || r1.some(m => !m.l)) throw new Error("os playoffs de " + temporada + " ainda não terminaram nesta liga");
-  const po = {}; r1.forEach(m => { po[m.l] = "Eliminado na 1ª fase"; });
-  po[fin.w] = "Campeão"; po[fin.l] = "Vice"; po[ter.w] = "3º lugar"; po[ter.l] = "4º lugar";
+  const acabou = !!(fin && fin.w && ter && ter.w && r1.length >= 4 && !r1.some(m => !m.l));
+  const po = {};
+  if (acabou) {
+    r1.forEach(m => { po[m.l] = "Eliminado na 1ª fase"; });
+    po[fin.w] = "Campeão"; po[fin.l] = "Vice"; po[ter.w] = "3º lugar"; po[ter.l] = "4º lugar";
+  } else {
+    if (!bfa || lid !== liga.id) throw new Error("os playoffs de " + temporada + " ainda não terminaram nesta liga");
+    const D = await dadosPlayoffs(liga);
+    if (D.jogados < D.inicioPo - 1) throw new Error("a temporada regular de " + temporada + " ainda não acabou nesta liga");
+    classificarPO(D, "bfa").forEach(c => c.seeds.forEach(x => { po[x.rid] = "Playoffs"; }));
+  }
+  const ano = String(Number(temporada) + 1);
+  const trocas1 = Array.isArray(trocas) ? trocas.filter(p => String(p.season) === ano && Number(p.round) === 1) : null;
   const times = rosters.filter(r => fr[r.roster_id]).map(r => {
     const s = r.settings || {}; const u = byUser[r.owner_id] || {};
-    return { franquia: fr[r.roster_id], gm: u.display_name || "?", wins: s.wins || 0, losses: s.losses || 0, ties: s.ties || 0,
-      pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100, maxpf: (s.ppts || 0) + (s.ppts_decimal || 0) / 100, po: po[r.roster_id] || "" };
+    const tr = trocas1 ? trocas1.find(p => p.roster_id === r.roster_id) : null;
+    return { rid: r.roster_id, franquia: fr[r.roster_id], gm: u.display_name || "?", wins: s.wins || 0, losses: s.losses || 0, ties: s.ties || 0,
+      pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100, maxpf: (s.ppts || 0) + (s.ppts_decimal || 0) / 100, po: po[r.roster_id] || "",
+      dono: trocas1 ? (tr ? tr.owner_id : r.roster_id) : null };
   });
-  return { times, avisos, temporada };
+  // própria = ainda tem a própria pick de 1º round do ano do draft (null = não deu para ler as trocas)
+  times.forEach(t => {
+    if (t.dono == null) { t.propria = null; return; }
+    const d = times.find(x => x.rid === t.dono);
+    t.propria = t.dono === t.rid; t.donoNome = d ? d.franquia : "outro time"; t.donoGm = d ? d.gm : "?";
+  });
+  return { times, avisos, temporada, acabou, semTrocas: !!bfa && !trocas1 };
+}
+// BFA (as 11 da varredura), regra combinada em 15/12/2026:
+// 1) ordem pelo anti-tank sem punições: média entre a posição na classificação e a posição pelo MAX PF (dentro de cada grupo);
+//    empate: a pior campanha escolhe antes (posição real). Campeão, vice, 3º e 4º: picks 32, 31, 30 e 29.
+// 2) confere quem ainda tem a própria pick de 1º round do ano do draft;
+// 3) só quem tem a própria pick perde posição: cada W.O. ou EI desce o time uma posição (era 2º com 1 punição, vira 3º);
+//    os sem punição ocupam, na ordem, as vagas que sobraram. Quem não tem a própria pick não perde posição.
+// Antes dos playoffs acabarem, os 8 classificados ficam com as picks que sobram no fim (25 a 32, "a definir").
+function calcularOrdemBFA(times) {
+  const N = times.length;
+  const chave = t => [-(t.wins + 0.5 * t.ties), -t.pf];
+  const cmp = (a, b) => { const x = chave(a), y = chave(b); return x[0] - y[0] || x[1] - y[1]; };
+  const playoff = times.filter(t => t.po).sort(cmp), resto = times.filter(t => !t.po).sort(cmp);
+  [...playoff, ...resto].forEach((t, i) => { t.cls = i + 1; });
+  times.forEach((t, i) => { t.idx = i; t.media = null; t.provisorio = false; t.pcl = t.pmp = null; });
+  const nPo = playoff.length;
+  const grupos = [["Fora dos playoffs", resto, nPo, 0], ["Caiu na 1ª fase", times.filter(t => t.po === "Eliminado na 1ª fase"), 4, N - nPo]];
+  for (const [nome, G, off, base0] of grupos) {
+    G.forEach(t => {
+      t.pcl = off + G.filter(u => u.cls <= t.cls).length;
+      t.pmp = off + G.filter(u => u.maxpf >= t.maxpf).length;
+      t.soma = t.pcl + t.pmp; t.media = t.soma / 2;
+    });
+    G.forEach(t => {
+      t.base = base0 + 1 + G.filter(u => u.soma > t.soma).length
+        + G.filter(u => u.soma === t.soma && u.cls > t.cls).length
+        + G.filter(u => u.soma === t.soma && u.cls === t.cls && u.idx < t.idx).length;
+      t.grupo = nome;
+    });
+  }
+  const TOP = { "Campeão": N, "Vice": N - 1, "3º lugar": N - 2, "4º lugar": N - 3 };
+  times.filter(t => TOP[t.po]).forEach(t => { t.base = TOP[t.po]; t.grupo = t.po; });
+  times.filter(t => t.po === "Playoffs").sort(cmp).forEach((t, i) => { t.base = N - nPo + 1 + i; t.provisorio = true; t.grupo = "Nos playoffs"; });
+  // punição só para quem tem a própria pick de 1º round
+  times.forEach(t => { t.perde = t.propria === false ? 0 : (t.pen || 0); });
+  const livre = new Array(N + 1).fill(true); livre[0] = false;
+  const pegar = alvo => { const a = Math.max(1, Math.min(alvo, N)); for (let s = a; s <= N; s++) if (livre[s]) return s; for (let s = a; s >= 1; s--) if (livre[s]) return s; return null; };
+  times.filter(t => t.perde > 0).sort((a, b) => (a.base + a.perde) - (b.base + b.perde) || a.perde - b.perde || a.base - b.base)
+    .forEach(t => { t.final = pegar(t.base + t.perde); livre[t.final] = false; });
+  times.filter(t => !(t.perde > 0)).sort((a, b) => a.base - b.base).forEach(t => { t.final = pegar(1); livre[t.final] = false; });
+  times.forEach(t => {
+    t.conta = t.provisorio ? "" : t.perde ? t.base + " ↓" + t.perde + " = " + t.final : (t.final !== t.base ? t.base + " → " + t.final : "");
+    if (t.pen && t.propria === false) t.conta = (t.conta ? t.conta + " · " : "") + "não perde: a pick está com o " + t.donoNome;
+  });
+  return times.slice().sort((a, b) => a.final - b.final);
+}
+// cores dos times para a imagem (preenchimento, contorno, texto)
+const CORES_TIME = { ARI: ["#97233F", "#FFB612", "#fff"], ATL: ["#A71930", "#000000", "#fff"], BAL: ["#241773", "#9E7C0C", "#fff"], BUF: ["#00338D", "#C60C30", "#fff"],
+  CAR: ["#0085CA", "#101820", "#fff"], CHI: ["#0B162A", "#C83803", "#fff"], CIN: ["#FB4F14", "#000000", "#fff"], CLE: ["#311D00", "#FF3C00", "#fff"],
+  DAL: ["#003594", "#869397", "#fff"], DEN: ["#FB4F14", "#002244", "#fff"], DET: ["#0076B6", "#B0B7BC", "#fff"], GB: ["#203731", "#FFB612", "#fff"],
+  HOU: ["#03202F", "#A71930", "#fff"], IND: ["#002C5F", "#A2AAAD", "#fff"], JAX: ["#006778", "#D7A22A", "#fff"], KC: ["#E31837", "#FFB81C", "#fff"],
+  LV: ["#000000", "#A5ACAF", "#fff"], LAC: ["#0080C6", "#FFC20E", "#fff"], LAR: ["#003594", "#FFA300", "#fff"], MIA: ["#008E97", "#FC4C02", "#fff"],
+  MIN: ["#4F2683", "#FFC62F", "#fff"], NE: ["#002244", "#C60C30", "#fff"], NO: ["#101820", "#D3BC8D", "#D3BC8D"], NYG: ["#0B2265", "#A71930", "#fff"],
+  NYJ: ["#125740", "#FFFFFF", "#fff"], PHI: ["#004C54", "#A5ACAF", "#fff"], PIT: ["#101820", "#FFB612", "#FFB612"], SF: ["#AA0000", "#B3995D", "#fff"],
+  SEA: ["#002244", "#69BE28", "#fff"], TB: ["#D50A0A", "#34302B", "#fff"], TEN: ["#0C2340", "#4B92DB", "#fff"], WAS: ["#5A1414", "#FFB612", "#fff"] };
+// Imagem da ordem do 1º round, no estilo das artes de ordem do draft: cada pick com o time que está com ela hoje ("via" quando veio de troca).
+function imagemDraft(r) {
+  const N = r.ordem.length, porCol = Math.ceil(N / 2), W = 1080, M = 40, GAP = 24, CW = (W - 2 * M - GAP) / 2, RH = 60, RG = 6, TOPO = 214;
+  const pend = r.ordem.filter(t => t.provisorio);
+  const H = TOPO + porCol * (RH + RG) + 26 + (pend.length ? 86 : 60);
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d"), F = "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
+  const rr = (x, y, w, h, rad) => { c.beginPath(); c.moveTo(x + rad, y); c.arcTo(x + w, y, x + w, y + h, rad); c.arcTo(x + w, y + h, x, y + h, rad); c.arcTo(x, y + h, x, y, rad); c.arcTo(x, y, x + w, y, rad); c.closePath(); };
+  const cabe = (txt, max) => { if (c.measureText(txt).width <= max) return txt; while (txt.length > 1 && c.measureText(txt + "…").width > max) txt = txt.slice(0, -1); return txt + "…"; };
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0a1224"); g.addColorStop(1, "#121c33"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const brilho = c.createRadialGradient(W * 0.82, 40, 10, W * 0.82, 40, 420); brilho.addColorStop(0, "rgba(64,140,255,.22)"); brilho.addColorStop(1, "rgba(64,140,255,0)");
+  c.fillStyle = brilho; c.fillRect(0, 0, W, TOPO);
+  c.textBaseline = "alphabetic"; c.textAlign = "left";
+  c.fillStyle = "#8fb0e0"; c.font = "700 22px " + F; c.fillText(r.liga.nome.toUpperCase().split("").join(" "), M, 62);
+  c.fillStyle = "#ffffff"; c.font = "900 62px " + F; c.fillText("ORDEM DO DRAFT " + (Number(r.temporada) + 1), M, 128);
+  c.fillStyle = "#c7d4ea"; c.font = "500 21px " + F;
+  c.fillText("1º round · com quem está cada pick" + (pend.length ? " · picks " + (N - pend.length + 1) + " a " + N + " saem dos playoffs" : ""), M, 166);
+  const barra = c.createLinearGradient(M, 0, W - M, 0); barra.addColorStop(0, "#3b82f6"); barra.addColorStop(0.5, "#22c55e"); barra.addColorStop(1, "rgba(34,197,94,0)");
+  c.fillStyle = barra; c.fillRect(M, 186, W - 2 * M, 4);
+  r.ordem.forEach((t, i) => {
+    const col = i < porCol ? 0 : 1, lin = col ? i - porCol : i, x = M + col * (CW + GAP), y = TOPO + lin * (RH + RG);
+    const pick = t.final;
+    if (t.provisorio) {
+      c.fillStyle = "rgba(255,255,255,.035)"; rr(x, y, CW, RH, 12); c.fill();
+      c.setLineDash([6, 6]); c.strokeStyle = "rgba(255,255,255,.14)"; c.lineWidth = 1.5; rr(x + .5, y + .5, CW - 1, RH - 1, 12); c.stroke(); c.setLineDash([]);
+      c.fillStyle = "rgba(255,255,255,.38)"; c.font = "800 28px " + F; c.textAlign = "center"; c.fillText(String(pick), x + 38, y + 40);
+      c.textAlign = "left"; c.font = "italic 500 20px " + F; c.fillText("A definir · playoffs", x + 80, y + 38);
+      return;
+    }
+    const comOutro = t.propria === false, nome = comOutro ? t.donoNome : t.franquia, gm = comOutro ? t.donoGm : t.gm;
+    const sig = ABBR[nome] || "", cor = CORES_TIME[sig] || ["#334155", "#94a3b8", "#fff"];
+    c.fillStyle = "rgba(255,255,255,.07)"; rr(x, y, CW, RH, 12); c.fill();
+    c.save(); rr(x, y, CW, RH, 12); c.clip(); c.fillStyle = cor[0] === "#000000" || cor[0] === "#101820" ? cor[1] : cor[0]; c.fillRect(x, y, 6, RH); c.restore();
+    c.fillStyle = "#ffffff"; c.font = "800 28px " + F; c.textAlign = "center"; c.fillText(String(pick), x + 40, y + 40);
+    const bx = x + 100, by = y + RH / 2;
+    c.beginPath(); c.arc(bx, by, 23, 0, Math.PI * 2); c.fillStyle = cor[0]; c.fill(); c.lineWidth = 3; c.strokeStyle = cor[1]; c.stroke();
+    c.fillStyle = cor[2]; c.font = "800 " + (sig.length > 2 ? 14 : 16) + "px " + F; c.fillText(sig, bx, by + 5.5);
+    c.textAlign = "left";
+    const tx = x + 136, tagW = t.perde ? 64 : 0, maxT = CW - (tx - x) - 14 - tagW;
+    c.fillStyle = "#ffffff"; c.font = "800 24px " + F; c.fillText(cabe(nome, maxT), tx, y + 29);
+    c.font = "500 15px " + F; const s1 = "@" + gm; c.fillStyle = "#9fb3d1"; const s1c = cabe(s1, maxT); c.fillText(s1c, tx, y + 50);
+    if (comOutro) { const w1 = c.measureText(s1c + "  ").width; c.fillStyle = "#fbbf24"; c.font = "700 15px " + F; c.fillText(cabe("via " + t.franquia, Math.max(0, maxT - w1)), tx + w1, y + 50); }
+    if (t.perde) {
+      const px = x + CW - 12 - 56, py = y + 17;
+      c.fillStyle = "rgba(239,68,68,.18)"; rr(px, py, 56, 26, 13); c.fill();
+      c.fillStyle = "#fca5a5"; c.font = "800 15px " + F; c.textAlign = "center"; c.fillText("↓" + t.perde, px + 28, py + 18.5); c.textAlign = "left";
+    }
+  });
+  let fy = TOPO + porCol * (RH + RG) + 30;
+  c.fillStyle = "#9fb3d1"; c.font = "500 16px " + F; c.textAlign = "left";
+  c.fillText(cabe("↓ = posições perdidas por W.O. ou escalação irregular (só perde quem ainda tem a própria pick de 1º round)", W - 2 * M), M, fy);
+  if (pend.length) { fy += 26; c.fillText(cabe("Nos playoffs: " + pend.map(t => t.franquia).join(", "), W - 2 * M), M, fy); }
+  fy += 26; c.fillStyle = "#6b83a8"; c.font = "500 14px " + F;
+  c.fillText("Varredura BFA · " + new Date().toLocaleDateString("pt-BR"), M, fy);
+  return cv;
 }
 function penalidade(liga, franquia) {
   const man = (st.penManual[liga.id] || {})[franquia];
@@ -5145,8 +5276,35 @@ function posicoesDoHistorico(ligaNome, franquia) {
 }
 function mensagemDraft(res) {
   const linhas = ["*ORDEM DO DRAFT " + (Number(res.temporada) + 1) + " — " + res.liga.nome.toUpperCase() + "*", ""];
-  res.ordem.forEach(t => linhas.push(t.final + ". " + t.franquia + " — @" + t.gm + (t.conta ? " (" + t.conta + ")" : "")));
+  if (!res.bfa) { res.ordem.forEach(t => linhas.push(t.final + ". " + t.franquia + " — @" + t.gm + (t.conta ? " (" + t.conta + ")" : ""))); return linhas.join("\n"); }
+  const pend = res.ordem.filter(t => t.provisorio);
+  res.ordem.forEach(t => {
+    if (t.provisorio) { linhas.push(t.final + ". a definir (playoffs)"); return; }
+    linhas.push(t.final + ". " + (t.propria === false ? t.donoNome + " (@" + t.donoGm + "), via " + t.franquia : t.franquia + " (@" + t.gm + ")") +
+      (t.perde ? " · desceu " + t.perde + (t.perde > 1 ? " posições" : " posição") + " por W.O./EI" : ""));
+  });
+  if (pend.length) linhas.push("", "Nos playoffs: " + pend.map(t => t.franquia).join(", ") + ".");
   return linhas.join("\n");
+}
+async function botaoImagemDraft(r, box, fb) {
+  try {
+    const cv = imagemDraft(r);
+    const blob = await new Promise(ok => cv.toBlob(ok, "image/png"));
+    const arq = new File([blob], "Draft " + (Number(r.temporada) + 1) + " - " + r.liga.nome + ".png", { type: "image/png" });
+    const url = URL.createObjectURL(arq);
+    box.textContent = "";
+    const acoes = el("div", { class: "toolbar", style: "margin:10px 0 6px" });
+    if (navigator.canShare && navigator.canShare({ files: [arq] })) {
+      const bs = el("button", { class: "btn", type: "button" }, "Compartilhar (WhatsApp…)");
+      bs.addEventListener("click", async () => { try { await navigator.share({ files: [arq], title: arq.name }); } catch (e) {} });
+      acoes.appendChild(bs);
+    }
+    acoes.appendChild(el("a", { class: "btn ghost", href: url, download: arq.name }, "Baixar a imagem"));
+    box.appendChild(acoes);
+    const a = el("a", { href: url, download: arq.name, title: "Baixar " + arq.name }); a.appendChild(el("img", { src: url, alt: "Ordem do draft: " + r.liga.nome, style: "width:100%;max-width:540px;border-radius:12px;display:block" }));
+    box.appendChild(a);
+    fb.textContent = "Imagem pronta.";
+  } catch (e) { fb.textContent = "Não consegui gerar a imagem: " + e.message + "."; }
 }
 function desenharDraft(resultados) {
   const box = $("resultado"); box.textContent = "";
@@ -5161,9 +5319,14 @@ function desenharDraft(resultados) {
     const fb2 = el("span", { class: "copied" });
     const bc = el("button", { class: "btn ghost", type: "button" }, "Copiar ordem");
     bc.addEventListener("click", () => copiar(mensagemDraft(r), fb2));
+    const imgBox = el("div");
+    const bi = r.bfa && r.ordem ? el("button", { class: "btn", type: "button" }, "🖼️ Imagem") : null;
+    if (bi) bi.addEventListener("click", async () => { bi.disabled = true; await botaoImagemDraft(r, imgBox, fb2); bi.disabled = false; });
     const body = el("div", { class: "card-b" });
     if (r.erro) body.appendChild(el("div", { class: "status err", text: "Não deu para calcular: " + r.erro + "." }));
     if (r.avisos && r.avisos.length) body.appendChild(el("div", { class: "status err", text: "Não identifiquei a franquia de: " + r.avisos.join(", ") + "." }));
+    if (r.semTrocas) body.appendChild(el("div", { class: "status err", text: "Não consegui ler as trocas de picks no Sleeper: a punição foi aplicada em todos, sem conferir quem tem a própria pick de 1º round." }));
+    if (r.bfa && r.ordem && !r.acabou) body.appendChild(el("div", { class: "foot", style: "margin-bottom:8px", text: "Os playoffs ainda não acabaram: as picks dos 8 classificados saem depois (a definir). As demais já estão valendo." }));
     if (r.ordem) {
       const tb = el("tbody");
       r.ordem.forEach(t => {
@@ -5174,26 +5337,30 @@ function desenharDraft(resultados) {
           (st.penManual[r.liga.id] = st.penManual[r.liga.id] || {})[t.franquia] = v;
           recalcularDraft(r); desenharDraft(st.res[st.grupo].resultados);
         });
-        tb.appendChild(el("tr", { class: t.pen ? "punido" : "" },
-          el("td", { class: "n", text: String(t.final) }), el("td", { text: t.franquia }), el("td", { text: "@" + t.gm }),
+        const r1 = t.propria === false ? "com o " + t.donoNome + " (@" + t.donoGm + ")" : t.propria ? "própria" : "?";
+        tb.appendChild(el("tr", { class: (r.bfa ? t.perde : t.pen) ? "punido" : "" },
+          el("td", { class: "n", text: t.provisorio ? "a definir" : String(t.final) }), el("td", { text: t.franquia }), el("td", { text: "@" + t.gm }),
+          r.bfa ? el("td", { text: r1 }) : null,
           el("td", {}, inp), el("td", { class: "n", text: t.conta || "" }),
           el("td", { class: "n", text: t.wins + "-" + t.losses + (t.ties ? "-" + t.ties : "") }),
           el("td", { class: "n", text: num(t.pf) }), el("td", { class: "n", text: num(t.maxpf) }),
           el("td", { text: t.grupo + (t.media != null ? " · média " + num(t.media) : "") }),
-          el("td", { class: "n", text: String(t.base) })));
+          el("td", { class: "n", text: t.provisorio ? "—" : String(t.base) })));
       });
       body.appendChild(el("div", { class: "tbl draft" }, el("table", {}, el("thead", {}, el("tr", {},
-        ...["Pick", "Franquia", "GM", "Perde", "Conta", "Campanha", "PF", "Max PF", "Grupo", "Pick base"].map(h => el("th", { text: h })))), tb)));
+        ...["Pick", "Franquia", "GM"].concat(r.bfa ? ["1º round " + (Number(r.temporada) + 1)] : [], ["Perde", "Conta", "Campanha", "PF", "Max PF", "Grupo", r.bfa ? "Sem punição" : "Pick base"]).map(h => el("th", { text: h })))), tb)));
+      if (r.bfa) body.appendChild(el("div", { class: "foot", style: "margin-top:8px", text: "Regra: ordem pelo anti-tank sem punições (empate de média: a pior campanha escolhe antes). Depois, cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round; quem não tem não perde posição." }));
+      body.appendChild(imgBox);
     }
     box.appendChild(el("article", { class: "card" },
       el("div", { class: "card-h" }, el("div", {}, el("h2", { text: r.liga.nome }),
-        el("div", { class: "foot", text: "Temporada " + r.temporada + " → draft " + (Number(r.temporada) + 1) })), el("div", { class: "toolbar" }, bc, fb2)), body));
+        el("div", { class: "foot", text: "Temporada " + r.temporada + " → draft " + (Number(r.temporada) + 1) })), el("div", { class: "toolbar" }, bi, bc, fb2)), body));
   }
 }
 function recalcularDraft(r) {
   if (!r.times) return;
   r.times.forEach(t => { t.pen = penalidade(r.liga, t.franquia); });
-  r.ordem = calcularOrdem(r.times);
+  r.ordem = r.bfa ? calcularOrdemBFA(r.times) : calcularOrdem(r.times);
 }
 async function lerPlanilha(arquivo, status) {
   if (!window.XLSX) {
@@ -5399,8 +5566,9 @@ async function rodarDraft(ligas, grupo, btn, status) {
     const resultados = []; let feitas = 0;
     await Promise.all(ligas.map(async (liga) => {
       try {
-        const d = await dadosDraft(liga, temporada);
-        const r = { liga, temporada, times: d.times, avisos: d.avisos };
+        const bfa = grupo === "bfa";
+        const d = await dadosDraft(liga, temporada, bfa);
+        const r = { liga, temporada, times: d.times, avisos: d.avisos, bfa, acabou: d.acabou, semTrocas: d.semTrocas };
         recalcularDraft(r); resultados.push(r);
       } catch (e) { resultados.push({ liga, temporada, erro: e.message }); }
       feitas++; status("Lendo ligas… " + feitas + "/" + ligas.length);
