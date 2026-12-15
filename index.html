@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 b (playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 c (playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -5822,10 +5822,8 @@ function abrirTank() {
 function confrontosPO(r, c) {
   const s = c.seeds, w = r.inicioPo || 15, nm = (x, i) => x ? (i + 1) + "º " + x.franquia : "?";
   if (r.formato === "bfa") return s.length >= 4 ? ["Semana " + w + ": " + nm(s[0], 0) + " × " + nm(s[3], 3) + " · " + nm(s[1], 1) + " × " + nm(s[2], 2)] : [];
-  if (r.formato === "cap") return ["Semana " + w + ": " + nm(s[0], 0) + " folga; " + s.slice(1).map(x => x.franquia).join(", ") + " fazem o sextangular (os 2 de maior pontuação avançam)",
-    "Semana " + (w + 1) + ": triangular com " + s[0].franquia + " (a maior pontuação é campeã da conferência) · semana " + (w + 2) + ": Super Bowl AFC × NFC"];
-  if (r.formato === "hp") return ["Semana " + w + ": " + nm(s[0], 0) + " folga; " + s.slice(1).map(x => x.franquia).join(", ") + " jogam",
-    "Semana " + (w + 1) + ": " + s[0].franquia + " pega o pior dos que avançarem"];
+  if (r.formato === "cap") return ["Semana " + w + ": " + nm(s[0], 0) + " folga; " + s.slice(1).map(x => x.franquia).join(", ") + " fazem o sextangular (os 2 de maior pontuação avançam)"];
+  if (r.formato === "hp") return s.length >= 7 ? ["Semana " + w + ": " + nm(s[1], 1) + " × " + nm(s[6], 6) + " · " + nm(s[2], 2) + " × " + nm(s[5], 5) + " · " + nm(s[3], 3) + " × " + nm(s[4], 4) + " · " + nm(s[0], 0) + " folga"] : [];
   return [];
 }
 // Mensagem "Playoffs Picture" (modelo que o Trajano mandou em 15/12): campeões por divisão (East, West, North, South) com campanha e seed,
@@ -5894,7 +5892,7 @@ function desenharPlayoffs(resultados) {
   const fmt = (resultados[0] || {}).formato, todasAcabaram = resultados.some(r => r.confs) && resultados.filter(r => r.confs).every(r => r.acabou);
   box.appendChild(el("div", { class: "summary" }, el("span", { class: "count", text: todasAcabaram ? "🏆 Playoffs definidos" : "🏆 Classificados agora" }), b1, fb));
   if (todasAcabaram) box.appendChild(el("p", { class: "foot", text: "Temporada regular encerrada: os classificados na ordem final e os jogos da primeira semana de playoffs" +
-    (fmt === "bfa" ? " (em cada conferência, o melhor pega o pior e o 2º pega o 3º)." : fmt === "cap" ? " (1º folga; 2º a 7º no sextangular, os 2 de maior pontuação avançam)." : " (1º folga e depois pega o pior dos que avançarem).") +
+    (fmt === "bfa" ? " (em cada conferência, o melhor pega o pior e o 2º pega o 3º)." : fmt === "cap" ? " (1º folga; 2º a 7º no sextangular, os 2 de maior pontuação avançam)." : " (1º folga; 2º × 7º, 3º × 6º e 4º × 5º).") +
     " Com a mesma campanha, fica à frente quem fez mais pontos (desempate do Sleeper)." }));
   else box.appendChild(el("p", { class: "foot" }, (fmt === "bfa" ? "Os campeões de cada divisão, 4 por conferência, na posição de agora (1º a 4º)."
     : "Os 4 campeões de divisão e os 3 wildcards de cada conferência, na posição de agora (1º a 7º).") + " ", el("span", { class: "joinha", style: "margin-left:0", text: "👍" }),
