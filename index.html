@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 n (imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 o (GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -4392,7 +4392,7 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [null, "BFA Franchise", "Panthers", "Escalação irregular"],
   [null, "BFA Sloucos", "Commanders", "WO"],
   [null, "BFA Sloucos", "Patriots", "WO"],
-  [null, "BFA Lucky", "Colts", "WO"],
+  [null, "BFA Lucky", "Colts", "WO", "GM trocado"],
   [null, "BFA Lucky", "Cowboys", "WO"],
   [null, "BFA Lucky", "Panthers", "WO"],
   [null, "BFA New Gen", "Buccaneers", "WO"],
@@ -4412,23 +4412,23 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [null, "BFA XFL", "Commanders", "WO"],
   [null, "BFA XFL", "Commanders", "WO"],
   [null, "BFA XFL", "Dolphins", "WO"],
-  [null, "BFA BGL", "Ravens", "WO"],
-  [null, "BFA BGL", "Ravens", "WO"],
+  [null, "BFA BGL", "Ravens", "WO", "GM trocado"],
+  [null, "BFA BGL", "Ravens", "WO", "GM trocado"],
   [null, "BFA BGL", "Vikings", "WO"],
   [9, "BFA Sloucos", "Ravens", "Escalação irregular"],
   [9, "BFA New Gen", "Commanders", "WO"],
   [9, "BFA New Gen", "Buccaneers", "Escalação irregular"],
   [9, "BFA Sorte", "Titans", "Escalação irregular"],
   [9, "BFA Indiana Jones", "Browns", "WO"],
-  [9, "BFA Jalen Reagor", "Browns", "Escalação irregular"],
+  [9, "BFA Jalen Reagor", "Browns", "Escalação irregular", "GM trocado"],
   [9, "BFA John Randle", "Cowboys", "WO"],
   [9, "BFA BGL", "Texans", "WO"],
   [9, "BFA BGL", "Colts", "WO"],
-  [9, "BFA BGL", "Ravens", "Escalação irregular"],
+  [9, "BFA BGL", "Ravens", "Escalação irregular", "GM trocado"],
   [9, "BFA BGL", "Titans", "Escalação irregular", "GM trocado"],
   [10, "BFA Sloucos", "Titans", "WO", "GM trocado"],
   [10, "BFA Sloucos", "Lions", "Escalação irregular"],
-  [10, "BFA Lucky", "Colts", "Escalação irregular"],
+  [10, "BFA Lucky", "Colts", "Escalação irregular", "GM trocado"],
   [10, "BFA Lucky", "Cardinals", "Escalação irregular"],
   [10, "BFA Lucky", "Eagles", "Escalação irregular"],
   [10, "BFA New Gen", "Cowboys", "WO"],
@@ -4438,7 +4438,7 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [10, "BFA Sorte", "Seahawks", "WO"],
   [10, "BFA Indiana Jones", "Buccaneers", "Escalação irregular"],
   [10, "BFA Jalen Reagor", "Falcons", "WO"],
-  [10, "BFA Jalen Reagor", "Browns", "Escalação irregular"],
+  [10, "BFA Jalen Reagor", "Browns", "Escalação irregular", "GM trocado"],
   [10, "BFA Jalen Reagor", "Dolphins", "Escalação irregular"],
   [10, "BFA Fab One", "Falcons", "WO"],
   [10, "BFA Fab One", "Packers", "WO"],
@@ -4466,7 +4466,7 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [11, "BFA XFL", "Niners", "Escalação irregular"],
   [11, "BFA John Randle", "Patriots", "Escalação irregular"],
   [11, "BFA BGL", "Chargers", "WO"],
-  [11, "BFA BGL", "Ravens", "Escalação irregular"],
+  [11, "BFA BGL", "Ravens", "Escalação irregular", "GM trocado"],
   [11, "BFA BGL", "Falcons", "Escalação irregular"],
   [12, "BFA New Gen", "Vikings", "WO"],   // semana 12 da New Gen (conferência de 01/12), colada pelo Trajano; ainda não está no Registro da planilha
   [12, "BFA New Gen", "Eagles", "WO"],
@@ -4475,7 +4475,7 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [12, "BFA New Gen", "Dolphins", "Escalação irregular"],
   [12, "BFA Indiana Jones", "Packers", "Escalação irregular"],
   [12, "BFA Fab One", "Steelers", "Escalação irregular"],
-  [12, "BFA Jalen Reagor", "Browns", "WO"],   // W.O. da semana 12 com a pontuação zerada no Sleeper (conferido em 09/12); faltam as EIs e os detalhes da conferência
+  [12, "BFA Jalen Reagor", "Browns", "WO", "GM trocado"],   // W.O. da semana 12 com a pontuação zerada no Sleeper (conferido em 09/12); faltam as EIs e os detalhes da conferência
   [12, "BFA BGL", "Packers", "WO"],
   [12, "BFA BGL", "Titans", "WO", "GM trocado"],
   [12, "BFA BGL", "Bengals", "WO"],
@@ -4485,10 +4485,10 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [12, "BFA Sloucos", "Chargers", "Escalação irregular"],
   [12, "BFA Sloucos", "Rams", "Escalação irregular"],
   [12, "BFA Lucky", "Rams", "WO"],
-  [12, "BFA Lucky", "Colts", "Escalação irregular"],
+  [12, "BFA Lucky", "Colts", "Escalação irregular", "GM trocado"],
   [12, "BFA Sorte", "Niners", "Escalação irregular"],
   [12, "BFA Jalen Reagor", "Jaguars", "Escalação irregular"],
-  [12, "BFA Jalen Reagor", "Browns", "Escalação irregular"],
+  [12, "BFA Jalen Reagor", "Browns", "Escalação irregular", "GM trocado"],
   [12, "BFA Fab One", "Raiders", "Pré-EI", null, ["Jonah Laulu", "Dylan Sampson"]],
   [12, "BFA XFL", "Chargers", "Escalação irregular"],
   [12, "BFA XFL", "Niners", "Escalação irregular"],
@@ -4496,7 +4496,7 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [12, "BFA XFL", "Browns", "Pré-EI", null, ["Mason Graham"]],
   [12, "BFA BGL", "Falcons", "Escalação irregular"],
   [12, "BFA BGL", "Vikings", "Pré-EI", null, ["Dylan Sampson"]],
-  [13, "BFA Lucky", "Colts", "Escalação irregular"],
+  [13, "BFA Lucky", "Colts", "Escalação irregular", "GM trocado"],
   [13, "BFA New Gen", "Vikings", "WO"],
   [13, "BFA New Gen", "Browns", "WO"],
   [13, "BFA New Gen", "Chargers", "Escalação irregular"],
@@ -4504,7 +4504,7 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [13, "BFA Sorte", "Commanders", "WO"],
   [13, "BFA Jalen Reagor", "Titans", "WO"],
   [13, "BFA Jalen Reagor", "Lions", "WO"],
-  [13, "BFA Jalen Reagor", "Browns", "WO"],
+  [13, "BFA Jalen Reagor", "Browns", "WO", "GM trocado"],
   [13, "BFA Jalen Reagor", "Ravens", "Escalação irregular"],
   [13, "BFA Fab One", "Raiders", "Escalação irregular"],
   [13, "BFA XFL", "Browns", "Escalação irregular"],
@@ -4526,7 +4526,7 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [14, "BFA XFL", "Browns", "Escalação irregular"],
   [14, "BFA XFL", "Dolphins", "Escalação irregular"],
   [14, "BFA John Randle", "Jets", "WO"],
-  [14, "BFA BGL", "Ravens", "WO"],
+  [14, "BFA BGL", "Ravens", "WO", "GM trocado"],
   [14, "BFA BGL", "Falcons", "WO"]
 ] };
 // REGISTRO_FIM
@@ -5182,7 +5182,15 @@ function calcularOrdemBFA(times) {
   times.filter(t => TOP[t.po]).forEach(t => { t.base = TOP[t.po]; t.grupo = t.po; });
   times.filter(t => t.po === "Playoffs").sort(cmp).forEach((t, i) => { t.base = N - nPo + 1 + i; t.provisorio = true; t.grupo = "Nos playoffs"; });
   // punição só para quem tem a própria pick de 1º round
-  times.forEach(t => { t.perde = t.propria === false ? 0 : (t.pen || 0); });
+  times.forEach(t => { t.perde = t.propria === false ? 0 : (t.pen || 0); t.perdeDe = null; t.puniuPick = null; });
+  // Punido sem a própria pick de 1º round, mas com a first de outro time: a punição vai na melhor (mais alta) dessas picks.
+  // Vale só para o 1º round; nas outras rodadas a sequência não muda. (Regra do Trajano, 15/12/2026.)
+  times.filter(t => (t.pen || 0) > 0 && t.propria === false).forEach(t => {
+    const tem = times.filter(u => u.propria === false && u.dono === t.rid).sort((x, y) => x.base - y.base);
+    if (!tem.length) return;
+    const alvo = tem[0]; alvo.perde = (alvo.perde || 0) + t.pen; alvo.perdeDe = t.franquia; t.puniuPick = alvo.franquia;
+    t.puniuPendente = alvo.provisorio && tem.filter(u => u.provisorio).length > 1 ? tem.filter(u => u.provisorio).map(u => u.franquia) : null;
+  });
   // A punição atravessa as faixas: se o pick 24 (último dos de fora) perde 1 posição, vai para a 25, e a 24 fica para o
   // pior colocado entre os eliminados na 1ª fase dos playoffs (o que seria o 25). Regra do Trajano, 15/12/2026.
   const livre = new Array(N + 1).fill(true); livre[0] = false;
@@ -5191,8 +5199,8 @@ function calcularOrdemBFA(times) {
     .forEach(t => { t.final = pegar(t.base + t.perde); livre[t.final] = false; });
   times.filter(t => !(t.perde > 0)).sort((a, b) => a.base - b.base).forEach(t => { t.final = pegar(1); livre[t.final] = false; });
   times.forEach(t => {
-    t.conta = t.provisorio ? "" : t.perde ? t.base + " ↓" + t.perde + " = " + t.final : (t.final !== t.base ? t.base + " → " + t.final : "");
-    if (t.pen && t.propria === false) t.conta = (t.conta ? t.conta + " · " : "") + "não perde: a pick está com o " + t.donoNome;
+    t.conta = t.provisorio ? "" : t.perde ? t.base + " ↓" + t.perde + " = " + t.final + (t.perdeDe ? " (punição do " + t.perdeDe + ", dono da pick)" : "") : (t.final !== t.base ? t.base + " → " + t.final : "");
+    if (t.pen && t.propria === false) t.conta = (t.conta ? t.conta + " · " : "") + (t.puniuPick ? "a punição foi para a pick do " + t.puniuPick + ", que é dele" : "não perde: a pick está com o " + t.donoNome + " e ele não tem outra first");
   });
   return times.slice().sort((a, b) => a.final - b.final);
 }
@@ -5261,7 +5269,7 @@ function imagemDraft(r) {
   });
   let fy = TOPO + porCol * (RH + RG) + 30;
   c.fillStyle = "#9fb3d1"; c.font = "500 16px " + F; c.textAlign = "left";
-  c.fillText(cabe("↓ = posições perdidas por W.O. ou escalação irregular (só perde quem ainda tem a própria pick de 1º round)", W - 2 * M), M, fy);
+  c.fillText(cabe("↓ = posições perdidas por W.O./EI do dono da pick (quem não tem a própria pick perde na melhor first que tiver)", W - 2 * M), M, fy);
   if (pend.length) { fy += 26; c.fillText(cabe("Nos playoffs: " + pend.map(t => t.franquia).join(", "), W - 2 * M), M, fy); }
   fy += 26; c.fillStyle = "#6b83a8"; c.font = "500 14px " + F;
   c.fillText("Varredura BFA · " + new Date().toLocaleDateString("pt-BR"), M, fy);
