@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 a (playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 b (playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -5828,9 +5828,33 @@ function confrontosPO(r, c) {
     "Semana " + (w + 1) + ": " + s[0].franquia + " pega o pior dos que avançarem"];
   return [];
 }
+// Mensagem "Playoffs Picture" (modelo que o Trajano mandou em 15/12): campeões por divisão (East, West, North, South) com campanha e seed,
+// depois os wildcards e os jogos da 1ª semana. BFA: só 4 por conferência (1º × 4º, 2º × 3º). Sonserina e Lufa Lufa: 2º × 7º, 3º × 6º, 4º × 5º e o 1º folga.
+// Cap e AFC/NFC: 1º folga e 2º a 7º no sextangular.
+const DIR_PO = [["East", /LESTE|EAST/], ["West", /OESTE|WEST/], ["North", /NORTE|NORTH/], ["South", /SUL|SOUTH/]];
+function rotuloDiv(x) {
+  const d = DIR_PO.find(([, re]) => re.test(x.divNome || ""));
+  return d ? d[0] : ((x.divNome || "").replace(x.conf || "", "").trim() || "Div");
+}
+function textoPictureFinal(r) {
+  const L = ["📈 *Playoffs Picture - " + (r.temporada || "") + "* 🏈", "*" + r.liga.nome.toUpperCase() + "*"];
+  const nmS = (x, i) => x.franquia + " (" + recTxt(x) + ") #" + (i + 1);
+  r.confs.forEach(c => {
+    const s = c.seeds, ordemDiv = x => { const i = DIR_PO.findIndex(([, re]) => re.test(x.divNome || "")); return i < 0 ? 9 : i; };
+    L.push("", "*" + c.conf + "*");
+    s.map((x, i) => ({ x, i })).filter(o => o.x.campeao).sort((a, b) => ordemDiv(a.x) - ordemDiv(b.x)).forEach(o => L.push(rotuloDiv(o.x) + " - " + nmS(o.x, o.i)));
+    s.map((x, i) => ({ x, i })).filter(o => !o.x.campeao).forEach(o => L.push("WC - " + nmS(o.x, o.i)));
+    const w = r.inicioPo || 15;
+    if (r.formato === "bfa" && s.length >= 4) L.push("", "*Semana " + w + "*", s[0].franquia + " x " + s[3].franquia, s[1].franquia + " x " + s[2].franquia);
+    else if (r.formato === "hp" && s.length >= 7) L.push("", "*Wildcard*", s[1].franquia + " x " + s[6].franquia, s[2].franquia + " x " + s[5].franquia, s[3].franquia + " x " + s[4].franquia, "Folga: " + s[0].franquia + " (#1)");
+    else if (r.formato === "cap" && s.length >= 7) L.push("", "*Sextangular (semana " + w + ")*", s.slice(1).map(x => x.franquia).join(" · "), "Os 2 de maior pontuação avançam · Folga: " + s[0].franquia + " (#1)");
+  });
+  return L.join("\n");
+}
 // texto curto: em cada conferência, os classificados com a posição de agora (1º a 4º nas BFA; 1º a 7º nas outras, com os wildcards marcados)
 const tagSeed = x => x.campeao ? (x.divNome || "campeão") : "wildcard";
 function textoPlayoffs(r) {
+  if (r.acabou) return textoPictureFinal(r);
   const linhas = [r.acabou ? "*PLAYOFFS DEFINIDOS — " + r.liga.nome.toUpperCase() + "*" : "*PLAYOFFS AGORA — " + r.liga.nome.toUpperCase() + "* (após a semana " + r.jogados + ")"];
   r.confs.forEach(c => {
     linhas.push("");
@@ -5850,7 +5874,7 @@ async function rodarPlayoffs(ligas, grupo, btn, status) {
     await emLotes(ligas, 3, async liga => {
       try {
         const D = await dadosPlayoffs(liga);
-        resultados.push({ liga, formato, jogados: D.jogados, inicioPo: D.inicioPo, acabou: D.jogados >= D.inicioPo - 1, confs: classificarPO(D, formato), avisos: D.avisos });
+        resultados.push({ liga, formato, jogados: D.jogados, inicioPo: D.inicioPo, acabou: D.jogados >= D.inicioPo - 1, temporada: (D.league && D.league.season) || st.temporada, confs: classificarPO(D, formato), avisos: D.avisos });
       } catch (e) { resultados.push({ liga, formato, erro: e.message }); }
       feitas++; status("Lendo ligas… " + feitas + "/" + ligas.length);
     });
@@ -5866,7 +5890,7 @@ function desenharPlayoffs(resultados) {
   const box = $("resultado"); box.textContent = "";
   const fb = el("span", { class: "copied" });
   const b1 = el("button", { class: "btn ghost", type: "button" }, "Copiar de todas");
-  b1.addEventListener("click", () => copiar(resultados.filter(r => r.confs).map(textoPlayoffs).join("\n\n"), fb));
+  b1.addEventListener("click", () => copiar(resultados.filter(r => r.confs).map(textoPlayoffs).join("\n\n\n"), fb));
   const fmt = (resultados[0] || {}).formato, todasAcabaram = resultados.some(r => r.confs) && resultados.filter(r => r.confs).every(r => r.acabou);
   box.appendChild(el("div", { class: "summary" }, el("span", { class: "count", text: todasAcabaram ? "🏆 Playoffs definidos" : "🏆 Classificados agora" }), b1, fb));
   if (todasAcabaram) box.appendChild(el("p", { class: "foot", text: "Temporada regular encerrada: os classificados na ordem final e os jogos da primeira semana de playoffs" +
