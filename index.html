@@ -5214,7 +5214,7 @@ function imagemDraft(r) {
   const cabe = (txt, max) => { if (c.measureText(txt).width <= max) return txt; while (txt.length > 1 && c.measureText(txt + "…").width > max) txt = txt.slice(0, -1); return txt + "…"; };
   const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0a1224"); g.addColorStop(1, "#121c33"); c.fillStyle = g; c.fillRect(0, 0, W, H);
   const brilho = c.createRadialGradient(W * 0.82, 40, 10, W * 0.82, 40, 420); brilho.addColorStop(0, "rgba(64,140,255,.22)"); brilho.addColorStop(1, "rgba(64,140,255,0)");
-  c.fillStyle = brilho; c.fillRect(0, 0, W, TOPO);
+  c.fillStyle = brilho; c.fillRect(0, 0, W, H);
   c.textBaseline = "alphabetic"; c.textAlign = "left";
   c.fillStyle = "#8fb0e0"; c.font = "700 22px " + F; c.fillText(r.liga.nome.toUpperCase().split("").join(" "), M, 62);
   c.fillStyle = "#ffffff"; c.font = "900 62px " + F; c.fillText("ORDEM DO DRAFT " + (Number(r.temporada) + 1), M, 128);
