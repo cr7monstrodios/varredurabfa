@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 g (draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 h (draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -5204,6 +5204,12 @@ const CORES_TIME = { ARI: ["#97233F", "#FFB612", "#fff"], ATL: ["#A71930", "#000
   NYJ: ["#125740", "#FFFFFF", "#fff"], PHI: ["#004C54", "#A5ACAF", "#fff"], PIT: ["#101820", "#FFB612", "#FFB612"], SF: ["#AA0000", "#B3995D", "#fff"],
   SEA: ["#002244", "#69BE28", "#fff"], TB: ["#D50A0A", "#34302B", "#fff"], TEN: ["#0C2340", "#4B92DB", "#fff"], WAS: ["#5A1414", "#FFB612", "#fff"] };
 // Imagem da ordem do 1º round, no estilo das artes de ordem do draft: cada pick com o time que está com ela hoje ("via" quando veio de troca).
+// "picks 25 a 32" / "picks 24 e 26 a 32"
+function faixaPicks(ns) {
+  ns = ns.slice().sort((a, b) => a - b); const partes = [];
+  for (let i = 0; i < ns.length; ) { let j = i; while (j + 1 < ns.length && ns[j + 1] === ns[j] + 1) j++; partes.push(j > i ? ns[i] + " a " + ns[j] : String(ns[i])); i = j + 1; }
+  return (ns.length > 1 ? "picks " : "pick ") + (partes.length > 1 ? partes.slice(0, -1).join(", ") + " e " + partes[partes.length - 1] : partes[0]);
+}
 function imagemDraft(r) {
   const N = r.ordem.length, porCol = Math.ceil(N / 2), W = 1080, M = 40, GAP = 24, CW = (W - 2 * M - GAP) / 2, RH = 60, RG = 6, TOPO = 214;
   const pend = r.ordem.filter(t => t.provisorio);
@@ -5219,7 +5225,7 @@ function imagemDraft(r) {
   c.fillStyle = "#8fb0e0"; c.font = "700 22px " + F; c.fillText(r.liga.nome.toUpperCase().split("").join(" "), M, 62);
   c.fillStyle = "#ffffff"; c.font = "900 62px " + F; c.fillText("ORDEM DO DRAFT " + (Number(r.temporada) + 1), M, 128);
   c.fillStyle = "#c7d4ea"; c.font = "500 21px " + F;
-  c.fillText("1º round · com quem está cada pick" + (pend.length ? " · picks " + (N - pend.length + 1) + " a " + N + " saem dos playoffs" : ""), M, 166);
+  c.fillText("1º round · com quem está cada pick" + (pend.length ? " · " + faixaPicks(pend.map(t => t.final)) + " saem dos playoffs" : ""), M, 166);
   const barra = c.createLinearGradient(M, 0, W - M, 0); barra.addColorStop(0, "#3b82f6"); barra.addColorStop(0.5, "#22c55e"); barra.addColorStop(1, "rgba(34,197,94,0)");
   c.fillStyle = barra; c.fillRect(M, 186, W - 2 * M, 4);
   r.ordem.forEach((t, i) => {
