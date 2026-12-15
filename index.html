@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 c (playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 d (playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -5829,7 +5829,7 @@ function confrontosPO(r, c) {
 // Mensagem "Playoffs Picture" (modelo que o Trajano mandou em 15/12): campeões por divisão (East, West, North, South) com campanha e seed,
 // depois os wildcards e os jogos da 1ª semana. BFA: só 4 por conferência (1º × 4º, 2º × 3º). Sonserina e Lufa Lufa: 2º × 7º, 3º × 6º, 4º × 5º e o 1º folga.
 // Cap e AFC/NFC: 1º folga e 2º a 7º no sextangular.
-const DIR_PO = [["East", /LESTE|EAST/], ["West", /OESTE|WEST/], ["North", /NORTE|NORTH/], ["South", /SUL|SOUTH/]];
+const DIR_PO = [["East", /LEST|EAST/], ["West", /OESTE|WEST/], ["North", /NORTE|NORTH/], ["South", /SUL|SOUTH/]];   // "LEST": há divisão escrita assim no Sleeper
 function rotuloDiv(x) {
   const d = DIR_PO.find(([, re]) => re.test(x.divNome || ""));
   return d ? d[0] : ((x.divNome || "").replace(x.conf || "", "").trim() || "Div");
@@ -5848,6 +5848,21 @@ function textoPictureFinal(r) {
     else if (r.formato === "cap" && s.length >= 7) L.push("", "*Sextangular (semana " + w + ")*", s.slice(1).map(x => x.franquia).join(" · "), "Os 2 de maior pontuação avançam · Folga: " + s[0].franquia + " (#1)");
   });
   return L.join("\n");
+}
+// Jogos da 1ª semana que a regra manda (pares), para conferir com o chaveamento do Sleeper
+function paresPO(r) {
+  const pares = [];
+  r.confs.forEach(c => { const s = c.seeds;
+    if (r.formato === "bfa" && s.length >= 4) pares.push([s[0], s[3]], [s[1], s[2]]);
+    if (r.formato === "hp" && s.length >= 7) pares.push([s[1], s[6]], [s[2], s[5]], [s[3], s[4]]); });
+  return pares.map(p => p.map(x => x.franquia));
+}
+function conferenciaSleeper(r) {
+  if (!r.sleeperR1) return null;
+  const chave = p => p.slice().sort().join(" x ");
+  const noSleeper = new Set(r.sleeperR1.map(chave)), certos = paresPO(r);
+  const faltam = certos.filter(p => !noSleeper.has(chave(p)));
+  return { ok: !faltam.length && r.sleeperR1.length === certos.length, faltam, sleeper: r.sleeperR1 };
 }
 // texto curto: em cada conferência, os classificados com a posição de agora (1º a 4º nas BFA; 1º a 7º nas outras, com os wildcards marcados)
 const tagSeed = x => x.campeao ? (x.divNome || "campeão") : "wildcard";
@@ -5872,7 +5887,15 @@ async function rodarPlayoffs(ligas, grupo, btn, status) {
     await emLotes(ligas, 3, async liga => {
       try {
         const D = await dadosPlayoffs(liga);
-        resultados.push({ liga, formato, jogados: D.jogados, inicioPo: D.inicioPo, acabou: D.jogados >= D.inicioPo - 1, temporada: (D.league && D.league.season) || st.temporada, confs: classificarPO(D, formato), avisos: D.avisos });
+        const r = { liga, formato, jogados: D.jogados, inicioPo: D.inicioPo, acabou: D.jogados >= D.inicioPo - 1, temporada: (D.league && D.league.season) || st.temporada, confs: classificarPO(D, formato), avisos: D.avisos };
+        if (r.acabou && formato !== "cap") {
+          try {
+            const wb = (await getJSON("/league/" + liga.id + "/winners_bracket")) || [];
+            const nome = rid => (D.times.find(x => x.rid === rid) || {}).franquia || "?";
+            r.sleeperR1 = wb.filter(m => m.r === 1 && m.t1 && m.t2).map(m => [nome(m.t1), nome(m.t2)]);
+          } catch (e) { r.sleeperR1 = null; }
+        }
+        resultados.push(r);
       } catch (e) { resultados.push({ liga, formato, erro: e.message }); }
       feitas++; status("Lendo ligas… " + feitas + "/" + ligas.length);
     });
@@ -5904,6 +5927,10 @@ function desenharPlayoffs(resultados) {
     const body = el("div", { class: "card-b" });
     if (r.erro) body.appendChild(el("div", { class: "status err", text: "Não deu para montar: " + r.erro + "." }));
     if (r.avisos && r.avisos.length) body.appendChild(el("div", { class: "status err", text: "Não identifiquei a franquia de: " + r.avisos.join(", ") + "." }));
+    const cs = r.confs && r.acabou ? conferenciaSleeper(r) : null;
+    if (cs) body.appendChild(cs.ok ? el("div", { class: "status", style: "margin-bottom:8px", text: "✅ O chaveamento da semana " + r.inicioPo + " no Sleeper está igual a este." })
+      : el("div", { class: "status err", style: "margin-bottom:8px", text: "⚠️ O Sleeper ainda está com " + cs.sleeper.map(p => p.join(" x ")).join(", ") + ". É preciso editar os confrontos para: " + paresPO(r).map(p => p.join(" x ")).join(", ") + "." }));
+    if (r.confs && r.formato === "cap" && r.acabou) body.appendChild(el("div", { class: "foot", style: "margin-bottom:8px", text: "O Sleeper não faz sextangular: o chaveamento dele não vale para esta liga." }));
     if (r.confs) {
       const grade = el("div", { style: "display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px" });
       r.confs.forEach(c => {
