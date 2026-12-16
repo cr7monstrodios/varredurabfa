@@ -422,8 +422,8 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
 
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
-  <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 z2 (Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap, AFC/NFC e L4; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 16/12/2026 a1 (L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -447,12 +447,15 @@ const LIGAS = [
   { nome: "BFA Sonserina",     id: "1369882449575710721", min: 8, grupo: "hp", formacao: true },
   { nome: "BFA Lufa Lufa",     id: "1367167000312303616", min: 8, grupo: "hp", formacao: true },
   { nome: "Franchise Ricos",   id: "1362854631968903168", min: 7, grupo: "ricos" },
+  { nome: "FBB AFC L4",        id: "1378612515990142976", min: 6, grupo: "l4", conf: "AFC" },   // divisões sem AFC/NFC no nome: conf vem daqui
+  { nome: "FBB NFC L4",        id: "1378618683789692928", min: 6, grupo: "l4", conf: "NFC" },
 ].map(l => ({ grupo: "bfa", ...l }));
 const GRUPOS = [
   { id: "bfa",   nome: "BFA",                    nota: "", restrito: true },
   { id: "cap",   nome: "Cap e AFC/NFC",          nota: "Mínimo de 6 franchises nas duas ligas. Draft: pela campanha (a pior escolhe antes), sem MAX PF e sem perda de posição por W.O. ou EI.", restrito: true },
   { id: "hp",    nome: "Sonserina e Lufa Lufa",  nota: "Ligas de 16 times (só NFC na Sonserina, só AFC na Lufa Lufa): mínimo de 8 franchises e defesa titular em uma das 4 formações (4-3, 4-4, 3-4 ou 3-3-5). Posições do FBB (Fantasy Black Belt, o site oficial da liga) congeladas em 18/10/2026: os híbridos DE/LB, DE/DT, CB/S e LB/S valem as duas posições. Draft: pela campanha (a pior escolhe antes), sem MAX PF e sem perda de posição por W.O. ou EI.", restrito: true },
   { id: "ricos", nome: "Franchise Ricos",        nota: "Liga em que o Trajano auxilia. Mínimo de 7 franchises. Playoffs: 8 campeões de divisão, jogos dentro da conferência (1º × 4º e 2º × 3º). Draft: anti-tank com MAX PF, como nas BFA, mas sem perda de posição por W.O. ou EI.", restrito: true },
+  { id: "l4",    nome: "L4",                     nota: "FBB AFC L4 e FBB NFC L4, em que o Trajano é comissário: 16 times em cada uma (uma conferência por liga), mínimo de 6 franchises. Playoffs: passam 7 em cada liga (4 campeões de divisão + 3 wildcards), o seed 1 folga e na semana 15 é 2º × 7º, 3º × 6º e 4º × 5º. Draft (um em cada liga): pela campanha, a pior escolhe antes (mesma campanha: quem fez menos pontos escolhe antes), sem MAX PF e sem perda de posição por W.O. ou EI.", restrito: true },
   { id: "oficiais", nome: "Varreduras oficiais",  nota: "Toda varredura marcada como oficial fica guardada aqui, semana por semana, com a mensagem de cada liga. Com a planilha ligada, todo comissário vê as mesmas, em qualquer aparelho, e a conferência de terça usa a daqui.", restrito: true },
   { id: "tank",  nome: "Anti-tank",              nota: "Caça ao tank em qualquer liga do Sleeper, todos os times: titular OUT, IR, SUS ou de bye, spot vazio e reserva com média acima da do titular. Escolha a liga (as do site, ou as suas com o seu usuário) ou cole o link, e as semanas.", restrito: true },
   { id: "relatorio", nome: "Relatório",          nota: "Panorama dos times de um usuário do Sleeper: campanha, situação nos playoffs (garantido, classificando, fora ou eliminado, pela conta das rodadas que faltam) e picks dos anos e rodadas escolhidos. Sai em imagem e em PDF para mandar no WhatsApp.", restrito: true },
@@ -776,9 +779,9 @@ async function rodadasAnteriores(lid, ate, falhas) {
   return Promise.all(Array.from({ length: Math.max(0, ate) }, (_, i) => matchupsDe(lid, i + 1).catch(e => { falhas.push(e.message); return null; })));
 }
 const norm = s => (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
-function divKey(nome) {
+function divKey(nome, conf) {
   const n = norm(nome);
-  const c = n.includes("afc") ? "AFC" : n.includes("nfc") ? "NFC" : "?";
+  const c = n.includes("afc") ? "AFC" : n.includes("nfc") ? "NFC" : conf || "?";   // conf: ligas de uma conferência só, com divisões "NORTH", "SOUTH"... (L4)
   const d = /nort|north/.test(n) ? "N" : /sul|south/.test(n) ? "S" : /lest|east/.test(n) ? "L" : /oest|west/.test(n) ? "O" : "?";
   return c + " " + d;
 }
@@ -786,7 +789,7 @@ function mapearFranquias(liga, league, users, rosters) {
   const md = league.metadata || {}; const byUser = {}; users.forEach(u => byUser[u.user_id] = u);
   const ajustes = AJUSTES_FRANQUIA[liga.id] || {};
   const fr = {}, avisos = [], porDiv = {};
-  rosters.forEach(r => { const dk = divKey(md["division_" + ((r.settings || {}).division)]); (porDiv[dk] = porDiv[dk] || []).push(r); });
+  rosters.forEach(r => { const dk = divKey(md["division_" + ((r.settings || {}).division)], liga.conf); (porDiv[dk] = porDiv[dk] || []).push(r); });
   for (const [dk, rs] of Object.entries(porDiv)) {
     const livres = [...(DIV[dk] || [])]; const pend = [];
     for (const r of rs) {
@@ -5402,7 +5405,7 @@ function desenharDraft(resultados) {
       });
       body.appendChild(el("div", { class: "tbl draft" }, el("table", {}, el("thead", {}, el("tr", {},
         ...["Pick", "Franquia", "GM"].concat(r.bfa ? ["1º round " + (Number(r.temporada) + 1)] : [], r.semPen ? [] : ["Perde", "Conta"], ["Campanha", "PF"], r.cap ? [] : ["Max PF"], ["Grupo", r.bfa ? "Sem punição" : "Pick base"]).map(h => el("th", { text: h })))), tb)));
-      if (r.cap) body.appendChild(el("div", { class: "foot", style: "margin-top:8px", text: "Regra (Cap e AFC/NFC, Sonserina e Lufa Lufa): os de fora dos playoffs pela campanha, a pior escolhe antes (mesma campanha: quem fez menos pontos escolhe antes). Sem MAX PF e sem perda de posição por W.O. ou EI. Os " + r.ordem.filter(t => t.provisorio).length + " dos playoffs ficam com as últimas picks (" + faixaPicks(r.ordem.filter(t => t.provisorio).map(t => t.final)) + ")." }));
+      if (r.cap) body.appendChild(el("div", { class: "foot", style: "margin-top:8px", text: "Regra (" + ((GRUPOS.find(g => g.id === r.liga.grupo) || {}).nome || "Cap e AFC/NFC") + "): os de fora dos playoffs pela campanha, a pior escolhe antes (mesma campanha: quem fez menos pontos escolhe antes). Sem MAX PF e sem perda de posição por W.O. ou EI. Os " + r.ordem.filter(t => t.provisorio).length + " dos playoffs ficam com as últimas picks (" + faixaPicks(r.ordem.filter(t => t.provisorio).map(t => t.final)) + ")." }));
       else if (r.semPen) body.appendChild(el("div", { class: "foot", style: "margin-top:8px", text: "Regra (Franchise Ricos): ordem pelo anti-tank, a média entre a posição na tabela e a posição pelo MAX PF (empate: quem tem o MAX PF menor escolhe antes), sem perda de posição por W.O. ou EI. Os 8 dos playoffs ficam com as picks 25 a 32." }));
       else if (r.bfa) body.appendChild(el("div", { class: "foot", style: "margin-top:8px", text: "Regra: ordem pelo anti-tank sem punições (empate de média: quem tem o MAX PF menor escolhe antes). Depois, cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round; quem não tem não perde posição. Dois punidos na mesma posição: o de MAX PF menor fica com a pick de cima." }));
       body.appendChild(imgBox);
@@ -5614,7 +5617,7 @@ async function rodarTerca(ligas, grupo, semana, btn, status) {
   } finally { btn.disabled = false; }
 }
 async function rodarDraft(ligas, grupo, btn, status) {
-  if (!["bfa", "cap", "hp", "ricos"].includes(grupo)) { status("A regra de draft está configurada só para as abas BFA, Cap e AFC/NFC, Sonserina e Lufa Lufa e Franchise Ricos. Me passe a regra destas ligas para eu incluir.", true); return; }
+  if (!["bfa", "cap", "hp", "ricos", "l4"].includes(grupo)) { status("A regra de draft está configurada só para as abas BFA, Cap e AFC/NFC, Sonserina e Lufa Lufa, Franchise Ricos e L4. Me passe a regra destas ligas para eu incluir.", true); return; }
   const temporada = parseInt($("temporada").value, 10);
   if (!(temporada >= 2020)) { status("Digite a temporada (ano).", true); return; }
   btn.disabled = true; status("Calculando o draft…");
@@ -5622,7 +5625,7 @@ async function rodarDraft(ligas, grupo, btn, status) {
     const resultados = []; let feitas = 0;
     await Promise.all(ligas.map(async (liga) => {
       try {
-        const cap = grupo === "cap" || grupo === "hp", bfa = true;   // Sonserina e Lufa Lufa: mesma regra da Cap (Trajano, 15/12/2026)
+        const cap = grupo === "cap" || grupo === "hp" || grupo === "l4", bfa = true;   // Sonserina e Lufa Lufa: mesma regra da Cap (Trajano, 15/12/2026); L4 também (16/12/2026)
         const semPen = cap || grupo === "ricos";   // Ricos: anti-tank com MAX PF, sem punição (Trajano, 15/12/2026)
         const d = await dadosDraft(liga, temporada, bfa, cap);
         const r = { liga, temporada, times: d.times, avisos: d.avisos, bfa, cap, semPen, acabou: d.acabou, semTrocas: d.semTrocas };
@@ -5646,7 +5649,8 @@ async function rodarDraft(ligas, grupo, btn, status) {
 // Sonserina e Lufa Lufa (16 times, uma conferência): 7 passam (4 campeões + 3 wildcards); o seed 1 folga; 2×7, 3×6, 4×5 (W15);
 //   o seed 1 pega o pior seed que avançar e os outros dois se enfrentam (W16); final (W17).
 // Desempate do Sleeper: com a mesma campanha, fica à frente quem fez mais pontos.
-const FORMATO_PO = { bfa: "bfa", cap: "cap", hp: "hp", ricos: "bfa" };   // Franchise Ricos: 8 campeões, jogos dentro da conferência (Trajano, 15/12/2026)
+const FORMATO_PO = { bfa: "bfa", cap: "cap", hp: "hp", ricos: "bfa", l4: "hp" };   // L4: 7 por liga, 1 folga, 2×7, 3×6, 4×5 (Trajano, 16/12/2026)
+// Franchise Ricos: 8 campeões, jogos dentro da conferência (Trajano, 15/12/2026)
 const pctDe = r => { const n = r.w + r.l + r.t; return n ? (r.w + r.t / 2) / n : 0; };
 const recTxt = r => r.w + "-" + r.l + (r.t ? "-" + r.t : "");
 async function dadosPlayoffs(liga) {
@@ -5659,7 +5663,7 @@ async function dadosPlayoffs(liga) {
     const s = r.settings || {}, u = byUser[r.owner_id] || {};
     const divNome = md["division_" + s.division] || "";
     return { rid: r.roster_id, franquia: fr[r.roster_id] || (u.metadata && u.metadata.team_name) || u.display_name || "Time " + r.roster_id, gm: u.display_name || "?",
-      div: s.division || 0, divNome: divNome.toUpperCase(), conf: divKey(divNome).split(" ")[0],
+      div: s.division || 0, divNome: divNome.toUpperCase(), conf: divKey(divNome, liga.conf).split(" ")[0],
       w: s.wins || 0, l: s.losses || 0, t: s.ties || 0, pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100 };
   });
   times.forEach(x => { x.pct = pctDe(x); });
@@ -6142,7 +6146,7 @@ function textoPlayoffs(r) {
 }
 async function rodarPlayoffs(ligas, grupo, btn, status) {
   const formato = FORMATO_PO[grupo];
-  if (!formato) { status("O formato de playoffs está configurado só para BFA, Cap e AFC/NFC e Sonserina e Lufa Lufa. Me passe a regra destas ligas para eu incluir.", true); return; }
+  if (!formato) { status("O formato de playoffs está configurado só para BFA, Cap e AFC/NFC, Sonserina e Lufa Lufa, Franchise Ricos e L4. Me passe a regra destas ligas para eu incluir.", true); return; }
   btn.disabled = true; status("Montando os playoffs…");
   try {
     const resultados = []; let feitas = 0;
