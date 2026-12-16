@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 u (Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 v (12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -4414,7 +4414,7 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [null, "BFA XFL", "Dolphins", "WO"],
   [null, "BFA BGL", "Ravens", "WO", "GM trocado"],
   [null, "BFA BGL", "Ravens", "WO", "GM trocado"],
-  [null, "BFA BGL", "Vikings", "WO"],
+  [null, "BFA BGL", "Vikings", "WO", "GM trocado"],   // zerado nas semanas 3 e 4, ainda com o GM anterior (Sasquatch7899 aparece a partir da semana 5); marcado em 15/12
   [9, "BFA Sloucos", "Ravens", "Escalação irregular"],
   [9, "BFA New Gen", "Commanders", "WO"],
   [9, "BFA New Gen", "Buccaneers", "Escalação irregular"],
@@ -4528,7 +4528,20 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [14, "BFA John Randle", "Jets", "WO"],
   [14, "BFA BGL", "Ravens", "WO", "GM trocado"],
   [14, "BFA BGL", "Falcons", "WO"],
-  [8, "BFA Fab One", "Eagles", "WO"]   // segundo W.O. do Eagles (zerado no Sleeper na semana 8), lançado em 15/12 a pedido do Trajano
+  [8, "BFA Fab One", "Eagles", "WO"],   // segundo W.O. do Eagles (zerado no Sleeper na semana 8), lançado em 15/12 a pedido do Trajano
+  // W.O. com pontuação zerada no Sleeper que não estavam no Registro; GM conferido pelas transações (o mesmo de hoje). Lançados em 15/12 a pedido do Trajano.
+  [8, "BFA Franchise", "Jets", "WO"],
+  [6, "BFA Indiana Jones", "Broncos", "WO"],
+  [8, "BFA Jalen Reagor", "Jaguars", "WO"],
+  [3, "BFA Fab One", "Dolphins", "WO"],
+  [3, "BFA Fab One", "Commanders", "WO"],
+  [8, "BFA Fab One", "Commanders", "WO"],
+  [6, "BFA Fab One", "Chargers", "WO"],
+  [6, "BFA Fab One", "Titans", "WO"],
+  [8, "BFA XFL", "Jets", "WO"],
+  [6, "BFA John Randle", "Giants", "WO"],
+  [8, "BFA John Randle", "Patriots", "WO"],
+  [8, "BFA John Randle", "Panthers", "WO"]
 ] };
 // REGISTRO_FIM
 // Cap e AFC/NFC não estão na planilha: W.O. pelas pontuações zeradas no Sleeper (conferido em 15/12/2026, semanas 1 a 14), só para a numeração.
