@@ -302,7 +302,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
     <div id="box-draft" class="meus" hidden>
       <label class="f">Temporada <input id="temporada" type="number" min="2020" max="2100" value="2026"></label>
       <label class="f">Planilha de WO (opcional) <input id="planilha" type="file" accept=".xlsx,.xls"></label>
-      <div id="planilhaMsg" class="hint">Com a planilha anexada, as posições perdidas de cada time vêm da coluna "Posições perdidas" da aba de cada liga. Sem ela, vêm do histórico do site (cada W.O. e cada escalação irregular = 1; com GM trocado, o do GM anterior zera, mas o time ainda perde 1 se ele teve W.O.), e dá para corrigir na tabela. BFA: ordem pelo anti-tank sem punições (empate pelo MAX PF, o menor escolhe antes); depois cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round. Funciona antes do fim dos playoffs: as picks dos classificados ficam "a definir". Cap e AFC/NFC: regra antiga (anti-tank da regra 6 e punições da regra 6.1).</div>
+      <div id="planilhaMsg" class="hint">Com a planilha anexada, as posições perdidas de cada time vêm da coluna "Posições perdidas" da aba de cada liga. Sem ela, vêm do histórico do site (cada W.O. e cada escalação irregular = 1; com GM trocado, o do GM anterior zera, mas o time ainda perde 1 se ele teve W.O.), e dá para corrigir na tabela. BFA: ordem pelo anti-tank sem punições (empate pelo MAX PF, o menor escolhe antes); depois cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round. Funciona antes do fim dos playoffs: as picks dos classificados ficam "a definir". Cap e AFC/NFC: mesma coisa, mas sem o MAX PF (os de fora dos playoffs vão pela campanha, a pior escolhe antes; mesma campanha, quem fez menos pontos), e os 14 dos playoffs ficam com as picks 19 a 32, a definir.</div>
     </div>
     <div id="painel-senha" class="meus" hidden>
       <div class="hint">Área dos comissários. Digite a senha para entrar. Ela fica guardada neste aparelho; numa aba anônima o site pede de novo toda vez que abrir.</div>
@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 q (Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 r (draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -448,7 +448,7 @@ const LIGAS = [
 ].map(l => ({ grupo: "bfa", ...l }));
 const GRUPOS = [
   { id: "bfa",   nome: "BFA",                    nota: "", restrito: true },
-  { id: "cap",   nome: "Cap e AFC/NFC",          nota: "Mínimo de 6 franchises nas duas ligas. O draft usa a mesma regra das BFA (punições digitadas na tabela).", restrito: true },
+  { id: "cap",   nome: "Cap e AFC/NFC",          nota: "Mínimo de 6 franchises nas duas ligas. Draft: mesma regra das BFA, mas sem o MAX PF (pela campanha); W.O. pelo histórico do site, dá para corrigir na tabela.", restrito: true },
   { id: "hp",    nome: "Sonserina e Lufa Lufa",  nota: "Ligas de 16 times (só NFC na Sonserina, só AFC na Lufa Lufa): mínimo de 8 franchises e defesa titular em uma das 4 formações (4-3, 4-4, 3-4 ou 3-3-5). Posições do FBB (Fantasy Black Belt, o site oficial da liga) congeladas em 18/10/2026: os híbridos DE/LB, DE/DT, CB/S e LB/S valem as duas posições.", restrito: true },
   { id: "ricos", nome: "Franchise Ricos",        nota: "Liga em que o Trajano auxilia. Mínimo de 7 franchises.", restrito: true },
   { id: "oficiais", nome: "Varreduras oficiais",  nota: "Toda varredura marcada como oficial fica guardada aqui, semana por semana, com a mensagem de cada liga. Com a planilha ligada, todo comissário vê as mesmas, em qualquer aparelho, e a conferência de terça usa a daqui.", restrito: true },
@@ -4530,11 +4530,18 @@ const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [14, "BFA BGL", "Falcons", "WO"]
 ] };
 // REGISTRO_FIM
+// Cap e AFC/NFC não estão na planilha: W.O. pelas pontuações zeradas no Sleeper (conferido em 15/12/2026, semanas 1 a 14). Escalação irregular: nenhuma registrada.
+const REGISTRO_CAP = [
+  [1, "BFA Cap", "Bears", "WO"],
+  [4, "BFA Cap", "Rams", "WO"],
+  [1, "BFA AFC/NFC", "Cardinals", "WO"]
+];
+const registroTodo = () => REGISTRO_WO_EI.linhas.concat(REGISTRO_CAP);
 const normReg = x => String(x || "").trim().toLowerCase().replace(/\s+/g, " ");
 // número desta ocorrência (1, 2, 3...) para o time na liga, contando as do Registro de semanas anteriores (ou sem semana)
 function numeroOcorrencia(ligaNome, time, tipo, semana) {
   const L = normReg(ligaNome), T = normReg(time), K = normReg(tipo);
-  const ant = REGISTRO_WO_EI.linhas.filter(r => normReg(r[1]) === L && normReg(r[2]) === T && normReg(r[3]) === K && (r[0] == null || r[0] < semana));
+  const ant = registroTodo().filter(r => normReg(r[1]) === L && normReg(r[2]) === T && normReg(r[3]) === K && (r[0] == null || r[0] < semana));
   const doAnterior = ant.filter(r => r[4] === "GM trocado").length;
   return ant.length - doAnterior + 1;   // GM trocado: o que era do GM anterior conta 0 (a perda de 1 posição do regulamento fica na planilha)
 }
@@ -5109,9 +5116,11 @@ function calcularOrdem(times) {
   times.forEach(t => { t.conta = t.pen ? t.base + " - " + t.pen + " = " + t.final : (t.final !== t.base ? t.base + " → " + t.final : ""); });
   return times.slice().sort((a, b) => a.final - b.final);
 }
-// bfa = true (as 11 ligas BFA): também lê quem tem a própria pick de 1º round do ano do draft e, se os playoffs ainda não acabaram,
-// marca os 8 classificados como "Playoffs" (as picks deles saem depois) em vez de parar.
-async function dadosDraft(liga, temporada, bfa) {
+// bfa = true (as 11 ligas BFA e também Cap e AFC/NFC): também lê quem tem a própria pick de 1º round do ano do draft e, se os playoffs
+// ainda não acabaram, marca os classificados como "Playoffs" (as picks deles saem depois) em vez de parar.
+// cap = true (Cap e AFC/NFC): os playoffs são 7 por conferência, fora do chaveamento do Sleeper (que só aceita 8), então os 14
+// classificados ficam sempre "a definir" (picks 19 a 32) e o site não lê o chaveamento do Sleeper.
+async function dadosDraft(liga, temporada, bfa, cap) {
   let league = await getJSON("/league/" + liga.id); let saltos = 0;
   while (league && String(league.season) !== String(temporada) && league.previous_league_id && saltos < 4) { league = await getJSON("/league/" + league.previous_league_id); saltos++; }
   if (!league || String(league.season) !== String(temporada)) throw new Error("não achei a temporada " + temporada + " desta liga no Sleeper");
@@ -5121,7 +5130,7 @@ async function dadosDraft(liga, temporada, bfa) {
   const { fr, avisos, byUser } = mapearFranquias(liga, league, users, rosters);
   const fin = (chave || []).find(m => m.p === 1), ter = (chave || []).find(m => m.p === 3);
   const r1 = (chave || []).filter(m => m.r === 1);
-  const acabou = !!(fin && fin.w && ter && ter.w && r1.length >= 4 && !r1.some(m => !m.l));
+  const acabou = !cap && !!(fin && fin.w && ter && ter.w && r1.length >= 4 && !r1.some(m => !m.l));
   const po = {};
   if (acabou) {
     r1.forEach(m => { po[m.l] = "Eliminado na 1ª fase"; });
@@ -5130,7 +5139,7 @@ async function dadosDraft(liga, temporada, bfa) {
     if (!bfa || lid !== liga.id) throw new Error("os playoffs de " + temporada + " ainda não terminaram nesta liga");
     const D = await dadosPlayoffs(liga);
     if (D.jogados < D.inicioPo - 1) throw new Error("a temporada regular de " + temporada + " ainda não acabou nesta liga");
-    classificarPO(D, "bfa").forEach(c => c.seeds.forEach(x => { po[x.rid] = "Playoffs"; }));
+    classificarPO(D, cap ? "cap" : "bfa").forEach(c => c.seeds.forEach(x => { po[x.rid] = "Playoffs"; }));
   }
   const ano = String(Number(temporada) + 1);
   const trocas1 = Array.isArray(trocas) ? trocas.filter(p => String(p.season) === ano && Number(p.round) === 1) : null;
@@ -5157,7 +5166,9 @@ async function dadosDraft(liga, temporada, bfa) {
 //    os sem punição ocupam, na ordem, as vagas que sobraram. Quem não tem a própria pick não perde posição.
 //    Dois punidos caindo na mesma posição: desempate também pelo MAX PF (o menor fica com a pick de cima). (Regra do Trajano, 15/12/2026.)
 // Antes dos playoffs acabarem, os 8 classificados ficam com as picks que sobram no fim (25 a 32, "a definir").
-function calcularOrdemBFA(times) {
+// Cap e AFC/NFC (cap = true), regra do Trajano em 15/12/2026: igual, mas SEM o MAX PF. Os de fora dos playoffs vão pela campanha
+// (pior campanha escolhe antes; mesma campanha, quem fez menos pontos escolhe antes). Dois punidos na mesma posição: quem fez menos pontos fica com a de cima.
+function calcularOrdemBFA(times, cap) {
   const N = times.length;
   const chave = t => [-(t.wins + 0.5 * t.ties), -t.pf];
   const cmp = (a, b) => { const x = chave(a), y = chave(b); return x[0] - y[0] || x[1] - y[1]; };
@@ -5165,7 +5176,8 @@ function calcularOrdemBFA(times) {
   [...playoff, ...resto].forEach((t, i) => { t.cls = i + 1; });
   times.forEach((t, i) => { t.idx = i; t.media = null; t.provisorio = false; t.pcl = t.pmp = null; });
   const nPo = playoff.length;
-  const grupos = [["Fora dos playoffs", resto, nPo, 0], ["Caiu na 1ª fase", times.filter(t => t.po === "Eliminado na 1ª fase"), 4, N - nPo]];
+  const grupos = cap ? [] : [["Fora dos playoffs", resto, nPo, 0], ["Caiu na 1ª fase", times.filter(t => t.po === "Eliminado na 1ª fase"), 4, N - nPo]];
+  if (cap) resto.slice().reverse().forEach((t, i) => { t.base = i + 1; t.grupo = "Fora dos playoffs"; });
   for (const [nome, G, off, base0] of grupos) {
     G.forEach(t => {
       t.pcl = off + G.filter(u => u.cls <= t.cls).length;
@@ -5195,7 +5207,7 @@ function calcularOrdemBFA(times) {
   // pior colocado entre os eliminados na 1ª fase dos playoffs (o que seria o 25). Regra do Trajano, 15/12/2026.
   const livre = new Array(N + 1).fill(true); livre[0] = false;
   const pegar = alvo => { const a = Math.max(1, Math.min(alvo, N)); for (let s = a; s <= N; s++) if (livre[s]) return s; for (let s = a; s >= 1; s--) if (livre[s]) return s; return null; };
-  times.filter(t => t.perde > 0).sort((a, b) => (a.base + a.perde) - (b.base + b.perde) || a.maxpf - b.maxpf || a.base - b.base)
+  times.filter(t => t.perde > 0).sort((a, b) => (a.base + a.perde) - (b.base + b.perde) || (cap ? a.pf - b.pf : a.maxpf - b.maxpf) || a.base - b.base)
     .forEach(t => { t.final = pegar(t.base + t.perde); livre[t.final] = false; });
   times.filter(t => !(t.perde > 0)).sort((a, b) => a.base - b.base).forEach(t => { t.final = pegar(1); livre[t.final] = false; });
   times.forEach(t => {
@@ -5286,7 +5298,7 @@ function penalidade(liga, franquia) {
 // GM trocado: o que era do GM anterior zera (W.O. e EI), mas o time ainda perde 1 posição se o GM anterior teve pelo menos 1 W.O. (pontuação zerada).
 function posicoesDoHistorico(ligaNome, franquia) {
   const L = normReg(ligaNome), T = normReg(franquia);
-  const rs = REGISTRO_WO_EI.linhas.filter(r => normReg(r[1]) === L && normReg(r[2]) === T && r[4] !== "Anulado");
+  const rs = registroTodo().filter(r => normReg(r[1]) === L && normReg(r[2]) === T && r[4] !== "Anulado");
   const doGmAtual = rs.filter(r => r[4] !== "GM trocado" && ["wo", "escalação irregular"].includes(normReg(r[3]))).length;
   return doGmAtual; // GM novo não perde posição por nada do GM anterior, nem W.O. nem EI (regra do Trajano, 15/12/2026)
 }
@@ -5343,7 +5355,7 @@ function desenharDraft(resultados) {
     if (r.erro) body.appendChild(el("div", { class: "status err", text: "Não deu para calcular: " + r.erro + "." }));
     if (r.avisos && r.avisos.length) body.appendChild(el("div", { class: "status err", text: "Não identifiquei a franquia de: " + r.avisos.join(", ") + "." }));
     if (r.semTrocas) body.appendChild(el("div", { class: "status err", text: "Não consegui ler as trocas de picks no Sleeper: a punição foi aplicada em todos, sem conferir quem tem a própria pick de 1º round." }));
-    if (r.bfa && r.ordem && !r.acabou) body.appendChild(el("div", { class: "foot", style: "margin-bottom:8px", text: "Os playoffs ainda não acabaram: as picks dos 8 classificados saem depois (a definir). As demais já estão valendo." }));
+    if (r.bfa && r.ordem && !r.acabou) body.appendChild(el("div", { class: "foot", style: "margin-bottom:8px", text: "Os playoffs ainda não acabaram: as picks dos " + r.ordem.filter(t => t.provisorio).length + " classificados saem depois (a definir). As demais já estão valendo." }));
     if (r.ordem) {
       const tb = el("tbody");
       r.ordem.forEach(t => {
@@ -5360,13 +5372,14 @@ function desenharDraft(resultados) {
           r.bfa ? el("td", { text: r1 }) : null,
           el("td", {}, inp), el("td", { class: "n", text: t.conta || "" }),
           el("td", { class: "n", text: t.wins + "-" + t.losses + (t.ties ? "-" + t.ties : "") }),
-          el("td", { class: "n", text: num(t.pf) }), el("td", { class: "n", text: num(t.maxpf) }),
+          el("td", { class: "n", text: num(t.pf) }), r.cap ? null : el("td", { class: "n", text: num(t.maxpf) }),
           el("td", { text: t.grupo + (t.media != null ? " · média " + num(t.media) : "") }),
           el("td", { class: "n", text: t.provisorio ? "—" : String(t.base) })));
       });
       body.appendChild(el("div", { class: "tbl draft" }, el("table", {}, el("thead", {}, el("tr", {},
-        ...["Pick", "Franquia", "GM"].concat(r.bfa ? ["1º round " + (Number(r.temporada) + 1)] : [], ["Perde", "Conta", "Campanha", "PF", "Max PF", "Grupo", r.bfa ? "Sem punição" : "Pick base"]).map(h => el("th", { text: h })))), tb)));
-      if (r.bfa) body.appendChild(el("div", { class: "foot", style: "margin-top:8px", text: "Regra: ordem pelo anti-tank sem punições (empate de média: quem tem o MAX PF menor escolhe antes). Depois, cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round; quem não tem não perde posição. Dois punidos na mesma posição: o de MAX PF menor fica com a pick de cima." }));
+        ...["Pick", "Franquia", "GM"].concat(r.bfa ? ["1º round " + (Number(r.temporada) + 1)] : [], ["Perde", "Conta", "Campanha", "PF"], r.cap ? [] : ["Max PF"], ["Grupo", r.bfa ? "Sem punição" : "Pick base"]).map(h => el("th", { text: h })))), tb)));
+      if (r.cap) body.appendChild(el("div", { class: "foot", style: "margin-top:8px", text: "Regra (Cap e AFC/NFC, sem MAX PF): os de fora dos playoffs pela campanha, a pior escolhe antes (mesma campanha: quem fez menos pontos escolhe antes). Depois, cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round; quem não tem não perde posição. Dois punidos na mesma posição: quem fez menos pontos fica com a pick de cima. Os 14 dos playoffs ficam com as picks 19 a 32." }));
+      else if (r.bfa) body.appendChild(el("div", { class: "foot", style: "margin-top:8px", text: "Regra: ordem pelo anti-tank sem punições (empate de média: quem tem o MAX PF menor escolhe antes). Depois, cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round; quem não tem não perde posição. Dois punidos na mesma posição: o de MAX PF menor fica com a pick de cima." }));
       body.appendChild(imgBox);
     }
     box.appendChild(el("article", { class: "card" },
@@ -5377,7 +5390,7 @@ function desenharDraft(resultados) {
 function recalcularDraft(r) {
   if (!r.times) return;
   r.times.forEach(t => { t.pen = penalidade(r.liga, t.franquia); });
-  r.ordem = r.bfa ? calcularOrdemBFA(r.times) : calcularOrdem(r.times);
+  r.ordem = r.bfa ? calcularOrdemBFA(r.times, r.cap) : calcularOrdem(r.times);
 }
 async function lerPlanilha(arquivo, status) {
   if (!window.XLSX) {
@@ -5583,9 +5596,9 @@ async function rodarDraft(ligas, grupo, btn, status) {
     const resultados = []; let feitas = 0;
     await Promise.all(ligas.map(async (liga) => {
       try {
-        const bfa = grupo === "bfa";
-        const d = await dadosDraft(liga, temporada, bfa);
-        const r = { liga, temporada, times: d.times, avisos: d.avisos, bfa, acabou: d.acabou, semTrocas: d.semTrocas };
+        const cap = grupo === "cap", bfa = true;
+        const d = await dadosDraft(liga, temporada, bfa, cap);
+        const r = { liga, temporada, times: d.times, avisos: d.avisos, bfa, cap, acabou: d.acabou, semTrocas: d.semTrocas };
         recalcularDraft(r); resultados.push(r);
       } catch (e) { resultados.push({ liga, temporada, erro: e.message }); }
       feitas++; status("Lendo ligas… " + feitas + "/" + ligas.length);
