@@ -302,7 +302,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
     <div id="box-draft" class="meus" hidden>
       <label class="f">Temporada <input id="temporada" type="number" min="2020" max="2100" value="2026"></label>
       <label class="f">Planilha de WO (opcional) <input id="planilha" type="file" accept=".xlsx,.xls"></label>
-      <div id="planilhaMsg" class="hint">Com a planilha anexada, as posições perdidas de cada time vêm da coluna "Posições perdidas" da aba de cada liga. Sem ela, vêm do histórico do site (cada W.O. e cada escalação irregular = 1; com GM trocado, o do GM anterior zera, mas o time ainda perde 1 se ele teve W.O.), e dá para corrigir na tabela. BFA: ordem pelo anti-tank sem punições (empate pelo MAX PF, o menor escolhe antes); depois cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round. Funciona antes do fim dos playoffs: as picks dos classificados ficam "a definir". Cap e AFC/NFC: sem MAX PF e sem perda de posição por W.O. ou EI; os de fora dos playoffs vão pela campanha (a pior escolhe antes; mesma campanha, quem fez menos pontos), e os 14 dos playoffs ficam com as picks 19 a 32, a definir.</div>
+      <div id="planilhaMsg" class="hint">Com a planilha anexada, as posições perdidas de cada time vêm da coluna "Posições perdidas" da aba de cada liga. Sem ela, vêm do histórico do site (cada W.O. e cada escalação irregular = 1; com GM trocado, tudo o que era do GM anterior zera), e dá para corrigir na tabela. BFA: ordem pelo anti-tank sem punições (empate pelo MAX PF, o menor escolhe antes); depois cada W.O. ou EI desce o time uma posição, só se ele ainda tiver a própria pick de 1º round. Funciona antes do fim dos playoffs: as picks dos classificados ficam "a definir". Cap e AFC/NFC: sem MAX PF e sem perda de posição por W.O. ou EI; os de fora dos playoffs vão pela campanha (a pior escolhe antes; mesma campanha, quem fez menos pontos), e os 14 dos playoffs ficam com as picks 19 a 32, a definir.</div>
     </div>
     <div id="painel-senha" class="meus" hidden>
       <div class="hint">Área dos comissários. Digite a senha para entrar. Ela fica guardada neste aparelho; numa aba anônima o site pede de novo toda vez que abrir.</div>
@@ -421,7 +421,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap e AFC/NFC; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 v (12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 15/12/2026 w (textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -4385,7 +4385,7 @@ function textoDefesas(res) {
 
 // ---------------------------------------------------------------- terça: numeração de W.O. e EI
 // Histórico do Registro da planilha (semana, liga, time, tipo e, se for o caso, "GM trocado"; sem os anulados). Linha sem semana = migrada da planilha antiga, conta como anterior.
-// Troca de GM (regra): as escalações irregulares e os W.O. do GM anterior contam 0 na numeração (a perda de 1 posição no draft, pelo regulamento, vem da planilha).
+// Troca de GM (regra de 15/12/2026): as escalações irregulares e os W.O. do GM anterior contam 0, na numeração e no draft (a planilha faz o mesmo).
 // REGISTRO_INICIO
 const REGISTRO_WO_EI = { em: "10/12/2026", linhas: [
   [null, "BFA Franchise", "Buccaneers", "WO"],
@@ -4558,7 +4558,7 @@ function numeroOcorrencia(ligaNome, time, tipo, semana) {
   const L = normReg(ligaNome), T = normReg(time), K = normReg(tipo);
   const ant = registroTodo().filter(r => normReg(r[1]) === L && normReg(r[2]) === T && normReg(r[3]) === K && (r[0] == null || r[0] < semana));
   const doAnterior = ant.filter(r => r[4] === "GM trocado").length;
-  return ant.length - doAnterior + 1;   // GM trocado: o que era do GM anterior conta 0 (a perda de 1 posição do regulamento fica na planilha)
+  return ant.length - doAnterior + 1;   // GM trocado: o que era do GM anterior conta 0
 }
 
 // ---------------------------------------------------------------- terça: textos em frases (sem caixa alta)
@@ -5012,7 +5012,7 @@ function desenharTerca(resultados, ctx) {
   ctx.avisosSnap.forEach(a => box.appendChild(el("p", { class: "status err", text: a })));
   if (ctx.fontes && ctx.fontes.length) box.appendChild(el("p", { class: "foot", text: "Status usados — " + ctx.fontes.join(" · ") }));
   if (resultados.some(r => r.liga.grupo === "bfa")) box.appendChild(el("p", { class: "foot", text: "Numeração de W.O. e escalação irregular (por time na liga): pelo Registro da planilha" +
-    (REGISTRO_WO_EI.em ? " como estava em " + REGISTRO_WO_EI.em : "") + ", mais a ocorrência desta semana. Anulados não contam; com GM trocado, as escalações irregulares e os W.O. do GM anterior contam 0 (a perda de 1 posição fica na planilha)." }));
+    (REGISTRO_WO_EI.em ? " como estava em " + REGISTRO_WO_EI.em : "") + ", mais a ocorrência desta semana. Anulados não contam; com GM trocado, as escalações irregulares e os W.O. do GM anterior contam 0." }));
   const trocEsc = (ctx.trocados || []).filter(x => resultados.some(r => r.times.some(t => (t.titulares || []).includes(x.id))));
   if (trocEsc.length) box.appendChild(el("p", { class: "foot", text: "Trocados depois da rodada (contam pelo time em que jogaram a semana " + ctx.semana + "): " +
     trocEsc.map(x => x.nome + " pelo " + x.naRodada + " (hoje " + x.hoje + ")").join(", ") + "." }));
@@ -5316,7 +5316,7 @@ function penalidade(liga, franquia) {
   return posicoesDoHistorico(liga.nome, franquia);
 }
 // Posições perdidas no draft pelo histórico do site (igual à coluna "Posições perdidas" do Registro): cada W.O. e cada escalação irregular = 1; pré-EI e anulado = 0.
-// GM trocado: o que era do GM anterior zera (W.O. e EI), mas o time ainda perde 1 posição se o GM anterior teve pelo menos 1 W.O. (pontuação zerada).
+// GM trocado: o que era do GM anterior zera (W.O. e EI); a planilha faz o mesmo desde 15/12/2026.
 function posicoesDoHistorico(ligaNome, franquia) {
   const L = normReg(ligaNome), T = normReg(franquia);
   const rs = registroTodo().filter(r => normReg(r[1]) === L && normReg(r[2]) === T && r[4] !== "Anulado");
