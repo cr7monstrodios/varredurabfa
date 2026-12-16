@@ -441,7 +441,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap, AFC/NFC e L4; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 16/12/2026 b1 (Playoffs babe: aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 16/12/2026 b2 (Playoffs babe: aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -1794,6 +1794,9 @@ function fichaPB(id, B, pt) {
     nota: notas.length ? notas.reduce((a, b) => a + b, 0) / notas.length : null };
 }
 const forte = s => s && s !== "Questionable";   // OUT, DOUB, IR, SUS...: não joga
+// sem status de lesão, mas não entrou em campo em nenhum dos últimos jogos do time, ou o Sleeper projeta 0 (ataque)
+const semJogar = f => !!f && !!f.p && !f.bye && !f.def && f.u3.length >= 2 && f.u3.every(j => !j.jogou);
+const projZero = f => !!f && !!f.p && !f.bye && !f.idp && !f.def && f.proj === 0;
 function statusTxtPB(f, statusDe) {
   if (!f.p) return "";
   const s = statusDe ? statusDe(f.id, f.p) : f.p.injury_status;
@@ -1816,7 +1819,9 @@ function trocasPB(tit, banco, sig, folga, statusDe) {
     banco.forEach(b => {
       if (!b.p || b.nota == null || b.bye || !b.time || forte(statusDe(b.id, b.p))) return;
       if (!cabeNoSlot(b.p, t.slot) || (b.j3 < 2 && b.J < 3)) return;
-      const ganho = b.nota - f.nota; if (ganho < (b.idp || f.idp ? PB_MARGEM.def : PB_MARGEM.atq)) return;
+      const m = b.idp || f.idp ? PB_MARGEM.def : PB_MARGEM.atq;
+      if (b.j3 === 0 && !(b.proj != null && b.proj >= (f.proj || 0) + m)) return;   // não jogou os últimos 3: só se o Sleeper projetar bem acima
+      const ganho = b.nota - f.nota; if (ganho < m) return;
       cands.push({ i, t, b, ganho });
     });
   });
@@ -1836,9 +1841,24 @@ function textoTrocaPB(c, sig) {
   const b = c.b, f = c.t.f;
   return "🔁 " + nomePosTime(b.p) + " NO LUGAR DE " + nomePosTime(f.p) + " (" + (SLOT_NOME[c.t.slot] || c.t.slot) + "): últimos 3 " + cmpTxt(b.l3, f.l3) +
     " · temporada " + cmpTxt(b.temp, f.temp) + (b.proj != null && f.proj != null ? " · projeção " + cmpTxt(b.proj, f.proj) : "") +
-    (snapsTxt(b) ? " · snaps " + snapsTxt(b) + setaSnap(b) : "") + (sig && b.time === sig && f.time !== sig ? " · conta como franchise" : "");
+    (snapsTxt(b) ? " · snaps " + snapsTxt(b) + setaSnap(b) : "") + (b.j3 === 0 ? " · ele não jogou os últimos 3 jogos do time (voltando de lesão?)" : "") +
+    (sig && b.time === sig && f.time !== sig ? " · conta como franchise" : "");
 }
-// waiver: livres que superariam um titular em vaga que eles cabem
+// escalação depois das trocas sugeridas e de pôr o melhor do banco no lugar de quem não vai jogar (a waiver compara com ela)
+function escalacaoEfetiva(tit, banco, trocas, statusDe) {
+  const efet = tit.map(t => ({ slot: t.slot, f: t.f }));
+  trocas.forEach(c => { efet[c.i] = { slot: c.t.slot, f: c.b }; });
+  const usados = new Set(trocas.map(c => c.b.id));
+  efet.forEach((t, i) => {
+    const f = t.f;
+    if (f && f.p && !f.bye && !forte(statusDe(f.id, f.p)) && !semJogar(f) && !projZero(f)) return;
+    const sub = banco.filter(b => !usados.has(b.id) && b.p && !b.bye && !forte(statusDe(b.id, b.p)) && b.nota != null && cabeNoSlot(b.p, t.slot)).sort((a, b) => b.nota - a.nota)[0];
+    if (sub) { usados.add(sub.id); efet[i] = { slot: t.slot, f: sub, saiu: f }; }
+    else efet[i] = { slot: t.slot, f: null, saiu: f };   // ninguém no banco para a vaga
+  });
+  return efet;
+}
+// waiver: livres que superariam a escalação efetiva em vaga que eles cabem (até 2 por jogador superado)
 function waiverPB(B, pt, league, rosters, tit, sig, folga) {
   const livre = livresDaLiga(league, rosters, B.players);
   const subindo = new Set((B.cand ? B.cand.lista : []).map(c => c.id));
@@ -1850,14 +1870,17 @@ function waiverPB(B, pt, league, rosters, tit, sig, folga) {
     if (f.nota == null || f.bye || f.j3 < 2) continue;
     let melhor = null;
     tit.forEach(t => {
-      if (!t.f || !t.f.p || t.f.nota == null || !cabeNoSlot(p, t.slot)) return;
+      if (!cabeNoSlot(p, t.slot)) return;
+      if (!t.f) { if (!melhor || f.nota > melhor.g) melhor = { g: f.nota, t, vago: true }; return; }   // vaga que ficaria vazia
+      if (!t.f.p || t.f.nota == null) return;
       if (sig && t.f.time === sig && f.time !== sig && folga <= 0) return;   // tiraria franchise abaixo do mínimo
       const g = f.nota - t.f.nota;
       if (g >= (f.idp || t.f.idp ? PB_MARGEM.def : PB_MARGEM.atq) && (!melhor || g > melhor.g)) melhor = { g, t };
     });
     if (melhor) out.push({ f, melhor, subindo: subindo.has(id), daFranquia: !!sig && f.time === sig });
   }
-  return out.sort((a, b) => b.melhor.g - a.melhor.g).slice(0, 6);
+  const porAlvo = {};
+  return out.sort((a, b) => b.melhor.g - a.melhor.g).filter(w => { const k = w.melhor.t.f ? w.melhor.t.f.id : "vaga" + w.melhor.t.slot; porAlvo[k] = (porAlvo[k] || 0) + 1; return porAlvo[k] <= 2; }).slice(0, 6);
 }
 function rotuloRodadaPB(m, wb) {
   if (m.p === 1) return "Final";
@@ -1947,9 +1970,20 @@ async function rodarPB() {
           problemasDoTime(titulares, { players, cal: calendarioDaSemana(semana), semanaCal: semana, ignorarAntecipados: false, mostrarQ: true, statusDe, medias,
             semQbKBye: rosters.length >= 32, semStatusDe: ehFr && sig ? sig : null }, { roster: meu, rp: league.roster_positions, cap, temVaga }).forEach(x => itens.push(x));
         }
+        if (!folga) tit.forEach(t => {   // titular sem status de lesão que não vem jogando (ou projetado em 0)
+          const f = t.f; if (!f || forte(statusDe(f.id, f.p))) return;
+          const a = semJogar(f), z = projZero(f); if (!a && !z) return;
+          itens.push({ txt: nomePosTime(f.p) + (a ? " NÃO ENTROU EM CAMPO NOS ÚLTIMOS " + f.u3.length + " JOGOS DO TIME" : "") + (a && z ? " E" : "") + (z ? " O SLEEPER PROJETA 0 PARA ELE NESTA SEMANA" : "") + " (SEM STATUS DE LESÃO)", tipo: "wo" });
+        });
         const trocas = folga ? [] : trocasPB(tit, banco, sig, folgaFr, statusDe);
         trocas.forEach(x => itens.push({ txt: textoTrocaPB(x, sig), tipo: "warn", troca: true }));
-        const waiver = folga ? [] : waiverPB(B, pt, league, rosters, tit, sig, folgaFr);
+        if (!folga) {   // banco com snap subindo (de olho para a próxima semana)
+          const naTroca = new Set(trocas.map(x => x.b.id));
+          banco.filter(f => !naTroca.has(f.id) && setaSnap(f) === " ↑" && f.u3.length && f.u3[f.u3.length - 1].jogou && (f.u3[f.u3.length - 1].snap || 0) >= 50)
+            .slice(0, 3).forEach(f => itens.push({ txt: "📈 NO BANCO COM SNAP SUBINDO: " + nomePosTime(f.p) + " · snaps " + snapsTxt(f) + " · últimos 3 " + (f.l3 != null ? num(f.l3) : "—") + " · temporada " + (f.temp != null ? num(f.temp) : "—"), tipo: "info" }));
+        }
+        const efet = folga ? [] : escalacaoEfetiva(tit, banco, trocas, statusDe);
+        const waiver = folga ? [] : waiverPB(B, pt, league, rosters, efet, sig, folgaFr);
         // adversário: nome, campanha e a força dos titulares dele
         let opp = null;
         if (oppRid) {
@@ -2020,6 +2054,7 @@ function desenharPB(r) {
   box.appendChild(el("p", { class: "foot", text: "Tudo na pontuação de cada liga. Temp. = média por jogo na temporada (j = jogos). Últ. 3 = média nos últimos 3 jogos do time na NFL em que ele entrou (azul = acima da média da temporada, vermelho = abaixo). " +
     "Proj. = projeção do Sleeper para a semana (só ataque, K e DEF). Snaps = % dos snaps do time em cada um dos últimos 3 jogos (— = não jogou; ↑ ou ↓ = mudou 10 pontos ou mais). " +
     "Jogo: adversário, dia e quanto ele cede por jogo à posição, de 1º (cede mais, jogo bom, em azul até o 8º) a 32º (em vermelho do 25º em diante). " +
+    "Vermelho na lista: titular que não joga (lesão, bye, sem jogar nos últimos 3 jogos ou projeção 0). 📈 = reserva com snap subindo. 💡 Waiver comparada com a escalação já corrigida. " +
     "🔁 Troca sugerida quando o reserva tem a nota (média de temporada, últimos 3 e projeção; na defesa só as duas médias) maior que a do titular em " + PB_MARGEM.atq + " pontos no ataque ou " + PB_MARGEM.def + " na defesa, sem deixar as franchises abaixo do mínimo. A linha da troca fica marcada na tabela." }));
   if (r.erroProj) box.appendChild(el("p", { class: "status err", text: "Sem a projeção da semana (" + r.erroProj + "): a nota ficou só com as médias." }));
   if (r.erroAgenda) box.appendChild(el("p", { class: "status err", text: "Sem o calendário da NFL (" + r.erroAgenda + "): sem adversário e sem o quanto ele cede." }));
@@ -2052,10 +2087,11 @@ function desenharPB(r) {
       ul.appendChild(li);
     });
     l.waiver.forEach(w => {
-      const f = w.f, t = w.melhor.t.f;
+      const f = w.f, t = w.melhor.t.f || {};
       ul.appendChild(el("li", { class: "neutro" }, "💡 WAIVER: " + nomePosTime(f.p) + (w.subindo ? " · snap subindo" : "") + (w.daFranquia ? " · da sua franquia" : "") +
         " · últimos 3 " + num(f.l3) + (snapsTxt(f) ? " (snaps " + snapsTxt(f) + setaSnap(f) + ")" : "") + " · temporada " + (f.temp != null ? num(f.temp) : "—") +
-        (f.ag ? " · " + jogoTxt(f) + (f.rk ? " (" + f.rk.pos + "º)" : "") : "") + " → superaria " + nomePosTime(t.p) + " (últimos 3 " + cmpTxt(f.l3, t.l3) + ")"));
+        (f.ag ? " · " + jogoTxt(f) + (f.rk ? " (" + f.rk.pos + "º)" : "") : "") +
+        (w.melhor.vago ? " → a vaga de " + (SLOT_NOME[w.melhor.t.slot] || w.melhor.t.slot) + " ficaria sem ninguém do banco" : " → superaria " + nomePosTime(t.p) + (w.melhor.t.saiu ? " (que entraria do banco)" : "") + " (últimos 3 " + cmpTxt(f.l3, t.l3) + ")")));
     });
     if (l.waiver.length && l.cap && !l.temVaga) ul.appendChild(el("li", { class: "neutro" }, "Liga de cap sem vaga no elenco: para pegar alguém da waiver teria que dropar (multa)."));
     if (!ul.children.length) ul.appendChild(el("li", { class: "info" }, "Escalação ok: nenhum problema, nenhuma troca melhor no banco e ninguém na waiver que supere os titulares."));
