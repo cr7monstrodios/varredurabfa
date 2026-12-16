@@ -6273,7 +6273,7 @@ function imagemPlayoffs(r) {
   }
   let fy = TOPO + corpo + 30;
   c.fillStyle = "#9fb3d1"; c.font = "500 16px " + F;
-  c.fillText(cabe("Com a mesma campanha, fica à frente quem fez mais pontos (desempate do Sleeper) · WC = wildcard", W - 2 * M), M, fy);
+  c.fillText(cabe("Com a mesma campanha, fica à frente quem fez mais pontos (desempate do Sleeper)" + (confs.some(cf => cf.seeds.some(t => !t.campeao)) ? " · WC = wildcard" : ""), W - 2 * M), M, fy);
   fy += 26; c.fillStyle = "#6b83a8"; c.font = "500 14px " + F; c.fillText("Varredura BFA · " + new Date().toLocaleDateString("pt-BR"), M, fy);
   return cv;
 }
