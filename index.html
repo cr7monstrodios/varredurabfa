@@ -97,7 +97,14 @@ details.all summary { cursor: pointer; font-size: 13px; color: var(--muted); }
 .tbl { overflow-x: auto; }
 .tbl.draft table { width: max-content; min-width: 100%; }
 .tbl.draft th, .tbl.draft td { white-space: nowrap; vertical-align: middle; }
-.pbt table { width: max-content; min-width: 100%; }
+.card-b > * { min-width: 0; }   /* tabela larga rola dentro do card (sem isto o card corta no celular) */
+.tbl { max-width: 100%; -webkit-overflow-scrolling: touch; }
+.pbt table { width: max-content; min-width: 100%; font-size: 12.5px; }
+.pbt.jog th:first-child, .pbt.jog td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); white-space: normal; min-width: 128px; max-width: 165px; box-shadow: 1px 0 0 var(--line); }
+.pbt.jog tr.sug td:first-child { background: var(--warn-soft); }
+.pbt.jog td:first-child .pos { display: block; }
+.pbt .vaga-in { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+.pbt td.cmp { white-space: normal; min-width: 230px; }
 .pbt th, .pbt td { white-space: nowrap; vertical-align: middle; }
 .pbt th.n, .pbt td.n { text-align: right; font-variant-numeric: tabular-nums; }
 .pbt td.vaga { color: var(--muted); font-size: 12px; }
@@ -441,7 +448,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap, AFC/NFC e L4; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 16/12/2026 b7 (Playoffs babe: trocas e waiver só com jogador melhor que o titular nas duas médias; waiver sempre visível; colunas de média, última e snap de cada jogo; projeção de defesa; NFL Full e FCL com 7 por conferência; Playoffs babe na ordem do Sleeper; Playoffs babe: soma com as trocas sugeridas; Playoffs babe: BFA Cap, AFC/NFC e Clash of Titans pelo formato real, com o sextangular; aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 16/12/2026 b8 (Playoffs babe: tabelas rolam de lado no celular, com o jogador fixo; Playoffs babe: trocas e waiver só com jogador melhor que o titular nas duas médias; waiver sempre visível; colunas de média, última e snap de cada jogo; projeção de defesa; NFL Full e FCL com 7 por conferência; Playoffs babe na ordem do Sleeper; Playoffs babe: soma com as trocas sugeridas; Playoffs babe: BFA Cap, AFC/NFC e Clash of Titans pelo formato real, com o sextangular; aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -2071,18 +2078,19 @@ function celulasPB(f, statusDe, extraNome) {
 }
 function tabelaPB(l) {
   const marcados = new Set(); l.trocas.forEach(x => { marcados.add(x.b.id); marcados.add(x.t.f.id); });
-  const thead = el("thead", {}, el("tr", {}, el("th", { text: "Vaga" }), ...CAB_PB.map((h, i) => el("th", { class: i >= 3 ? "n" : "", text: h }))));
+  const thead = el("thead", {}, el("tr", {}, ...CAB_PB.map((h, i) => el("th", { class: i >= 3 ? "n" : "", text: i === 0 ? "Vaga · jogador" : h }))));
   const tbody = el("tbody");
   const linha = (vaga, f, bn, sep) => {
     const tr = el("tr", { class: [bn ? "bn" : "", sep ? "sep" : "", f && marcados.has(f.id) ? "sug" : ""].filter(Boolean).join(" ") });
-    tr.appendChild(el("td", { class: "vaga", text: vaga }));
-    if (!f || !f.p) { tr.appendChild(el("td", { class: "bad", text: "VAZIO" })); for (let i = 1; i < CAB_PB.length; i++) tr.appendChild(el("td", { text: "" })); tbody.appendChild(tr); return; }
-    celulasPB(f, l.statusDe).forEach(td => tr.appendChild(td));
+    if (!f || !f.p) { tr.appendChild(el("td", {}, el("span", { class: "vaga-in", text: vaga }), el("span", { class: "bad", text: "VAZIO" }))); for (let i = 1; i < CAB_PB.length; i++) tr.appendChild(el("td", { text: "" })); tbody.appendChild(tr); return; }
+    const tds = celulasPB(f, l.statusDe);
+    tds[0].insertBefore(el("span", { class: "vaga-in", text: vaga }), tds[0].firstChild);
+    tds.forEach(td => tr.appendChild(td));
     tbody.appendChild(tr);
   };
   l.tit.forEach(t => linha(SLOT_NOME[t.slot] || t.slot || "", t.f, false, false));
   l.banco.forEach((f, i) => linha("BN", f, true, i === 0));
-  return el("div", { class: "tbl pbt" }, el("table", {}, thead, tbody));
+  return el("div", { class: "tbl pbt jog" }, el("table", {}, thead, tbody));
 }
 // waiver: primeiro quem é melhor que alguém da escalação (marcado), depois, se forem poucos, quem chega mais perto
 function blocoWaiverPB(l) {
@@ -2096,11 +2104,11 @@ function blocoWaiverPB(l) {
     const ok = !!x.melhor, tr = el("tr", { class: ok ? "sug" : "" });
     celulasPB(x.f, l.statusDe, (x.subindo ? " · 📈 snap subindo" : "") + (x.daFranquia ? " · da sua franquia" : "")).forEach(td => tr.appendChild(td));
     const t = ok ? x.melhor.t : x.perto.t, s2 = t.f;
-    tr.appendChild(el("td", {}, ok ? (x.melhor.vago ? "Melhor: a vaga de " + (SLOT_NOME[t.slot] || t.slot) + " ficaria sem ninguém" : "Melhor que " + nomeDe(s2.p) + (t.saiu ? " (entraria do banco)" : "") + ": temp. " + cmpTxt(x.f.temp, s2.temp) + " · últ. 3 " + cmpTxt(x.f.l3, s2.l3))
+    tr.appendChild(el("td", { class: "cmp" }, ok ? (x.melhor.vago ? "Melhor: a vaga de " + (SLOT_NOME[t.slot] || t.slot) + " ficaria sem ninguém" : "Melhor que " + nomeDe(s2.p) + (t.saiu ? " (entraria do banco)" : "") + ": temp. " + cmpTxt(x.f.temp, s2.temp) + " · últ. 3 " + cmpTxt(x.f.l3, s2.l3))
       : "Não supera. Mais perto: " + nomeDe(s2.p) + " (temp. " + cmpTxt(x.f.temp, s2.temp) + " · últ. 3 " + cmpTxt(x.f.l3, s2.l3) + ")"));
     tbody.appendChild(tr);
   });
-  box.appendChild(el("div", { class: "tbl pbt" }, el("table", {}, thead, tbody)));
+  box.appendChild(el("div", { class: "tbl pbt jog" }, el("table", {}, thead, tbody)));
   return box;
 }
 function desenharPB(r) {
