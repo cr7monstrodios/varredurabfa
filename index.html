@@ -441,7 +441,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap, AFC/NFC e L4; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 16/12/2026 b2 (Playoffs babe: aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 16/12/2026 b3 (Playoffs babe: BFA Cap, AFC/NFC e Clash of Titans pelo formato real, com o sextangular; aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -1882,6 +1882,32 @@ function waiverPB(B, pt, league, rosters, tit, sig, folga) {
   const porAlvo = {};
   return out.sort((a, b) => b.melhor.g - a.melhor.g).filter(w => { const k = w.melhor.t.f ? w.melhor.t.f.id : "vaga" + w.melhor.t.slot; porAlvo[k] = (porAlvo[k] || 0) + 1; return porAlvo[k] <= 2; }).slice(0, 6);
 }
+// Ligas com 7 por conferência fora do padrão do Sleeper (BFA Cap, BFA AFC/NFC e FBB Clash of Titans): o chaveamento do Sleeper não vale.
+// Semana 1 dos playoffs: seed 1 folga e os seeds 2 a 7 fazem o sextangular (as 2 maiores pontuações avançam); semana 2: triangular com o
+// seed 1 (a maior pontuação é a campeã da conferência); semana 3: Super Bowl entre os campeões das conferências.
+async function chaveCap(liga, rid, semana) {
+  const D = await dadosPlayoffs(liga), C = classificarPO(D, "cap");
+  const pws = D.inicioPo, rodada = semana - pws + 1;
+  const conf = C.find(c => c.seeds.some(x => x.rid === rid));
+  if (!conf) return { vivo: false, regular: rodada <= 0 };
+  const seed = conf.seeds.findIndex(x => x.rid === rid) + 1;
+  if (rodada <= 0) return { vivo: true, regular: true, seed, conf: conf.conf };
+  const pts = {};
+  for (let w = pws; w < semana; w++) { const ms = await matchupsDe(liga.id, w).catch(() => []); pts[w] = {}; (ms || []).forEach(m => { pts[w][m.roster_id] = m.points || 0; }); }
+  const passam = (c, w) => c.seeds.slice(1).map(x => x.rid).sort((a, b) => ((pts[w] || {})[b] || 0) - ((pts[w] || {})[a] || 0)).slice(0, 2);
+  const r1 = conf.seeds.slice(1).map(x => x.rid);
+  if (rodada === 1) return seed === 1 ? { vivo: true, folga: true, seed, conf: conf.conf, rotulo: "Folga: seed 1 da " + conf.conf + ", espera no triangular" }
+    : { vivo: true, seed, conf: conf.conf, rotulo: "Sextangular da " + conf.conf + " (seed " + seed + ")", rivais: r1.filter(x => x !== rid), regra: "as 2 maiores pontuações entre os seeds 2 a 7 avançam" };
+  const tri = [conf.seeds[0].rid, ...passam(conf, pws)];
+  if (!tri.includes(rid)) return { vivo: false };
+  if (rodada === 2) return { vivo: true, seed, conf: conf.conf, rotulo: "Triangular da " + conf.conf, rivais: tri.filter(x => x !== rid), regra: "a maior pontuação é a campeã da conferência" };
+  const campeao = (t, w) => t.slice().sort((a, b) => ((pts[w] || {})[b] || 0) - ((pts[w] || {})[a] || 0))[0];
+  if (campeao(tri, pws + 1) !== rid) return { vivo: false };
+  if (rodada > 3) return { vivo: false };
+  const outra = C.find(c => c !== conf);
+  const rival = outra ? campeao([outra.seeds[0].rid, ...passam(outra, pws)], pws + 1) : null;
+  return { vivo: true, seed, conf: conf.conf, rotulo: "Super Bowl", rivais: rival ? [rival] : [], regra: "" };
+}
 function rotuloRodadaPB(m, wb) {
   if (m.p === 1) return "Final";
   const maxR = Math.max(...wb.map(x => x.r || 0));
@@ -1932,14 +1958,26 @@ async function rodarPB() {
         const meu = (rosters || []).find(r => r.owner_id === u.user_id || (r.co_owners || []).includes(u.user_id));
         if (!meu) return;
         const rid = meu.roster_id, pws = (league.settings || {}).playoff_week_start || 0;
-        const chave = (wb || []).filter(m => m.t1 === rid || m.t2 === rid);
-        if (!chave.length) { (pws > semana ? res.briga : res.fora).push(lg.name); return; }
-        if (chave.some(m => m.l === rid)) { res.fora.push(lg.name); return; }
-        const regular = pws > semana, rodada = regular ? 0 : semana - pws + 1;
-        const jogo = regular ? null : chave.find(m => m.r === rodada && m.t1 && m.t2 && m.w == null) || null;
-        const folga = !regular && !jogo && chave.some(m => m.r > rodada);
         const mt = (matchups || []).find(x => x && x.roster_id === rid && Array.isArray(x.starters) && x.starters.length);
-        let oppRid = jogo ? (jogo.t1 === rid ? jogo.t2 : jogo.t1) : null;
+        const siteL = LIGAS.find(l => l.id === lg.league_id), fmtPO = siteL ? FORMATO_PO[siteL.grupo] : FORMATO_REL[lg.league_id];
+        let regular, folga, rotulo, oppRid = null, rivaisRid = null, regra = "";
+        if (fmtPO === "cap") {   // 7 por conferência: o chaveamento do Sleeper não vale (ver chaveCap)
+          const k = await chaveCap(siteL || { nome: lg.name, id: lg.league_id }, rid, semana);
+          if (!k.vivo) { (k.regular ? res.briga : res.fora).push(lg.name); return; }
+          regular = !!k.regular; folga = !!k.folga; regra = k.regra || "";
+          rotulo = regular ? "Temporada regular (playoffs a partir da semana " + pws + "; hoje você é o seed " + k.seed + " da " + k.conf + ")" : k.rotulo;
+          if (k.rivais && k.rivais.length === 1) oppRid = k.rivais[0]; else if (k.rivais && k.rivais.length) rivaisRid = k.rivais;
+        } else {
+          const chave = (wb || []).filter(m => m.t1 === rid || m.t2 === rid);
+          if (!chave.length) { (pws > semana ? res.briga : res.fora).push(lg.name); return; }
+          if (chave.some(m => m.l === rid)) { res.fora.push(lg.name); return; }
+          regular = pws > semana;
+          const rodada = regular ? 0 : semana - pws + 1;
+          const jogo = regular ? null : chave.find(m => m.r === rodada && m.t1 && m.t2 && m.w == null) || null;
+          folga = !regular && !jogo && chave.some(m => m.r > rodada);
+          oppRid = jogo ? (jogo.t1 === rid ? jogo.t2 : jogo.t1) : null;
+          rotulo = jogo ? rotuloRodadaPB(jogo, wb) : folga ? "Folga nesta semana" : regular ? "Temporada regular (playoffs a partir da semana " + pws + ")" : "Playoffs";
+        }
         if (regular && mt && mt.matchup_id) { const o = (matchups || []).find(x => x && x.matchup_id === mt.matchup_id && x.roster_id !== rid); if (o) oppRid = o.roster_id; }
         const pt = pontuador(league.scoring_settings);
         const titulares = mt ? mt.starters : (meu.starters || []);
@@ -1984,19 +2022,19 @@ async function rodarPB() {
         }
         const efet = folga ? [] : escalacaoEfetiva(tit, banco, trocas, statusDe);
         const waiver = folga ? [] : waiverPB(B, pt, league, rosters, efet, sig, folgaFr);
-        // adversário: nome, campanha e a força dos titulares dele
-        let opp = null;
-        if (oppRid) {
-          const or = rosters.find(r => r.roster_id === oppRid) || {}, ou = (users || []).find(x => x.user_id === or.owner_id) || {};
-          const om = (matchups || []).find(x => x && x.roster_id === oppRid && Array.isArray(x.starters));
+        // adversário (ou os rivais do sextangular/triangular): nome, campanha e a força dos titulares de agora
+        const forcaDe = orid => {
+          const or = rosters.find(r => r.roster_id === orid) || {}, ou = (users || []).find(x => x.user_id === or.owner_id) || {};
+          const om = (matchups || []).find(x => x && x.roster_id === orid && Array.isArray(x.starters));
           const ofs = ((om && om.starters) || or.starters || []).filter(id => id && id !== "0").map(id => fichaPB(id, B, pt));
-          const s = (arr, k) => arr.reduce((a, f) => a + (f[k] || 0), 0);
-          opp = { nome: (ou.metadata || {}).team_name || ou.display_name || "Time " + oppRid, gm: ou.display_name || "", camp: campanhaDe(rosters, or), temp: s(ofs, "temp"), l3: s(ofs, "l3") };
-        }
+          const s = k => ofs.reduce((a, f) => a + (f[k] || 0), 0);
+          return { nome: (ou.metadata || {}).team_name || ou.display_name || "Time " + orid, gm: ou.display_name || "", camp: campanhaDe(rosters, or), temp: s("temp"), l3: s("l3") };
+        };
+        const opp = oppRid ? forcaDe(oppRid) : null;
+        const rivais = rivaisRid ? rivaisRid.map(forcaDe) : null;
         const meusF = tit.filter(t => t.f).map(t => t.f), soma = k => meusF.reduce((a, f) => a + (f[k] || 0), 0);
         res.ligas.push({ nome: lg.name, id: lg.league_id, ordem: posicao[lg.league_id], ap: APOSTA.has(lg.league_id), regular, pws, folga,
-          rodada: jogo ? rotuloRodadaPB(jogo, wb) : folga ? "Folga nesta semana" : regular ? "Temporada regular (playoffs a partir da semana " + pws + ")" : "Playoffs",
-          proxima: folga ? semana + 1 : null, opp, eu: { temp: soma("temp"), l3: soma("l3") }, camp: campanhaDe(rosters, meu), fr, itens, trocas, waiver,
+          rodada: rotulo, regra, rivais, proxima: folga ? semana + 1 : null, opp, eu: { temp: soma("temp"), l3: soma("l3") }, camp: campanhaDe(rosters, meu), fr, itens, trocas, waiver,
           cap, temVaga, tit, banco, statusDe });
       } catch (e) { res.erros.push(lg.name); res.erroLiga = e.message; }
       feitas++; status("Lendo ligas… " + feitas + "/" + ativas.length);
@@ -2073,6 +2111,16 @@ function desenharPB(r) {
       body.appendChild(el("p", { class: "foot", text: "Você já está na próxima rodada: a escalação desta semana não conta. Jogo na semana " + l.proxima + "." }));
       const d = el("details", { class: "all" }, el("summary", { text: "Ver o elenco com as médias" })); d.appendChild(tabelaPB(l)); body.appendChild(d);
       box.appendChild(el("article", { class: "card" }, head, body)); continue;
+    }
+    if (l.rivais && l.rivais.length) {
+      const todos = l.rivais.map(x => Object.assign({ eu: false }, x)).concat([{ nome: "Você", eu: true, temp: l.eu.temp, l3: l.eu.l3, camp: l.camp }]).sort((a, b) => b.l3 - a.l3);
+      const pos = todos.findIndex(x => x.eu) + 1;
+      body.appendChild(el("div", { class: "pb-cmp" }, (l.regra ? "Regra: " + l.regra + ". " : "") + "Pela soma dos titulares nos últimos 3 jogos você está em ", el("b", { class: pos <= (l.rivais.length >= 5 ? 2 : 1) ? "bom" : "ruim", text: pos + "º de " + todos.length }), "."));
+      const tb = el("tbody");
+      todos.forEach((x, i) => tb.appendChild(el("tr", { class: x.eu ? "sug" : "" }, el("td", { class: "n", text: (i + 1) + "º" }),
+        el("td", {}, x.eu ? el("b", { text: "Você" }) : x.nome + (x.gm ? " (@" + x.gm + ")" : ""), x.camp ? el("span", { class: "pos", text: " " + recorde(x.camp) }) : null),
+        el("td", { class: "n", text: num(x.l3) }), el("td", { class: "n", text: num(x.temp) }))));
+      body.appendChild(el("div", { class: "tbl pbt" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", { class: "n", text: "" }), el("th", { text: "Time (escalação de agora)" }), el("th", { class: "n", text: "Soma últ. 3" }), el("th", { class: "n", text: "Soma temp." }))), tb)));
     }
     if (l.opp) {
       const dT = l.eu.temp - l.opp.temp, d3 = l.eu.l3 - l.opp.l3;
