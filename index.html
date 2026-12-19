@@ -121,6 +121,14 @@ details.all summary { cursor: pointer; font-size: 13px; color: var(--muted); }
 .pbt .hot, .pb-cmp .bom, .pbt .bom { color: var(--ok); font-weight: 600; }
 .pbt .cold, .pb-cmp .ruim, .pbt .ruim { color: var(--wo); font-weight: 600; }
 .pb-cmp { font-size: 13.5px; }
+.pb-ver { font-size: 13.5px; margin-bottom: 8px; }
+.pb-ver .bom { color: var(--ok); } .pb-ver .ruim { color: var(--wo); }
+.pb-ok { font-size: 13.5px; margin: 0; color: var(--ok); }
+details.pb-det { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+details.pb-det > summary { cursor: pointer; font-weight: 600; color: var(--turf); font-size: 13.5px; }
+details.pb-det[open] > summary { margin-bottom: 8px; }
+details.pb-det > * + * { margin-top: 8px; }
+.card.pb-leve .card-h h2 { font-size: 16px; }
 table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
 th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
 td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -455,7 +463,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap, AFC/NFC e L4; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 17/12/2026 d2 (regras dos playoffs na aba Regras; Playoffs: sem varredura de quinta e sábado; a terça só confere o mínimo de franchises escaladas, OUT contando, e só de quem jogou a rodada; Playoffs babe: aba de sugestões fixas (troque, pegue na waiver com vaga ou dropando), tabela enxuta com cores nas médias e sem reservas sem chance; Playoffs babe: tabelas rolam de lado no celular, com o jogador fixo; Playoffs babe: trocas e waiver só com jogador melhor que o titular nas duas médias; waiver sempre visível; colunas de média, última e snap de cada jogo; projeção de defesa; NFL Full e FCL com 7 por conferência; Playoffs babe na ordem do Sleeper; Playoffs babe: soma com as trocas sugeridas; Playoffs babe: BFA Cap, AFC/NFC e Clash of Titans pelo formato real, com o sextangular; aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 19/12/2026 e1 (Playoffs babe refeito: um cartão por liga com resumo curto e "Destrinchar a liga" com tudo, botão de mais estatísticas (pontos de cada jogo, uso, snap médio) e de banco inteiro; projeção e lesões relidas a cada análise; quem voltou de lesão é comparado pela temporada e pela projeção; K e DEF na waiver (kicker novo do time quando o Sleeper projeta 0 para o titular); franchise que falta vem do banco ou da waiver; nos playoffs franchise OUT conta para o mínimo; jogo já começado fica fora das sugestões; regras dos playoffs na aba Regras; Playoffs: sem varredura de quinta e sábado; a terça só confere o mínimo de franchises escaladas, OUT contando, e só de quem jogou a rodada; Playoffs babe: aba de sugestões fixas (troque, pegue na waiver com vaga ou dropando), tabela enxuta com cores nas médias e sem reservas sem chance; Playoffs babe: tabelas rolam de lado no celular, com o jogador fixo; Playoffs babe: trocas e waiver só com jogador melhor que o titular nas duas médias; waiver sempre visível; colunas de média, última e snap de cada jogo; projeção de defesa; NFL Full e FCL com 7 por conferência; Playoffs babe na ordem do Sleeper; Playoffs babe: soma com as trocas sugeridas; Playoffs babe: BFA Cap, AFC/NFC e Clash of Titans pelo formato real, com o sextangular; aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -1725,13 +1733,14 @@ function desenharPessoal(r) {
 // adversário cede à posição (pontuação da liga) e trocas sugeridas sem tirar franchise abaixo do mínimo.
 // Waiver: livres que superariam um titular (snap subindo ou bem nos últimos 3 jogos). Pedido do Trajano em 16/12/2026.
 const AGENDA_CACHE = {};
-async function agendaNfl(temporada) {
+async function agendaNfl(temporada, fresco) {
   const k = String(temporada);
+  if (fresco) delete AGENDA_CACHE[k];
   if (!AGENDA_CACHE[k]) AGENDA_CACHE[k] = buscar(API.replace(/\/v1$/, "") + "/schedule/nfl/regular/" + temporada).then(r => r.json()).then(jogos => {
     const A = {};
     (jogos || []).forEach(g => {
       const w = +g.week; if (!w || !g.home || !g.away) return; A[w] = A[w] || {};
-      A[w][g.home] = { opp: g.away, casa: true, data: g.date }; A[w][g.away] = { opp: g.home, casa: false, data: g.date };
+      A[w][g.home] = { opp: g.away, casa: true, data: g.date, status: g.status }; A[w][g.away] = { opp: g.home, casa: false, data: g.date, status: g.status };
     });
     return A;
   });
@@ -1792,7 +1801,9 @@ function fichaPB(id, B, pt) {
     if (!timeTemJogo(B, time, w)) return;
     const S = B.stats[i] || {}, v = S[id], jogou = def ? true : jogouStt(v);
     const tm = v && (idp ? v.tm_def_snp : v.tm_off_snp), sn = v && (idp ? v.def_snp : v.off_snp);
-    jogos.push({ w, jogou, pts: jogou ? pt.pts(S, w, id) : null, snap: def || k || !jogou ? null : (tm ? Math.min(100, Math.round(100 * (sn || 0) / tm)) : null) });
+    const uso = !jogou || !v || def ? null : k ? (v.fga || 0) + (v.xpa || 0) : idp ? (v.idp_tkl != null ? v.idp_tkl : (v.idp_tkl_solo || 0) + (v.idp_tkl_ast || 0))
+      : posDe(p).includes("QB") ? (v.pass_att || 0) : (v.rush_att || 0) + (v.rec_tgt || 0);
+    jogos.push({ w, jogou, uso, pts: jogou ? pt.pts(S, w, id) : null, snap: def || k || !jogou ? null : (tm ? Math.min(100, Math.round(100 * (sn || 0) / tm)) : null) });
   });
   const med = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
   const jog = jogos.filter(j => j.jogou), u3 = jogos.slice(-3), j3 = u3.filter(j => j.jogou);
@@ -1802,15 +1813,25 @@ function fichaPB(id, B, pt) {
   const uj = u3.length ? u3[u3.length - 1] : null, ult = uj && uj.jogou ? uj.pts : null;
   const ag = time && B.agenda && B.agenda[B.semana] ? B.agenda[B.semana][time] || null : null;
   const bye = time ? !timeTemJogo(B, time, B.semana) : false;
-  const notas = [temp, l3].filter(x => x != null);
+  // referência recente: a média dos últimos 3; quem jogou menos de 2 deles (voltando de lesão) vale pela média da temporada
+  const rec = j3.length >= 2 ? l3 : jog.length >= 3 ? temp : l3;
+  const uso3 = med(j3.map(j => j.uso).filter(x => x != null));
+  const travado = !!(ag && ag.status && ag.status !== "pre_game");   // o jogo da semana já começou: não dá mais para mexer
+  const notas = [temp, rec].filter(x => x != null);
   const rk = ag ? ((rankAdv(B, pt)[ag.opp] || {})[grupoAdv(p)] || null) : null;
-  return { id, p, def, k, idp, time, jogos, J: jog.length, temp, l3, j3: j3.length, u3, ult, snapT, proj, ag, bye, rk,
+  return { id, p, def, k, idp, time, jogos, J: jog.length, temp, l3, rec, j3: j3.length, u3, ult, uso3, snapT, proj, ag, bye, rk, travado,
+    voltou: j3.length < 2 && jog.length >= 3,
     nota: notas.length ? notas.reduce((a, b) => a + b, 0) / notas.length : null };
 }
 const forte = s => s && s !== "Questionable";   // OUT, DOUB, IR, SUS...: não joga
 // sem status de lesão, mas não entrou em campo em nenhum dos últimos jogos do time, ou o Sleeper projeta 0 (ataque)
 const semJogar = f => !!f && !!f.p && !f.bye && !f.def && f.u3.length >= 2 && f.u3.every(j => !j.jogou);
-const projZero = f => !!f && !!f.p && !f.bye && !f.idp && !f.def && f.proj === 0;
+const projZero = f => !!f && !!f.p && !f.bye && !f.idp && f.proj === 0;
+// não vai jogar: bye, OUT/IR/DOUB..., projeção 0 (ataque, K e DEF) ou sem projeção e sem entrar em campo nos últimos jogos (ataque)
+const naoJoga = (f, statusDe) => !f || !f.p || f.bye || forte(statusDe(f.id, f.p)) || projZero(f) || (!f.idp && !f.def && f.proj == null && semJogar(f));
+// IDP sem jogar nos últimos jogos e sem status: o Sleeper quase não projeta IDP, então fica só como dúvida (confira se volta)
+const duvidaIdp = (f, statusDe) => !!f && !!f.p && f.idp && !f.bye && !forte(statusDe(f.id, f.p)) && semJogar(f);
+const usoRotulo = f => !f || !f.p || f.def ? "" : f.k ? "chutes" : f.idp ? "tackles" : posDe(f.p).includes("QB") ? "passes" : "toques + alvos";
 function statusTxtPB(f, statusDe) {
   if (!f.p) return "";
   const s = statusDe ? statusDe(f.id, f.p) : f.p.injury_status;
@@ -1827,15 +1848,23 @@ const ritmo = f => f.temp == null || f.l3 == null ? "" : f.l3 >= f.temp + Math.m
 const jogoTxt = f => f.bye ? "BYE" : f.ag ? (f.ag.casa ? "x " : "@ ") + f.ag.opp + " " + diaDoJogo(f.ag.data) : "";
 // "melhor que o titular" = média da temporada E média dos últimos 3 maiores que as dele (os dois juntos somando pelo menos 1 ponto);
 // não basta estar bem e ficar abaixo do titular (Trajano, 16/12/2026). Precisa ter jogado pelo menos 2 dos últimos 3 jogos do time.
-const melhorQue = (b, s) => b.temp != null && b.l3 != null && b.j3 >= 2 && (s.temp == null || b.temp >= s.temp + 0.1) && (s.l3 == null || b.l3 >= s.l3 + 0.1) && ganhoDe(b, s) >= 1;   // 0,1: a diferença aparece na tela
-const ganhoDe = (b, s) => (b.temp - (s.temp || 0)) + (b.l3 - (s.l3 || 0));
+// Quem voltou de lesão (jogou menos de 2 dos últimos 3) é comparado pela média da temporada, e a troca não sai quando o Sleeper projeta o
+// titular acima do reserva (ex.: Parker Washington, recuperado, não é trocado por um reserva qualquer). Pedido do Trajano, 19/12/2026.
+const melhorQue = (b, s) => {
+  if (b.temp == null || b.l3 == null || b.j3 < 2) return false;
+  if (s.temp != null && b.temp < s.temp + 0.1) return false;   // 0,1: a diferença aparece na tela
+  if (s.rec != null && b.l3 < s.rec + 0.1) return false;
+  if (b.proj != null && s.proj != null && s.proj > 0 && b.proj < s.proj) return false;
+  return ganhoDe(b, s) >= 1;
+};
+const ganhoDe = (b, s) => (b.temp - (s.temp || 0)) + (b.l3 - (s.rec || 0));
 // trocas: reserva melhor que o titular da vaga (só quem vai jogar; sem tirar franchise abaixo do mínimo)
 function trocasPB(tit, banco, sig, folga, statusDe) {
   const cands = [];
   tit.forEach((t, i) => {
-    const f = t.f; if (!f || !f.p || f.bye || forte(statusDe(f.id, f.p))) return;   // bye e OUT já aparecem como problema
+    const f = t.f; if (!f || !f.p || f.travado || naoJoga(f, statusDe)) return;   // quem não joga já aparece como problema
     banco.forEach(b => {
-      if (!b.p || b.bye || !b.time || forte(statusDe(b.id, b.p))) return;
+      if (!b.p || b.travado || !b.time || naoJoga(b, statusDe)) return;
       if (!cabeNoSlot(b.p, t.slot) || !melhorQue(b, f)) return;
       cands.push({ i, t, b, ganho: ganhoDe(b, f) });
     });
@@ -1859,14 +1888,23 @@ function textoTrocaPB(c, sig) {
     (snapsTxt(b) ? " · snaps " + snapsTxt(b) + setaSnap(b) : "") + (sig && b.time === sig && f.time !== sig ? " · conta como franchise" : "");
 }
 // escalação depois das trocas sugeridas e de pôr o melhor do banco no lugar de quem não vai jogar (a waiver compara com ela)
-function escalacaoEfetiva(tit, banco, trocas, statusDe) {
+function escalacaoEfetiva(tit, banco, trocas, statusDe, fr) {
   const efet = tit.map(t => ({ slot: t.slot, f: t.f }));
   trocas.forEach(c => { efet[c.i] = { slot: c.t.slot, f: c.b }; });
   const usados = new Set(trocas.map(c => c.b.id));
+  const ehF = f => !!(fr && fr.sig && f && f.p && f.time === fr.sig);
+  const contaF = () => efet.filter(t => ehF(t.f) && (fr.po || !forte(statusDe(t.f.id, t.f.p)))).length;
   efet.forEach((t, i) => {
     const f = t.f;
-    if (f && f.p && !f.bye && !forte(statusDe(f.id, f.p)) && !semJogar(f) && !projZero(f)) return;
-    const sub = banco.filter(b => !usados.has(b.id) && b.p && !b.bye && !forte(statusDe(b.id, b.p)) && b.nota != null && cabeNoSlot(b.p, t.slot)).sort((a, b) => b.nota - a.nota)[0];
+    if (f && f.p && (f.travado || !naoJoga(f, statusDe))) return;
+    const ok = banco.filter(b => !usados.has(b.id) && b.p && !b.travado && !naoJoga(b, statusDe) && b.nota != null && cabeNoSlot(b.p, t.slot)).sort((a, b) => b.nota - a.nota);
+    let sub = ok[0];
+    // franchise abaixo do mínimo: quem entra no lugar de um franchise é outro franchise. Nos playoffs franchise conta mesmo OUT, então,
+    // sem outro franchise no banco, ele fica (a waiver procura um franchise para o lugar dele)
+    if (fr && fr.min && ehF(f) && (fr.po ? contaF() <= fr.min : contaF() < fr.min)) {
+      const sf = ok.find(ehF);
+      if (sf) sub = sf; else if (fr.po) { efet[i] = { slot: t.slot, f, fica: true }; return; }
+    }
     if (sub) { usados.add(sub.id); efet[i] = { slot: t.slot, f: sub, saiu: f }; }
     else efet[i] = { slot: t.slot, f: null, saiu: f };   // ninguém no banco para a vaga
   });
@@ -1882,10 +1920,10 @@ function waiverPB(B, pt, league, rosters, efet, sig, folga) {
   for (const id of ids) {
     const p = livre(id); if (!p) continue;
     const f = fichaPB(id, B, pt);
-    if (f.bye || f.j3 < 2 || f.l3 == null || f.temp == null) continue;
+    if (f.bye || f.travado || f.j3 < 2 || f.l3 == null || f.temp == null || projZero(f)) continue;
     let melhor = null, perto = null;
     efet.forEach(t => {
-      if (!cabeNoSlot(p, t.slot)) return;
+      if (!cabeNoSlot(p, t.slot) || (t.f && t.f.travado)) return;
       if (!t.f) { melhor = { g: Infinity, t, vago: true }; return; }   // vaga que ficaria sem ninguém
       if (!t.f.p || (sig && t.f.time === sig && f.time !== sig && folga <= 0)) return;   // tiraria franchise abaixo do mínimo
       if (melhorQue(f, t.f)) { const g = ganhoDe(f, t.f); if (!melhor || g > melhor.g) melhor = { g, t }; }
@@ -1899,6 +1937,45 @@ function waiverPB(B, pt, league, rosters, efet, sig, folga) {
     .filter(w => { const k = w.melhor.t.f ? w.melhor.t.f.id : "vaga" + w.melhor.t.slot; porAlvo[k] = (porAlvo[k] || 0) + 1; return porAlvo[k] <= 2; }).slice(0, 6);
   const s2 = s1.length >= 4 ? [] : outros.sort((a, b) => a.perto.gap - b.perto.gap).slice(0, 4 - s1.length);
   return { sup: s1, outros: s2 };
+}
+// livres de qualquer posição menos QB (regras dos QBs): para K, DEF e para completar franchises
+function livresTodos(league, rosters, players) {
+  const ocupados = new Set(); (rosters || []).forEach(r => [...(r.players || []), ...(r.taxi || []), ...(r.reserve || [])].forEach(id => ocupados.add(id)));
+  return id => { const p = players[id]; if (!p || !p.team || ocupados.has(id)) return null; if (p.injury_status && p.injury_status !== "Questionable") return null; return posDe(p).includes("QB") ? null : p; };
+}
+// K ou DEF sem ninguém para jogar (vaga vazia, ou titular com projeção 0 e nada no banco): o livre que o Sleeper projeta, primeiro o do mesmo time
+// do titular (ex.: o Giants trocou de kicker, Ben Sauls no lugar de Dominic Zvada), depois o da sua franquia. E franchises abaixo do mínimo:
+// livres da sua franquia que entram no lugar do titular mais fraco que não é franchise.
+function pegarNaWaiverPB(B, pt, league, rosters, efet, sig, frFalta, banco, statusDe) {
+  if (!B.P) return [];
+  const livre = livresTodos(league, rosters, B.players);
+  const fichas = Object.keys(B.P).filter(id => livre(id)).map(id => fichaPB(id, B, pt)).filter(f => f.p && !f.bye && !f.travado && f.proj != null && f.proj > 0);
+  const out = [], usadas = new Set(), naEsc = new Set(efet.filter(t => t.f).map(t => t.f.id));
+  efet.forEach(t => {   // franchise que não joga e ficou só para o mínimo (playoffs): um franchise livre que joga no lugar dele
+    if (!t.fica) return;
+    const c = fichas.filter(f => f.time === sig && cabeNoSlot(f.p, t.slot) && !out.some(x => x.f.id === f.id)).sort((a, b) => b.proj - a.proj)[0];
+    if (c) { out.push({ tipo: "fica", t, f: c }); usadas.add(t); }
+  });
+  efet.forEach(t => {
+    if (t.f || !["K", "DEF"].includes(t.slot)) return;
+    const ant = t.saiu && t.saiu.p ? t.saiu.p.team : null;
+    const c = fichas.filter(f => cabeNoSlot(f.p, t.slot)).sort((a, b) => ((b.time === ant) - (a.time === ant)) || ((!!sig && b.time === sig) - (!!sig && a.time === sig)) || (b.proj - a.proj));
+    if (c.length) { out.push({ tipo: "kdef", t, f: c[0], mesmoTime: !!ant && c[0].time === ant }); usadas.add(t); }
+  });
+  let falta = frFalta - out.filter(x => x.tipo === "kdef" && sig && x.f.time === sig).length;
+  if (falta > 0 && sig) {
+    const ja = new Set(out.map(x => x.f.id));
+    const doBanco = (banco || []).filter(f => f.time === sig && !naEsc.has(f.id) && !f.travado && !naoJoga(f, statusDe)).sort((a, b) => (b.proj != null ? b.proj : b.nota || 0) - (a.proj != null ? a.proj : a.nota || 0));
+    const daF = doBanco.map(f => Object.assign(f, { doBanco: true })).concat(fichas.filter(f => f.time === sig && !ja.has(f.id)).sort((a, b) => (b.proj || 0) - (a.proj || 0)));
+    for (const f of daF) {
+      if (falta <= 0) break;
+      const alvo = efet.filter(t => !usadas.has(t) && cabeNoSlot(f.p, t.slot) && (!t.f || (t.f.time !== sig && !t.f.travado)))
+        .sort((a, b) => ((a.f && (a.f.proj != null ? a.f.proj : a.f.nota)) || 0) - ((b.f && (b.f.proj != null ? b.f.proj : b.f.nota)) || 0))[0];
+      if (!alvo) continue;
+      usadas.add(alvo); out.push({ tipo: f.doBanco ? "frb" : "fr", t: alvo, f }); falta--;
+    }
+  }
+  return out;
 }
 // Ligas com 7 por conferência fora do padrão do Sleeper (BFA Cap, BFA AFC/NFC, FBB Clash of Titans, NFL Full e FCL): o chaveamento do Sleeper não vale.
 // (NFL Full e FCL: playoffs a partir da semana 16; o formato das rodadas foi assumido igual ao da Cap.)
@@ -1959,8 +2036,9 @@ async function rodarPB() {
     const semanas = Array.from({ length: ultima }, (_, i) => i + 1);
     const stats = await Promise.all(semanas.map(w => statsDaSemana(temporada, w)));
     let erroProj = null, erroAgenda = null;
+    delete PROJ_CACHE[temporada + "-" + semana];   // projeção sempre nova (muda com lesões e trocas de titular durante a semana)
     const P = await projDaSemana(temporada, semana).then(x => x && Object.keys(x).length ? x : null).catch(e => { erroProj = e.message; return null; });
-    const agenda = await agendaNfl(temporada).catch(e => { erroAgenda = e.message; return null; });
+    const agenda = await agendaNfl(temporada, true).catch(e => { erroAgenda = e.message; return null; });
     const Ssem = await statsDaSemana(temporada, semana).catch(() => null);
     const cand = await candidatosWaiver(temporada, ultima + 1, players, 30).catch(() => null);
     PB_PTS = {};
@@ -2012,35 +2090,42 @@ async function rodarPB() {
         const sig = fq ? ABBR[fq] : null;
         let folgaFr = Infinity, fr = null;
         const frItens = [];
+        let minFr = 0;
         if (sig) {
           const daF = titulares.filter(id => players[id] && players[id].team === sig).map(id => ({ nome: nomeDe(players[id]), s: statusDe(id, players[id]) }));
-          const validos = daF.filter(j => !forte(j.s)).length, byeF = (st.cal[sig] || "normal") === "bye";
+          const validos = daF.filter(j => !regular || !forte(j.s)).length, byeF = (st.cal[sig] || "normal") === "bye";
           folgaFr = Math.max(0, validos - minimo);
           fr = { franquia: fq, validos, min: ehFr ? c.min : null, bye: byeF, info: !ehFr };
-          const ruins = daF.filter(j => forte(j.s)).map(j => j.nome + " ESTÁ " + (NAO_CONTA[j.s] || String(j.s).toUpperCase()));
-          if (ehFr && !byeF && validos < c.min) frItens.push({ txt: "Franchises (" + fq + "): " + validos + " de " + c.min + (ruins.length ? ", porque " + juntar(ruins).toLowerCase() : " escaladas") + ". Escale mais franchises", tipo: "wo" });
+          const ruins = daF.filter(j => regular && forte(j.s)).map(j => j.nome + " ESTÁ " + (NAO_CONTA[j.s] || String(j.s).toUpperCase()));
+          if (ehFr && !byeF) minFr = c.min;
+          if (ehFr && !byeF && validos < c.min) frItens.push({ txt: "Franchises (" + fq + "): " + validos + " de " + c.min + (ruins.length ? ", porque " + juntar(ruins).toLowerCase() : " escaladas"), tipo: "wo" });
         }
         const cap = ligaCap(lg.name), temVaga = temVagaNoElenco(meu, league);
         const trocas = folga ? [] : trocasPB(tit, banco, sig, folgaFr, statusDe);
-        const efet = folga ? [] : escalacaoEfetiva(tit, banco, trocas, statusDe);
+        const efet = folga ? [] : escalacaoEfetiva(tit, banco, trocas, statusDe, sig && minFr ? { sig, min: minFr, po: !regular } : null);
         const waiver = folga ? { sup: [], outros: [] } : waiverPB(B, pt, league, rosters, efet, sig, folgaFr);
+        const frEfet = sig ? efet.filter(t => t.f && t.f.p && t.f.time === sig && (!regular || !forte(statusDe(t.f.id, t.f.p)))).length : 0;
+        const pegar = folga ? [] : pegarNaWaiverPB(B, pt, league, rosters, efet, sig, minFr ? minFr - frEfet : 0, banco, statusDe);
+        const frWo = frItens.find(i => i.tipo === "wo");
+        if (frWo && minFr && !folga) { const depois = frEfet + pegar.filter(g => g.tipo === "fr" || g.tipo === "frb" || (g.tipo === "kdef" && g.f.time === sig)).length;
+          frWo.txt += depois >= minFr ? ". Com as sugestões abaixo fica " + depois + " de " + minFr : ". Mesmo com as sugestões fica " + depois + " de " + minFr + ": escale mais franchises"; }
         // adversário (ou os rivais do sextangular/triangular): nome, campanha e a força dos titulares de agora
         const forcaDe = orid => {
           const or = rosters.find(r => r.roster_id === orid) || {}, ou = (users || []).find(x => x.user_id === or.owner_id) || {};
           const om = (matchups || []).find(x => x && x.roster_id === orid && Array.isArray(x.starters));
           const ofs = ((om && om.starters) || or.starters || []).filter(id => id && id !== "0").map(id => fichaPB(id, B, pt));
           const s = k => ofs.reduce((a, f) => a + (f[k] || 0), 0);
-          return { nome: (ou.metadata || {}).team_name || ou.display_name || "Time " + orid, gm: ou.display_name || "", camp: campanhaDe(rosters, or), temp: s("temp"), l3: s("l3") };
+          return { nome: (ou.metadata || {}).team_name || ou.display_name || "Time " + orid, gm: ou.display_name || "", camp: campanhaDe(rosters, or), temp: s("temp"), l3: s("rec"), proj: s("proj") };
         };
         const vagas = vagasNoElenco(meu, league);
-        const acoes = folga ? [] : acoesPB({ frItens, efet, trocas, waiver, banco, statusDe, sig, vagas, cap });
+        const acoes = folga ? [] : acoesPB({ frItens, efet, trocas, waiver, pegar, banco, tit, statusDe, sig, vagas, cap });
         const opp = oppRid ? forcaDe(oppRid) : null;
         const rivais = rivaisRid ? rivaisRid.map(forcaDe) : null;
         const meusF = tit.filter(t => t.f).map(t => t.f), soma = k => meusF.reduce((a, f) => a + (f[k] || 0), 0);
         const somaEf = k => efet.reduce((a, t) => a + ((t.f && t.f[k]) || 0), 0);   // com as trocas e o banco no lugar de quem não joga
         res.ligas.push({ nome: lg.name, id: lg.league_id, ordem: posicao[lg.league_id], ap: APOSTA.has(lg.league_id), regular, pws, folga,
-          rodada: rotulo, regra, rivais, proxima: folga ? semana + 1 : null, opp, eu: { temp: soma("temp"), l3: soma("l3"), tempEf: folga ? null : somaEf("temp"), l3Ef: folga ? null : somaEf("l3") }, camp: campanhaDe(rosters, meu), fr, acoes, trocas, waiver, efet,
-          cap, temVaga, vagas, tit, banco, statusDe });
+          rodada: rotulo, regra, rivais, proxima: folga ? semana + 1 : null, opp, eu: { temp: soma("temp"), l3: soma("rec"), proj: soma("proj"), tempEf: folga ? null : somaEf("temp"), l3Ef: folga ? null : somaEf("rec"), projEf: folga ? null : somaEf("proj") + pegar.reduce((a, g) => a + (g.f.proj || 0) - ((g.t.f && g.t.f.proj) || 0), 0) }, camp: campanhaDe(rosters, meu), fr, acoes, trocas, waiver, efet,
+          cap, temVaga, vagas, tit, banco, statusDe, pegar, ptsSem: (mt && mt.players_points) || {} });
       } catch (e) { res.erros.push(lg.name); res.erroLiga = e.message; }
       feitas++; status("Lendo ligas… " + feitas + "/" + ativas.length);
     });
@@ -2064,82 +2149,124 @@ function motivoPB(f, statusDe) {
   if (!f || !f.p) return "vaga vazia";
   if (f.bye) return "de bye";
   const s = statusDe(f.id, f.p); if (forte(s)) return NAO_CONTA[s] || String(s).toUpperCase();
+  if (projZero(f)) return "o Sleeper projeta 0";
   if (semJogar(f)) return "não joga há " + f.u3.length + " jogos";
-  if (projZero(f)) return "projeção 0";
   return "";
 }
 const curtoPB = p => p ? nomeDe(p) + " (" + (posDe(p)[0] || "?") + ", " + (p.team || "sem time") + ")" : "";
-const cmpCurto = (a, b) => "temp. " + cmpTxt(a.temp, b.temp) + " · últ. 3 " + cmpTxt(a.l3, b.l3);
-const soloCurto = a => "temp. " + (a.temp != null ? num(a.temp) : "—") + " · últ. 3 " + (a.l3 != null ? num(a.l3) : "—");
-// lista do que fazer na liga: quem não joga (e quem entra), trocas por alguém melhor, waiver (com vaga ou dropando alguém) e quem está Q
+const n1 = v => v == null ? "—" : num(v);
+const cmpCurto = (a, b) => "temp. " + cmpTxt(a.temp, b.temp) + " · últ. 3 " + cmpTxt(a.l3, b.rec) + (a.proj != null && b.proj != null ? " · proj. " + cmpTxt(a.proj, b.proj) : "");
+const soloCurto = a => "temp. " + n1(a.temp) + " · últ. 3 " + n1(a.l3) + (a.proj != null ? " · proj. " + n1(a.proj) : "");
+// lista do que fazer na liga, já em ordem de prioridade: 0 = obrigatório (titular que não joga, K/DEF), 1 = franchise, 2 = troca, 3 = waiver, 4 = de olho
 function acoesPB(x) {
   const A = [];
-  x.frItens.forEach(i => A.push({ tipo: i.tipo === "wo" ? "prob" : "olho", txt: i.txt }));
+  x.frItens.forEach(i => A.push({ tipo: i.tipo === "wo" ? "prob" : "olho", prio: i.tipo === "wo" ? 0 : 4, txt: i.txt }));
+  const envolvidos = new Set(x.trocas.map(c => c.b.id)); x.efet.forEach(t => { if (t.f) envolvidos.add(t.f.id); });
+  (x.pegar || []).forEach(g => { envolvidos.add(g.f.id); if (g.t.f) envolvidos.add(g.t.f.id); });
+  const dropaveis = x.banco.filter(f => !envolvidos.has(f.id) && !(x.sig && f.time === x.sig) && !f.travado).sort((a, b) => (a.nota == null ? -1 : a.nota) - (b.nota == null ? -1 : b.nota));
+  let vagas = x.vagas;
+  const comoPegar = (f, preferido) => {
+    if (vagas > 0) { vagas--; return "Tem vaga no elenco: pegue " + curtoPB(f.p) + " na waiver"; }
+    let d = preferido && preferido.p && !(x.sig && preferido.time === x.sig) ? preferido : null;
+    if (d) { const i = dropaveis.indexOf(d); if (i >= 0) dropaveis.splice(i, 1); } else d = dropaveis.shift();
+    return "Pegue " + curtoPB(f.p) + " na waiver" + (d ? " dropando " + curtoPB(d.p) : "") + (x.cap ? " (cap: o drop tem multa)" : "");
+  };
+  const pegarDaVaga = new Map((x.pegar || []).map(g => [g.t, g]));
   x.efet.forEach(t => {
     if (!("saiu" in t)) return;
     const s = t.saiu, slot = SLOT_NOME[t.slot] || t.slot, mot = motivoPB(s, x.statusDe);
-    if (t.f) A.push({ tipo: "prob", txt: (s && s.p ? "Tire " + curtoPB(s.p) + " (" + mot + ")" : "Vaga de " + slot + " vazia") + ": coloque " + curtoPB(t.f.p) + ", do banco (" + soloCurto(t.f) + ")" });
-    else A.push({ tipo: "prob", txt: (s && s.p ? curtoPB(s.p) + " está com " + mot.replace(/^(não joga|de bye)/, "$1") : "Vaga de " + slot + " vazia") + " e não tem " + slot + " no banco: " +
-      (x.waiver.sup.some(w => w.melhor.vago && w.melhor.t === t) ? "veja a waiver abaixo" : "busque um na waiver") });
+    const quem = s && s.p ? curtoPB(s.p) + " (" + mot + ")" : "Vaga de " + slot + " vazia";
+    if (t.f) { A.push({ tipo: "prob", prio: 0, txt: (s && s.p ? "Tire " : "") + quem + ": coloque " + curtoPB(t.f.p) + ", do banco (" + soloCurto(t.f) + ")" }); return; }
+    const g = pegarDaVaga.get(t);
+    if (g) {
+      A.push({ tipo: "prob", prio: 0, txt: comoPegar(g.f, ["K", "DEF"].includes(t.slot) ? s : null) + " e escale no lugar de " + (s && s.p ? curtoPB(s.p) : "ninguém") + ". " +
+        (g.mesmoTime ? "É quem vai " + (t.slot === "K" ? "chutar" : "jogar") + " pelo " + g.f.time + ": o Sleeper projeta " + n1(s.proj) + " para " + nomeDe(s.p) + " e " + n1(g.f.proj) + " para " + nomeDe(g.f.p) + "."
+          : "Projeção " + n1(g.f.proj) + (s && s.p ? " (" + nomeDe(s.p) + ": " + mot + ")" : "") + ".") + (x.sig && g.f.time === x.sig ? " Conta como franchise." : "") });
+      return;
+    }
+    const w = x.waiver.sup.find(w => w.melhor.vago && w.melhor.t === t);
+    A.push({ tipo: "prob", prio: 0, txt: quem + " e não tem " + slot + " no banco: " + (w ? comoPegar(w.f, ["K", "DEF"].includes(t.slot) ? s : null).replace(/^./, c => c.toLowerCase()) + " (" + soloCurto(w.f) + ")" : "busque um na waiver") });
+    if (w) w.usado = true;
   });
-  x.trocas.forEach(c => A.push({ tipo: "troca", txt: "Troque " + curtoPB(c.t.f.p) + " por " + curtoPB(c.b.p) + ", que está melhor: " + cmpCurto(c.b, c.t.f) +
-    (x.sig && c.b.time === x.sig && c.t.f.time !== x.sig ? " (e conta como franchise)" : "") }));
-  const envolvidos = new Set(x.trocas.map(c => c.b.id)); x.efet.forEach(t => { if (t.f) envolvidos.add(t.f.id); });
-  const dropaveis = x.banco.filter(f => !envolvidos.has(f.id) && !(x.sig && f.time === x.sig)).sort((a, b) => (a.nota == null ? -1 : a.nota) - (b.nota == null ? -1 : b.nota));
-  let vagas = x.vagas;
-  x.waiver.sup.slice(0, 3).forEach(w => {
-    const alvo = w.melhor.vago ? "a vaga de " + (SLOT_NOME[w.melhor.t.slot] || w.melhor.t.slot) + ", sem ninguém no banco" : curtoPB(w.melhor.t.f.p) + ": " + cmpCurto(w.f, w.melhor.t.f);
-    let como;
-    if (vagas > 0) { como = "Tem vaga no elenco: pegue " + curtoPB(w.f.p) + " na waiver"; vagas--; }
-    else { const d = dropaveis.shift(); como = "Pegue " + curtoPB(w.f.p) + " na waiver" + (d ? " dropando " + curtoPB(d.p) : "") + (x.cap ? " (liga de cap: o drop tem multa)" : ""); }
-    A.push({ tipo: "waiver", txt: como + ". Melhor que " + alvo + (w.subindo ? " · 📈 snap subindo" : "") + (w.daFranquia ? " · da sua franquia" : "") });
+  x.efet.filter(t => t.fica).forEach(t => {
+    const g = (x.pegar || []).find(g => g.tipo === "fica" && g.t === t), mot = motivoPB(t.f, x.statusDe);
+    if (g) A.push({ tipo: "prob", prio: 0, txt: curtoPB(t.f.p) + " (" + mot + ") não pontua e não tem outro franchise no banco: " + comoPegar(g.f).replace(/^./, c => c.toLowerCase()) + " (franchise, proj. " + n1(g.f.proj) + ") e escale no lugar dele" });
+    else A.push({ tipo: "olho", prio: 1, txt: "Deixe " + curtoPB(t.f.p) + " (" + mot + ") escalado: nos playoffs franchise conta mesmo sem jogar, e sem ele ficaria abaixo do mínimo (não tem outro franchise no banco nem na waiver)" });
   });
-  const q = x.efet.filter(t => t.f && t.f.p && x.statusDe(t.f.id, t.f.p) === "Questionable").map(t => nomeDe(t.f.p) + (t.f.ag ? " (" + diaDoJogo(t.f.ag.data) + ")" : ""));
-  if (q.length) A.push({ tipo: "olho", txt: "Questionable, confira antes do jogo: " + q.join(", ") });
-  return A;
+  (x.pegar || []).filter(g => g.tipo === "fr" || g.tipo === "frb").forEach(g => {
+    const lugar = g.t.f ? curtoPB(g.t.f.p) + " (proj. " + n1(g.t.f.proj) + ")" : "a vaga vazia";
+    A.push({ tipo: "prob", prio: 0, txt: "Franchise abaixo do mínimo: " + (g.tipo === "frb" ? "escale " + curtoPB(g.f.p) + ", do banco," : comoPegar(g.f).replace(/^./, c => c.toLowerCase()) + " e escale") + " no lugar de " + lugar + ". Projeção " + n1(g.f.proj) + "." });
+  });
+  x.trocas.forEach(c => A.push({ tipo: "troca", prio: 2, txt: "Troque " + curtoPB(c.t.f.p) + " por " + curtoPB(c.b.p) + ": " + cmpCurto(c.b, c.t.f) +
+    (c.t.f.voltou ? " (" + nomeDe(c.t.f.p) + " voltou de lesão: vale a média da temporada)" : "") + (x.sig && c.b.time === x.sig && c.t.f.time !== x.sig ? " · conta como franchise" : "") }));
+  x.waiver.sup.filter(w => !w.usado).slice(0, 3).forEach(w => {
+    const alvo = w.melhor.vago ? "a vaga de " + (SLOT_NOME[w.melhor.t.slot] || w.melhor.t.slot) : curtoPB(w.melhor.t.f.p) + ": " + cmpCurto(w.f, w.melhor.t.f);
+    A.push({ tipo: "waiver", prio: 3, txt: comoPegar(w.f) + ". Melhor que " + alvo + (w.subindo ? " · 📈 snap subindo" : "") + (w.daFranquia ? " · da sua franquia" : "") });
+  });
+  const vistos = new Set();
+  const q = x.efet.filter(t => t.f && t.f.p && !t.f.travado && x.statusDe(t.f.id, t.f.p) === "Questionable").map(t => { vistos.add(t.f.id); return nomeDe(t.f.p) + (t.f.ag ? " (" + diaDoJogo(t.f.ag.data) + ")" : ""); });
+  if (q.length) A.push({ tipo: "olho", prio: 4, txt: "Questionable, confira antes do jogo: " + q.join(", ") });
+  const dv = x.efet.filter(t => t.f && !t.f.travado && !vistos.has(t.f.id) && duvidaIdp(t.f, x.statusDe)).map(t => nomeDe(t.f.p) + " (" + (posDe(t.f.p)[0] || "IDP") + ", " + t.f.time + ")");
+  if (dv.length) A.push({ tipo: "olho", prio: 4, txt: "Não jogaram os últimos jogos do time e o Sleeper não projeta: confira se voltam, " + dv.join(", ") });
+  const vt = x.efet.filter(t => t.f && t.f.voltou && !t.f.travado && !forte(x.statusDe(t.f.id, t.f.p)) && t.f.proj > 0).map(t => nomeDe(t.f.p));
+  if (vt.length) A.push({ tipo: "olho", prio: 5, txt: "Voltando de lesão (comparado pela média da temporada e pela projeção): " + vt.join(", ") });
+  return A.sort((a, b) => a.prio - b.prio);
 }
 // no banco só aparece quem tem chance: entrou na sugestão, ou teve pelo menos 50% de snap no último jogo do time e tem média (temporada ou
-// últimos 3) de pelo menos 85% da do titular mais fraco das vagas em que cabe (mostra cerca de 1 em cada 3 reservas)
+// últimos 3) de pelo menos 85% da do titular mais fraco das vagas em que cabe (mostra cerca de 1 em cada 3 reservas). Com "banco inteiro", todos.
 function bancoVisivel(l) {
+  if (st.pbBanco) return l.banco;
   const env = new Set(l.trocas.map(c => c.b.id)); (l.efet || []).forEach(t => { if (t.f) env.add(t.f.id); });
   return l.banco.filter(f => {
     if (env.has(f.id)) return true;
     const refs = l.tit.filter(t => t.f && t.f.temp != null && cabeNoSlot(f.p, t.slot)).map(t => t.f.temp);
     const ref = refs.length ? Math.min(...refs) : null;
     const uj = f.u3[f.u3.length - 1];
-    const snapOk = f.def || f.k || !!(uj && uj.jogou && (uj.snap || 0) >= 50);
-    const ptsOk = ref == null || Math.max(f.temp || 0, f.l3 || 0) >= 0.85 * ref;
+    const snapOk = f.def || f.k || !!(uj && uj.jogou && (uj.snap || 0) >= 50) || (f.proj || 0) > 0 && ref != null && f.proj >= 0.85 * ref;
+    const ptsOk = ref == null || Math.max(f.temp || 0, f.l3 || 0, f.proj || 0) >= 0.85 * ref;
     return snapOk && ptsOk;
   });
 }
 const setaMed = (v, f) => v == null || f.temp == null ? "" : v >= f.temp + Math.max(2, 0.15 * f.temp) ? "▲" : v <= f.temp - Math.max(2, 0.15 * f.temp) ? "▼" : "";
-const CAB_PB = [["Jogador", ""], ["Jogo", ""], ["Temp.", "n c-temp"], ["Últ. 3", "n c-l3"], ["Última", "n c-ult"], ["Proj.", "n"], ["Snap J1", "n"], ["J2", "n"], ["J3", "n"]];
-function celulasPB(f, statusDe, extraNome) {
+const CAB_PB = [["Jogador", ""], ["Jogo", ""], ["Proj.", "n"], ["Temp.", "n c-temp"], ["Últ. 3", "n c-l3"], ["Última", "n c-ult"], ["Snap J1", "n"], ["J2", "n"], ["J3", "n"]];
+const CAB_MAIS = [["Pts J1", "n"], ["J2", "n"], ["J3", "n"], ["Uso últ. 3", "n"], ["Snap temp.", "n"], ["Jogos", "n"]];
+const cabPB = () => st.pbMais ? CAB_PB.concat(CAB_MAIS) : CAB_PB;
+function celulasPB(f, statusDe, extraNome, ptsSem) {
   const p = f.p, nome = f.def ? ((p.first_name || "") + " " + (p.last_name || "")).trim() : (p.full_name || nomeDe(p));
   const s = statusDe(f.id, p), tag = s ? el("span", { class: "tag " + (forte(s) ? "out" : "q"), text: NAO_CONTA[s] || (s === "Questionable" ? "Q" : String(s).toUpperCase()) }) : null;
-  const tds = [el("td", {}, nome, tag ? " " : "", tag, el("span", { class: "pos", text: [posDe(p).join("/"), p.team || "sem time"].join(" · ") + (extraNome || "") }))];
+  const tVolta = f.voltou && !forte(s) ? el("span", { class: "tag q", text: "VOLTOU" }) : null;
+  const tds = [el("td", {}, nome, tag ? " " : "", tag, tVolta ? " " : "", tVolta, el("span", { class: "pos", text: [posDe(p).join("/"), p.team || "sem time"].join(" · ") + (extraNome || "") }))];
   const tdJ = el("td", { class: f.bye ? "bad" : "" }, jogoTxt(f));
-  if (f.rk) tdJ.appendChild(el("span", { class: f.rk.pos <= 8 ? "bom" : f.rk.pos >= 25 ? "ruim" : "pos", text: " " + f.rk.pos + "º" }));
+  if (f.travado) tdJ.appendChild(el("span", { class: "pos", text: " · jogou" + (ptsSem && ptsSem[f.id] != null ? ": " + num(ptsSem[f.id]) : "") }));
+  else if (f.rk) tdJ.appendChild(el("span", { class: f.rk.pos <= 8 ? "bom" : f.rk.pos >= 25 ? "ruim" : "pos", text: " " + f.rk.pos + "º" }));
   tds.push(tdJ);
-  const med = (v, cls, extra) => { const a = setaMed(v, f); return el("td", { class: "n " + cls }, v != null ? num(v) : "—", extra || "", a ? el("span", { class: a === "▲" ? "sobe" : "desce", text: " " + a }) : null); };
-  tds.push(el("td", { class: "n c-temp", text: f.temp != null ? num(f.temp) : "—" }));
+  tds.push(el("td", { class: "n" + (f.proj === 0 ? " bad" : " pos"), text: n1(f.proj) }));
+  const med = (v, cls, extra) => { const a = setaMed(v, f); return el("td", { class: "n " + cls }, n1(v), extra || "", a ? el("span", { class: a === "▲" ? "sobe" : "desce", text: " " + a }) : null); };
+  tds.push(el("td", { class: "n c-temp", text: n1(f.temp) }));
   tds.push(med(f.l3, "c-l3", f.l3 != null && f.j3 < 3 ? el("span", { class: "pos", text: " " + f.j3 + "j" }) : ""));
   tds.push(med(f.ult, "c-ult"));
-  tds.push(el("td", { class: "n pos", text: f.proj != null ? num(f.proj) : "—" }));
   const sn = f.u3.map(j => f.def || f.k ? null : j.jogou ? j.snap : -1);
   while (sn.length < 3) sn.unshift(undefined);
   sn.forEach((x, i) => tds.push(el("td", { class: "n" + (x != null && x >= 0 && x < 40 ? " pos" : "") }, x === undefined ? "" : x == null ? "—" : x < 0 ? "—" : x + "%",
     i === 2 && !f.def && !f.k && setaSnap(f) ? el("span", { class: setaSnap(f) === " ↑" ? "sobe" : "desce", text: setaSnap(f) }) : null)));
+  if (st.pbMais) {
+    const pj = f.u3.map(j => j.jogou ? j.pts : -1); while (pj.length < 3) pj.unshift(undefined);
+    pj.forEach(x => tds.push(el("td", { class: "n", text: x === undefined ? "" : x < 0 ? "—" : num(x) })));
+    tds.push(el("td", { class: "n", title: usoRotulo(f) }, f.uso3 != null ? num(f.uso3) : "—", f.uso3 != null && usoRotulo(f) ? el("span", { class: "pos", text: " " + usoRotulo(f) }) : null));
+    tds.push(el("td", { class: "n", text: f.def || f.k || f.snapT == null ? "—" : Math.round(f.snapT) + "%" }));
+    tds.push(el("td", { class: "n", text: f.J + "/" + f.jogos.length }));
+  }
   return tds;
 }
 function tabelaPB(l) {
   const marcados = new Set(); l.trocas.forEach(x => { marcados.add(x.b.id); marcados.add(x.t.f.id); }); (l.efet || []).forEach(t => { if ("saiu" in t) { if (t.f) marcados.add(t.f.id); if (t.saiu) marcados.add(t.saiu.id); } });
-  const thead = el("thead", {}, el("tr", {}, ...CAB_PB.map(([h, c], i) => el("th", { class: c, text: i === 0 ? "Vaga · jogador" : h }))));
+  const CAB = cabPB();
+  const thead = el("thead", {}, el("tr", {}, ...CAB.map(([h, c], i) => el("th", { class: c, text: i === 0 ? "Vaga · jogador" : h }))));
   const tbody = el("tbody");
   const linha = (vaga, f, bn, sep) => {
     const tr = el("tr", { class: [bn ? "bn" : "", sep ? "sep" : "", f && marcados.has(f.id) ? "sug" : ""].filter(Boolean).join(" ") });
-    if (!f || !f.p) { tr.appendChild(el("td", {}, el("span", { class: "vaga-in", text: vaga }), el("span", { class: "bad", text: "VAZIO" }))); for (let i = 1; i < CAB_PB.length; i++) tr.appendChild(el("td", { text: "" })); tbody.appendChild(tr); return; }
-    const tds = celulasPB(f, l.statusDe);
+    if (!f || !f.p) { tr.appendChild(el("td", {}, el("span", { class: "vaga-in", text: vaga }), el("span", { class: "bad", text: "VAZIO" }))); for (let i = 1; i < CAB.length; i++) tr.appendChild(el("td", { text: "" })); tbody.appendChild(tr); return; }
+    const tds = celulasPB(f, l.statusDe, "", l.ptsSem);
     tds[0].insertBefore(el("span", { class: "vaga-in", text: vaga }), tds[0].firstChild);
     tds.forEach(td => tr.appendChild(td));
     tbody.appendChild(tr);
@@ -2148,24 +2275,26 @@ function tabelaPB(l) {
   const vis = bancoVisivel(l);
   vis.forEach((f, i) => linha("BN", f, true, i === 0));
   const box = el("div", {}, el("div", { class: "tbl pbt jog" }, el("table", {}, thead, tbody)));
-  if (l.banco.length > vis.length) box.appendChild(el("p", { class: "foot", text: (l.banco.length - vis.length) + " reserva" + (l.banco.length - vis.length > 1 ? "s" : "") + " com pouco snap ou poucos pontos não aparece" + (l.banco.length - vis.length > 1 ? "m" : "") + "." }));
+  if (l.banco.length > vis.length) box.appendChild(el("p", { class: "foot", text: (l.banco.length - vis.length) + " reserva" + (l.banco.length - vis.length > 1 ? "s" : "") + " com pouco snap e poucos pontos escondido" + (l.banco.length - vis.length > 1 ? "s" : "") + " (botão \"Banco inteiro\" lá em cima mostra todos)." }));
   return box;
 }
 function blocoWaiverPB(l) {
   const w = l.waiver, box = el("div", {});
-  if (!w.sup.length) {
-    const perto = w.outros.slice(0, 2).map(x => nomeDe(x.f.p) + " (" + soloCurto(x.f) + ", perto de " + nomeDe(x.perto.t.f.p) + ")");
-    box.appendChild(el("p", { class: "foot", text: "💡 Waiver: ninguém livre é melhor que a sua escalação." + (perto.length ? " Mais perto: " + perto.join("; ") + "." : "") }));
-    return box;
-  }
-  box.appendChild(el("div", { class: "pb-cmp" }, el("b", { text: "💡 Waiver" }), " · livres melhores que alguém da sua escalação" + (l.vagas > 0 ? " · você tem " + l.vagas + (l.vagas > 1 ? " vagas" : " vaga") + " no elenco" : " · elenco cheio: teria que dropar" + (l.cap ? " (cap: multa)" : ""))));
-  const thead = el("thead", {}, el("tr", {}, ...CAB_PB.map(([h, c]) => el("th", { class: c, text: h })), el("th", { text: "Melhor que" })));
+  const kd = (l.pegar || []);
+  const lista = kd.map(g => ({ f: g.f, alvo: (g.tipo === "fr" ? "franchise · no lugar de " : g.mesmoTime ? "vai " + (g.t.slot === "K" ? "chutar" : "jogar") + " pelo " + g.f.time + " · no lugar de " : "no lugar de ") + (g.t.saiu && g.t.saiu.p ? nomeDe(g.t.saiu.p) : g.t.f && g.t.f.p ? nomeDe(g.t.f.p) : "vaga vazia") }))
+    .concat(w.sup.map(x => ({ f: x.f, extra: (x.subindo ? " · 📈 snap subindo" : "") + (x.daFranquia ? " · da sua franquia" : ""),
+      alvo: x.melhor.vago ? "a vaga de " + (SLOT_NOME[x.melhor.t.slot] || x.melhor.t.slot) + " (ninguém no banco)" : "melhor que " + nomeDe(x.melhor.t.f.p) + (x.melhor.t.saiu ? " (entraria do banco)" : "") + ": " + cmpCurto(x.f, x.melhor.t.f) })))
+    .concat(w.outros.map(x => ({ f: x.f, perto: true, alvo: "não supera; mais perto de " + nomeDe(x.perto.t.f.p) + ": " + cmpCurto(x.f, x.perto.t.f) })));
+  box.appendChild(el("div", { class: "pb-cmp" }, el("b", { text: "💡 Waiver" }), (kd.length + w.sup.length ? " · livres que entram na sua escalação" : " · ninguém livre é melhor que a sua escalação") +
+    (l.vagas > 0 ? " · você tem " + l.vagas + (l.vagas > 1 ? " vagas" : " vaga") + " no elenco" : " · elenco cheio: teria que dropar" + (l.cap ? " (cap: multa)" : ""))));
+  if (!lista.length) return box;
+  const CAB = cabPB();
+  const thead = el("thead", {}, el("tr", {}, ...CAB.map(([h, c]) => el("th", { class: c, text: h })), el("th", { text: "Entra" })));
   const tbody = el("tbody");
-  w.sup.forEach(x => {
-    const tr = el("tr", {});
-    celulasPB(x.f, l.statusDe, (x.subindo ? " · 📈 snap subindo" : "") + (x.daFranquia ? " · da sua franquia" : "")).forEach(td => tr.appendChild(td));
-    const t = x.melhor.t;
-    tr.appendChild(el("td", { class: "cmp" }, x.melhor.vago ? "a vaga de " + (SLOT_NOME[t.slot] || t.slot) + " (ninguém no banco)" : nomeDe(t.f.p) + (t.saiu ? " (entraria do banco)" : "") + ": " + cmpCurto(x.f, t.f)));
+  lista.forEach(x => {
+    const tr = el("tr", { class: x.perto ? "bn" : "" });
+    celulasPB(x.f, l.statusDe, x.extra || "", l.ptsSem).forEach(td => tr.appendChild(td));
+    tr.appendChild(el("td", { class: "cmp" + (x.perto ? " pos" : "") , text: x.alvo }));
     tbody.appendChild(tr);
   });
   box.appendChild(el("div", { class: "tbl pbt jog" }, el("table", {}, thead, tbody)));
@@ -2182,76 +2311,88 @@ function cabecaLigaPB(l) {
       l.camp ? el("span", { class: "foot", text: "você: " + recorde(l.camp) }) : null,
       frTxt ? el("span", { class: "foot", text: frTxt }) : null)));
 }
-function comparacaoPB(l, body) {
+// uma linha: como você está contra o adversário (ou os rivais), com a escalação já com as sugestões
+function vereditoPB(l) {
+  const ef = l.eu.l3Ef != null ? l.eu.l3Ef : l.eu.l3, pj = l.eu.projEf != null ? l.eu.projEf : l.eu.proj, sug = l.eu.l3Ef != null && Math.abs(l.eu.l3Ef - l.eu.l3) > 0.05;
   if (l.rivais && l.rivais.length) {
-    const comEf = l.eu.l3Ef != null && Math.abs(l.eu.l3Ef - l.eu.l3) > 0.05;
-    const todos = l.rivais.map(x => Object.assign({ eu: false }, x)).concat([{ nome: "Você", eu: true, temp: l.eu.temp, l3: l.eu.l3, camp: l.camp }]).sort((a, b) => b.l3 - a.l3);
-    const pos = todos.findIndex(x => x.eu) + 1, vagas = l.rivais.length >= 5 ? 2 : 1;
-    const posEf = comEf ? 1 + l.rivais.filter(x => x.l3 > l.eu.l3Ef).length : null;
-    body.appendChild(el("div", { class: "pb-cmp" }, (l.regra ? "Regra: " + l.regra + ". " : "") + "Pela soma dos titulares nos últimos 3 jogos você está em ", el("b", { class: pos <= vagas ? "bom" : "ruim", text: pos + "º de " + todos.length }),
-      comEf ? el("span", {}, "; com as sugestões iria a " + num(l.eu.l3Ef) + " (", el("b", { class: posEf <= vagas ? "bom" : "ruim", text: posEf + "º" }), ")") : null, "."));
-    if (comEf) todos.push({ nome: "Você, com as sugestões", eu: true, ef: true, temp: l.eu.tempEf, l3: l.eu.l3Ef });
-    todos.sort((a, b) => b.l3 - a.l3);
-    const tb = el("tbody");
-    todos.forEach(x => tb.appendChild(el("tr", { class: x.eu ? "sug" : "" }, el("td", { class: "n", text: x.ef ? "" : (todos.filter(y => !y.ef).indexOf(x) + 1) + "º" }),
-      el("td", {}, x.eu ? el("b", { text: x.nome }) : x.nome + (x.gm ? " (@" + x.gm + ")" : ""), x.camp ? el("span", { class: "pos", text: " " + recorde(x.camp) }) : null),
-      el("td", { class: "n c-l3", text: num(x.l3) }), el("td", { class: "n c-temp", text: num(x.temp) }))));
-    body.appendChild(el("div", { class: "tbl pbt" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", { class: "n", text: "" }), el("th", { text: "Time (escalação de agora)" }), el("th", { class: "n c-l3", text: "Soma últ. 3" }), el("th", { class: "n c-temp", text: "Soma temp." }))), tb)));
+    const vagas = l.rivais.length >= 5 ? 2 : 1, pos = 1 + l.rivais.filter(x => x.l3 > ef).length, posP = 1 + l.rivais.filter(x => x.proj > pj).length;
+    return el("div", { class: "pb-ver" }, "Pela soma dos últ. 3 você fica em ", el("b", { class: pos <= vagas ? "bom" : "ruim", text: pos + "º de " + (l.rivais.length + 1) }),
+      " · pela projeção, ", el("b", { class: posP <= vagas ? "bom" : "ruim", text: posP + "º" }), " (passa" + (vagas > 1 ? "m " + vagas : " 1") + ")" + (sug ? ", já com as sugestões." : "."));
   }
   if (l.opp) {
-    const ef = l.eu.l3Ef != null && Math.abs(l.eu.l3Ef - l.eu.l3) > 0.05;
-    body.appendChild(el("div", { class: "pb-cmp" }, "Soma dos titulares (você × adversário) · ", el("span", { class: "c-temp", text: "temporada " }),
-      el("b", { class: l.eu.temp >= l.opp.temp ? "bom" : "ruim", text: num(l.eu.temp) + " × " + num(l.opp.temp) }), " · ", el("span", { class: "c-l3", text: "últimos 3 " }),
-      el("b", { class: l.eu.l3 >= l.opp.l3 ? "bom" : "ruim", text: num(l.eu.l3) + " × " + num(l.opp.l3) }),
-      ef ? el("div", {}, "Com as sugestões: ", el("span", { class: "c-temp", text: "temporada " }), el("b", { class: l.eu.tempEf >= l.opp.temp ? "bom" : "ruim", text: num(l.eu.tempEf) }),
-        " · ", el("span", { class: "c-l3", text: "últimos 3 " }), el("b", { class: l.eu.l3Ef >= l.opp.l3 ? "bom" : "ruim", text: num(l.eu.l3Ef) })) : null));
+    const lado = (a, b) => el("b", { class: a >= b ? "bom" : "ruim", text: num(a) + " × " + num(b) });
+    const fav = (ef >= l.opp.l3) + (pj >= l.opp.proj);
+    return el("div", { class: "pb-ver" }, el("b", { text: fav === 2 ? "Favorito" : fav === 0 ? "Azarão" : "Jogo parelho" }), " · soma dos últ. 3 ", lado(ef, l.opp.l3), " · projeção ", lado(pj, l.opp.proj), sug ? " (você já com as sugestões)" : "");
   }
+  return null;
 }
+function comparacaoPB(l, body) {
+  const comEf = l.eu.l3Ef != null && Math.abs(l.eu.l3Ef - l.eu.l3) > 0.05;
+  const linhas = l.rivais && l.rivais.length ? l.rivais.map(x => Object.assign({ eu: false }, x)) : l.opp ? [Object.assign({ eu: false }, l.opp)] : [];
+  if (!linhas.length) return;
+  if (l.regra) body.appendChild(el("p", { class: "foot", text: "Regra: " + l.regra + "." }));
+  linhas.push({ nome: "Você", eu: true, temp: l.eu.temp, l3: l.eu.l3, proj: l.eu.proj, camp: l.camp });
+  if (comEf) linhas.push({ nome: "Você, com as sugestões", eu: true, ef: true, temp: l.eu.tempEf, l3: l.eu.l3Ef, proj: l.eu.projEf });
+  linhas.sort((a, b) => b.l3 - a.l3);
+  const tb = el("tbody");
+  linhas.forEach(x => tb.appendChild(el("tr", { class: x.eu ? "sug" : "" },
+    el("td", {}, x.eu ? el("b", { text: x.nome }) : x.nome + (x.gm ? " (@" + x.gm + ")" : ""), x.camp ? el("span", { class: "pos", text: " " + recorde(x.camp) }) : null),
+    el("td", { class: "n", text: n1(x.proj) }), el("td", { class: "n c-l3", text: num(x.l3) }), el("td", { class: "n c-temp", text: num(x.temp) }))));
+  body.appendChild(el("div", { class: "tbl pbt" }, el("table", {}, el("thead", {}, el("tr", {}, el("th", { text: "Titulares de agora (soma)" }), el("th", { class: "n", text: "Proj." }), el("th", { class: "n c-l3", text: "Últ. 3" }), el("th", { class: "n c-temp", text: "Temp." }))), tb)));
+}
+// Um cartão por liga, na ordem do Sleeper: resumo curto e assertivo (o que fazer, em ordem de prioridade) e "Destrinchar a liga" com tudo
+// (comparação, todas as sugestões, elenco com mais estatísticas, waiver). Pedido do Trajano, 19/12/2026.
 function desenharPB(r) {
   const box = $("resultado"); box.textContent = "";
-  const vista = st.pbVista || "sug";
+  st.pbAbertas = st.pbAbertas || new Set();
   const jogando = r.ligas.filter(l => !l.folga), folgas = r.ligas.filter(l => l.folga);
-  const comProb = jogando.filter(l => l.acoes.some(a => a.tipo === "prob")).length;
-  const comTroca = jogando.filter(l => l.trocas.length).length, comWv = jogando.filter(l => l.waiver.sup.length).length;
+  const comProb = jogando.filter(l => l.acoes.some(a => a.prio <= 1)).length;
+  const comTroca = jogando.filter(l => l.trocas.length).length, comWv = jogando.filter(l => l.waiver.sup.length || (l.pegar || []).length).length;
   box.appendChild(el("div", { class: "summary" },
     el("span", { class: "count", text: "🏆 " + r.ligas.length + (r.ligas.length === 1 ? " liga viva" : " ligas vivas") }),
     el("span", { class: "pill ok", text: jogando.length + " jogando na semana " + r.semana }),
     folgas.length ? el("span", { class: "pill info", text: folgas.length + " de folga" }) : null,
-    el("span", { class: "pill " + (comProb ? "wo" : "ok"), text: "🚨 " + comProb + " com titular que não joga" }),
+    el("span", { class: "pill " + (comProb ? "wo" : "ok"), text: "🚨 " + comProb + " com o que arrumar" }),
     el("span", { class: "pill warn", text: "🔁 " + comTroca + " com troca" }),
-    el("span", { class: "pill info", text: "➕ " + comWv + " com waiver" }),
-    el("span", { class: "foot", text: "médias até a semana " + r.ultima + " · " + r.quando })));
-  const bt = (id, txt) => { const b = el("button", { class: "btn" + (vista === id ? "" : " ghost"), type: "button", text: txt }); b.addEventListener("click", () => { st.pbVista = id; desenharPB(r); }); return b; };
-  box.appendChild(el("div", { class: "toolbar", style: "margin:8px 0" }, bt("sug", "📋 Sugestões"), bt("det", "📊 Ligas em detalhe")));
+    el("span", { class: "pill info", text: "➕ " + comWv + " com waiver" })));
+  box.appendChild(el("p", { class: "foot", text: "Lido agora do Sleeper (" + r.quando + "): lesões, projeção da semana " + r.semana + " e quem já jogou. Médias até a semana " + r.ultima + ". Jogo já começado não entra nas sugestões." }));
+  const tg = (on, txt, fn) => { const b = el("button", { class: "btn" + (on ? "" : " ghost"), type: "button", text: txt }); b.addEventListener("click", fn); return b; };
+  const todasAbertas = r.ligas.length && r.ligas.every(l => st.pbAbertas.has(l.id));
+  box.appendChild(el("div", { class: "toolbar", style: "margin:8px 0" },
+    tg(todasAbertas, todasAbertas ? "Fechar todas" : "Destrinchar todas", () => { if (todasAbertas) st.pbAbertas.clear(); else r.ligas.forEach(l => st.pbAbertas.add(l.id)); desenharPB(r); }),
+    tg(!!st.pbMais, "📊 Mais estatísticas", () => { st.pbMais = !st.pbMais; desenharPB(r); }),
+    tg(!!st.pbBanco, "Banco inteiro", () => { st.pbBanco = !st.pbBanco; desenharPB(r); })));
+  if (r.erroProj) box.appendChild(el("p", { class: "status err", text: "Sem a projeção do Sleeper (" + r.erroProj + "): sem como ver quem foi trocado de titular." }));
   if (r.erroAgenda) box.appendChild(el("p", { class: "status err", text: "Sem o calendário da NFL (" + r.erroAgenda + "): sem adversário e sem o quanto ele cede." }));
   if (r.erros.length) box.appendChild(el("p", { class: "status err", text: "Não consegui ler: " + r.erros.join(", ") + (r.erroLiga ? " (" + r.erroLiga + ")" : "") + ". " + DICA_LIMITE }));
   if (avisoSemana(r.semana)) box.appendChild(el("p", { class: "status err", text: avisoSemana(r.semana) }));
-  if (vista === "sug") {
-    box.appendChild(el("p", { class: "foot", text: "🚨 titular que não joga · 🔁 troque por alguém do banco que está melhor (média da temporada e dos últimos 3 maiores) · ➕ waiver · 👀 de olho. Tudo sem deixar as franchises abaixo do mínimo." }));
-    const semNada = [];
-    for (const l of jogando) {
-      if (!l.acoes.length) { semNada.push(l.nome); continue; }
-      const body = el("div", { class: "card-b" }); body.appendChild(listaAcoes(l.acoes));
-      box.appendChild(el("article", { class: "card" }, cabecaLigaPB(l), body));
+  for (const l of r.ligas) {
+    const body = el("div", { class: "card-b" });
+    if (l.folga) body.appendChild(el("p", { class: "foot", text: "😴 Você já está na próxima rodada: a escalação desta semana não conta. Jogo na semana " + l.proxima + "." }));
+    else {
+      const v = vereditoPB(l); if (v) body.appendChild(v);
+      const obrig = l.acoes.filter(a => a.prio === 0), resto = l.acoes.filter(a => a.prio > 0);
+      const resumo = obrig.concat(resto.slice(0, Math.max(0, 3 - obrig.length)));
+      if (resumo.length) body.appendChild(listaAcoes(resumo));
+      else body.appendChild(el("p", { class: "pb-ok", text: "✅ Escalação certa: ninguém no banco ou na waiver é melhor que os titulares." }));
+      if (l.acoes.length > resumo.length) body.appendChild(el("p", { class: "foot", text: "+" + (l.acoes.length - resumo.length) + " no detalhe." }));
     }
-    if (semNada.length) box.appendChild(el("p", { class: "foot", text: "✅ Nada a fazer: " + semNada.join(", ") + "." }));
-    if (folgas.length) box.appendChild(el("p", { class: "foot", text: "😴 De folga nesta semana: " + folgas.map(l => l.nome).join(", ") + "." }));
-  } else {
-    box.appendChild(el("p", { class: "foot" }, "Cores: ", el("span", { class: "c-temp", text: "Temp. = média da temporada" }), " · ", el("span", { class: "c-l3", text: "Últ. 3 = média dos últimos 3 jogos" }), " · ",
-      el("span", { class: "c-ult", text: "Última = último jogo" }), " · ", el("span", { class: "sobe", text: "▲" }), "/", el("span", { class: "desce", text: "▼" }), " acima/abaixo da média da temporada · Jogo: nº = quanto o adversário cede à posição (", el("span", { class: "bom", text: "até 8º, bom" }), ", ", el("span", { class: "ruim", text: "25º em diante, ruim" }), ") · Snap J1 a J3 = % nos 3 últimos jogos (J3 = o mais recente). Linhas marcadas = sugestões."));
-    for (const l of r.ligas) {
-      const body = el("div", { class: "card-b" });
-      if (l.folga) {
-        body.appendChild(el("p", { class: "foot", text: "Você já está na próxima rodada: a escalação desta semana não conta. Jogo na semana " + l.proxima + "." }));
-        const d = el("details", { class: "all" }, el("summary", { text: "Ver o elenco com as médias" })); d.appendChild(tabelaPB(l)); body.appendChild(d);
-        box.appendChild(el("article", { class: "card" }, cabecaLigaPB(l), body)); continue;
-      }
-      comparacaoPB(l, body);
-      if (l.acoes.length) body.appendChild(listaAcoes(l.acoes));
-      body.appendChild(tabelaPB(l));
-      body.appendChild(blocoWaiverPB(l));
-      box.appendChild(el("article", { class: "card" }, cabecaLigaPB(l), body));
-    }
+    const d = el("details", { class: "pb-det" }, el("summary", { text: l.folga ? "Ver o elenco com as médias" : "🔎 Destrinchar a liga" }));
+    if (st.pbAbertas.has(l.id)) d.open = true;
+    let feito = false;
+    const encher = () => {
+      if (feito) return; feito = true;
+      if (!l.folga) { comparacaoPB(l, d); if (l.acoes.length) { d.appendChild(el("div", { class: "pb-cmp", style: "margin-top:8px" }, el("b", { text: "Todas as sugestões" }))); d.appendChild(listaAcoes(l.acoes)); } }
+      d.appendChild(el("p", { class: "foot", style: "margin-top:8px" }, "Elenco · ", el("span", { class: "c-temp", text: "Temp. = média da temporada" }), " · ", el("span", { class: "c-l3", text: "Últ. 3 = média dos últimos 3 jogos do time" }), " · ",
+        el("span", { class: "c-ult", text: "Última" }), " · ", el("span", { class: "sobe", text: "▲" }), "/", el("span", { class: "desce", text: "▼" }), " acima/abaixo da temporada · nº no Jogo = quanto o adversário cede à posição (",
+        el("span", { class: "bom", text: "até 8º, bom" }), ", ", el("span", { class: "ruim", text: "25º em diante, ruim" }), ")" + (st.pbMais ? " · Uso = toques + alvos (RB/WR/TE), passes (QB), tackles (IDP), chutes (K) por jogo" : "") + "."));
+      d.appendChild(tabelaPB(l));
+      if (!l.folga) d.appendChild(blocoWaiverPB(l));
+    };
+    if (d.open) encher();
+    d.addEventListener("toggle", () => { if (d.open) { st.pbAbertas.add(l.id); encher(); } else st.pbAbertas.delete(l.id); });
+    body.appendChild(d);
+    box.appendChild(el("article", { class: "card" + (l.folga || !l.acoes.some(a => a.prio <= 2) ? " pb-leve" : "") }, cabecaLigaPB(l), body));
   }
   if (r.briga.length) box.appendChild(el("p", { class: "foot", text: "Ainda na temporada regular, fora dos classificados de agora: " + r.briga.join(", ") + "." }));
   if (r.fora.length) box.appendChild(el("p", { class: "foot", text: "Fora dos playoffs ou eliminado (não aparecem): " + r.fora.length + (r.fora.length > 1 ? " ligas." : " liga.") }));
