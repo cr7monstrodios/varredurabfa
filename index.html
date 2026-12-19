@@ -2163,7 +2163,7 @@ function acoesPB(x) {
   x.frItens.forEach(i => A.push({ tipo: i.tipo === "wo" ? "prob" : "olho", prio: i.tipo === "wo" ? 0 : 4, txt: i.txt }));
   const envolvidos = new Set(x.trocas.map(c => c.b.id)); x.efet.forEach(t => { if (t.f) envolvidos.add(t.f.id); });
   (x.pegar || []).forEach(g => { envolvidos.add(g.f.id); if (g.t.f) envolvidos.add(g.t.f.id); });
-  const dropaveis = x.banco.filter(f => !envolvidos.has(f.id) && !(x.sig && f.time === x.sig) && !f.travado && f.p.years_exp !== 0)   // rookie não é sugerido para drop (dynasty).sort((a, b) => (a.nota == null ? -1 : a.nota) - (b.nota == null ? -1 : b.nota));
+  const dropaveis = x.banco.filter(f => !envolvidos.has(f.id) && !(x.sig && f.time === x.sig) && !f.travado && f.p.years_exp !== 0 && !posDe(f.p).includes("QB"))   // rookie e QB não são sugeridos para drop.sort((a, b) => (a.nota == null ? -1 : a.nota) - (b.nota == null ? -1 : b.nota));
   let vagas = x.vagas;
   const comoPegar = (f, preferido) => {
     if (vagas > 0) { vagas--; return "Tem vaga no elenco: pegue " + curtoPB(f.p) + " na waiver"; }
