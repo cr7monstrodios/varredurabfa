@@ -2163,11 +2163,11 @@ function acoesPB(x) {
   x.frItens.forEach(i => A.push({ tipo: i.tipo === "wo" ? "prob" : "olho", prio: i.tipo === "wo" ? 0 : 4, txt: i.txt }));
   const envolvidos = new Set(x.trocas.map(c => c.b.id)); x.efet.forEach(t => { if (t.f) envolvidos.add(t.f.id); });
   (x.pegar || []).forEach(g => { envolvidos.add(g.f.id); if (g.t.f) envolvidos.add(g.t.f.id); });
-  const dropaveis = x.banco.filter(f => !envolvidos.has(f.id) && !(x.sig && f.time === x.sig) && !f.travado).sort((a, b) => (a.nota == null ? -1 : a.nota) - (b.nota == null ? -1 : b.nota));
+  const dropaveis = x.banco.filter(f => !envolvidos.has(f.id) && !(x.sig && f.time === x.sig) && !f.travado && f.p.years_exp !== 0)   // rookie não é sugerido para drop (dynasty).sort((a, b) => (a.nota == null ? -1 : a.nota) - (b.nota == null ? -1 : b.nota));
   let vagas = x.vagas;
   const comoPegar = (f, preferido) => {
     if (vagas > 0) { vagas--; return "Tem vaga no elenco: pegue " + curtoPB(f.p) + " na waiver"; }
-    let d = preferido && preferido.p && !(x.sig && preferido.time === x.sig) ? preferido : null;
+    let d = preferido && preferido.p && (!(x.sig && preferido.time === x.sig) || f.time === preferido.time) ? preferido : null;
     if (d) { const i = dropaveis.indexOf(d); if (i >= 0) dropaveis.splice(i, 1); } else d = dropaveis.shift();
     return "Pegue " + curtoPB(f.p) + " na waiver" + (d ? " dropando " + curtoPB(d.p) : "") + (x.cap ? " (cap: o drop tem multa)" : "");
   };
@@ -2180,7 +2180,7 @@ function acoesPB(x) {
     const g = pegarDaVaga.get(t);
     if (g) {
       A.push({ tipo: "prob", prio: 0, txt: comoPegar(g.f, ["K", "DEF"].includes(t.slot) ? s : null) + " e escale no lugar de " + (s && s.p ? curtoPB(s.p) : "ninguém") + ". " +
-        (g.mesmoTime ? "É quem vai " + (t.slot === "K" ? "chutar" : "jogar") + " pelo " + g.f.time + ": o Sleeper projeta " + n1(s.proj) + " para " + nomeDe(s.p) + " e " + n1(g.f.proj) + " para " + nomeDe(g.f.p) + "."
+        (g.mesmoTime ? "O Sleeper tirou a projeção de " + nomeDe(s.p) + " (0): " + nomeDe(g.f.p) + " é quem " + (t.slot === "K" ? "chuta" : "joga") + " pelo " + g.f.time + " agora."
           : "Projeção " + n1(g.f.proj) + (s && s.p ? " (" + nomeDe(s.p) + ": " + mot + ")" : "") + ".") + (x.sig && g.f.time === x.sig ? " Conta como franchise." : "") });
       return;
     }
@@ -2252,7 +2252,7 @@ function celulasPB(f, statusDe, extraNome, ptsSem) {
   if (st.pbMais) {
     const pj = f.u3.map(j => j.jogou ? j.pts : -1); while (pj.length < 3) pj.unshift(undefined);
     pj.forEach(x => tds.push(el("td", { class: "n", text: x === undefined ? "" : x < 0 ? "—" : num(x) })));
-    tds.push(el("td", { class: "n", title: usoRotulo(f) }, f.uso3 != null ? num(f.uso3) : "—", f.uso3 != null && usoRotulo(f) ? el("span", { class: "pos", text: " " + usoRotulo(f) }) : null));
+    tds.push(el("td", { class: "n", title: usoRotulo(f), text: f.uso3 != null ? num(f.uso3) : "—" }));
     tds.push(el("td", { class: "n", text: f.def || f.k || f.snapT == null ? "—" : Math.round(f.snapT) + "%" }));
     tds.push(el("td", { class: "n", text: f.J + "/" + f.jogos.length }));
   }
@@ -2371,21 +2371,22 @@ function desenharPB(r) {
     if (l.folga) body.appendChild(el("p", { class: "foot", text: "😴 Você já está na próxima rodada: a escalação desta semana não conta. Jogo na semana " + l.proxima + "." }));
     else {
       const v = vereditoPB(l); if (v) body.appendChild(v);
-      const obrig = l.acoes.filter(a => a.prio === 0), resto = l.acoes.filter(a => a.prio > 0);
-      const resumo = obrig.concat(resto.slice(0, Math.max(0, 3 - obrig.length)));
-      if (resumo.length) body.appendChild(listaAcoes(resumo));
-      else body.appendChild(el("p", { class: "pb-ok", text: "✅ Escalação certa: ninguém no banco ou na waiver é melhor que os titulares." }));
-      if (l.acoes.length > resumo.length) body.appendChild(el("p", { class: "foot", text: "+" + (l.acoes.length - resumo.length) + " no detalhe." }));
+      const obrig = l.acoes.filter(a => a.prio === 0), resto = l.acoes.filter(a => a.prio > 0 && a.prio < 5);
+      l.resumo = obrig.concat(resto.slice(0, Math.max(0, 3 - obrig.length)));
+      if (l.resumo.length) body.appendChild(listaAcoes(l.resumo));
+      else if (!l.acoes.some(a => a.prio <= 3)) body.appendChild(el("p", { class: "pb-ok", text: "✅ Escalação certa: ninguém no banco ou na waiver é melhor que os titulares." }));
+      if (l.acoes.length > l.resumo.length) body.appendChild(el("p", { class: "foot", text: "+" + (l.acoes.length - l.resumo.length) + " no detalhe." }));
     }
     const d = el("details", { class: "pb-det" }, el("summary", { text: l.folga ? "Ver o elenco com as médias" : "🔎 Destrinchar a liga" }));
     if (st.pbAbertas.has(l.id)) d.open = true;
     let feito = false;
     const encher = () => {
       if (feito) return; feito = true;
-      if (!l.folga) { comparacaoPB(l, d); if (l.acoes.length) { d.appendChild(el("div", { class: "pb-cmp", style: "margin-top:8px" }, el("b", { text: "Todas as sugestões" }))); d.appendChild(listaAcoes(l.acoes)); } }
+      const mais = l.folga ? [] : l.acoes.filter(a => !(l.resumo || []).includes(a));
+      if (!l.folga) { comparacaoPB(l, d); if (mais.length) { d.appendChild(el("div", { class: "pb-cmp", style: "margin-top:8px" }, el("b", { text: "Mais sugestões" }))); d.appendChild(listaAcoes(mais)); } }
       d.appendChild(el("p", { class: "foot", style: "margin-top:8px" }, "Elenco · ", el("span", { class: "c-temp", text: "Temp. = média da temporada" }), " · ", el("span", { class: "c-l3", text: "Últ. 3 = média dos últimos 3 jogos do time" }), " · ",
         el("span", { class: "c-ult", text: "Última" }), " · ", el("span", { class: "sobe", text: "▲" }), "/", el("span", { class: "desce", text: "▼" }), " acima/abaixo da temporada · nº no Jogo = quanto o adversário cede à posição (",
-        el("span", { class: "bom", text: "até 8º, bom" }), ", ", el("span", { class: "ruim", text: "25º em diante, ruim" }), ")" + (st.pbMais ? " · Uso = toques + alvos (RB/WR/TE), passes (QB), tackles (IDP), chutes (K) por jogo" : "") + "."));
+        el("span", { class: "bom", text: "até 8º, bom" }), ", ", el("span", { class: "ruim", text: "25º em diante, ruim" }), ")" + (st.pbMais ? " · Pts J1 a J3 = pontos nos 3 últimos jogos do time · Uso últ. 3 = média por jogo de toques + alvos (RB/WR/TE), passes (QB), tackles (IDP) ou chutes (K) · Snap temp. = % média na temporada · Jogos = jogou/jogos do time" : "") + "."));
       d.appendChild(tabelaPB(l));
       if (!l.folga) d.appendChild(blocoWaiverPB(l));
     };
