@@ -2035,7 +2035,7 @@ async function situacaoPO(lg, league, wb, rid, semana) {
     const k = await chaveCap(siteL || { nome: lg.name, id: lg.league_id }, rid, semana);
     if (!k.vivo) return { vivo: false, regular: !!k.regular, pws };
     const regular = !!k.regular;
-    return { vivo: true, regular, folga: !!k.folga, regra: k.regra || "", pws, seed: k.seed, conf: k.conf,
+    return { vivo: true, regular, folga: !!k.folga, regra: k.regra || "", pws, seed: k.seed, conf: k.conf, cap: true,
       rotulo: regular ? "Temporada regular (playoffs a partir da semana " + pws + "; hoje você é o seed " + k.seed + " da " + k.conf + ")" : k.rotulo,
       oppRid: k.rivais && k.rivais.length === 1 ? k.rivais[0] : null, rivaisRid: k.rivais && k.rivais.length > 1 ? k.rivais : null };
   }
@@ -2117,7 +2117,8 @@ async function rodarPB() {
         if (!sp.vivo) { (sp.regular ? res.briga : res.fora).push(lg.name); return; }
         const regular = sp.regular, folga = !!sp.folga, rotulo = sp.rotulo, regra = sp.regra || "", rivaisRid = sp.rivaisRid || null;
         let oppRid = sp.oppRid || null;
-        if (regular && mt && mt.matchup_id) { const o = (matchups || []).find(x => x && x.matchup_id === mt.matchup_id && x.roster_id !== rid); if (o) oppRid = o.roster_id; }
+        // adversário pelo confronto do Sleeper: na temporada regular e nos playoffs de chave do Sleeper ainda sem adversário na chave (não nas ligas de 7 por conferência)
+        if ((regular || (!sp.cap && !oppRid && !rivaisRid && !folga)) && mt && mt.matchup_id) { const o = (matchups || []).find(x => x && x.matchup_id === mt.matchup_id && x.roster_id !== rid); if (o) oppRid = o.roster_id; }
         const pt = pontuador(league.scoring_settings);
         const titulares = mt ? mt.starters : (meu.starters || []);
         const rp = (league.roster_positions || []).slice(0, titulares.length);
