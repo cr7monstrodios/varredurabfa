@@ -1651,7 +1651,7 @@ async function rodarPessoal() {
             const bye = (st.cal[sig] || "normal") === "bye";
             fr = { franquia: fq, validos, min: c.min, bye };
             if (!bye && validos < c.min) itens.unshift({ txt: "FRANCHISES (" + fq + "): " + validos + " DE " + c.min + (ruins.length ? " POIS " + juntar(ruins) : " ESCALADAS"), tipo: "wo", abaixo: true });
-            else if (!bye && ruins.length) itens.unshift({ txt: "FRANCHISES (" + fq + "): " + validos + " DE " + c.min + ", MAS " + juntar(ruins), tipo: "warn" });
+            else if (!bye && ruins.length) itens.unshift({ txt: "FRANCHISES (" + fq + "): " + validos + " DE " + c.min + ", MAS " + juntar(ruins), tipo: "wo" });   // franchise OUT/IR/DOUB também em vermelho (24/12/2026)
           }
         } else if (fq) {   // liga franchise com a conferência desligada: mostra quantos estão escalados, sem cobrar o mínimo
           const validos = titulares.filter(id => { const p = players[id]; if (!p || p.team !== sig) return false; const s2 = ctx.statusDe(id, p); return !s2 || s2 === "Questionable"; }).length;
