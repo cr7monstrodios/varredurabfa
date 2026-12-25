@@ -384,6 +384,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
       <label class="op"><input id="pQ" type="checkbox" checked> <span>Mostrar também Questionable</span></label>
       <div class="toolbar">
         <button id="rodarPessoal" class="btn" type="button">Revisar meus times</button>
+        <button id="pEsquecer" class="btn ghost" type="button" title="Com o 🏆 Só playoffs, as ligas em que você já foi eliminado ficam guardadas neste aparelho e são puladas. Apaga essa lista.">Esquecer as eliminadas</button>
         <span id="statusPessoal" class="status" role="status" aria-live="polite"></span>
       </div>
     </div>
@@ -392,6 +393,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
       <label class="f">Usuário do Sleeper <input id="usuarioPB" type="text" value="Apenastraja" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
       <div class="toolbar">
         <button id="rodarPB" class="btn" type="button">Analisar os playoffs</button>
+        <button id="pbEsquecer" class="btn ghost" type="button" title="As ligas em que você já foi eliminado ficam guardadas neste aparelho e são puladas na análise. Apaga essa lista.">Esquecer as eliminadas</button>
         <span id="statusPB" class="status" role="status" aria-live="polite"></span>
       </div>
     </div>
@@ -464,7 +466,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap, AFC/NFC e L4; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 25/12/2026 h3 (as regras novas de W.O. e EI das BFA só valem a partir da temporada 2027: a terça e o draft de 2026 seguem o sistema antigo, cada W.O. e cada EI = 1 posição; aba Regras com as regras novas de W.O. e EI, igual ao documento: tabelas separadas de W.O. e EI, premium, kicker, pré-EI e a ordem da escolha que substitui a 3ª rodada; regras novas de escalação irregular das BFA na conferência de terça: premium no banco pela média, snap e pontos totais, com a projeção no ataque; kicker obrigatório e só 1 no elenco; titular fora com opção na waiver; vitória acima da média ignora a possível EI; pré-EI de 1 titular fora, que vira EI se repetir em qualquer semana; W.O. automático com 2 QBs starters; punições novas de W.O. e EI no draft; Meus times e Meu painel: o mínimo de franchises sai do nome da liga, por 6F/7F, "5 Franchise" ou "(7)" no fim, e abaixo dele fica em vermelho; titular OUT, IR, DOUB e afins sempre em vermelho; Meu painel e Playoffs babe já vão para a próxima rodada na terça e na quarta; consulta ao Sleeper que não responde em 25 s é repetida em vez de travar a análise; Meu painel com a opção "só as ligas da rodada dos playoffs", pelo chaveamento próprio nas ligas de 7 por conferência e pela chave do Sleeper nas outras; Playoffs babe refeito: um cartão por liga com resumo curto e "Destrinchar a liga" com tudo, botão de mais estatísticas (pontos de cada jogo, uso, snap médio) e de banco inteiro; projeção e lesões relidas a cada análise; quem voltou de lesão é comparado pela temporada e pela projeção; K e DEF na waiver (kicker novo do time quando o Sleeper projeta 0 para o titular); franchise que falta vem do banco ou da waiver; nos playoffs franchise OUT conta para o mínimo; jogo já começado fica fora das sugestões; regras dos playoffs na aba Regras; Playoffs: sem varredura de quinta e sábado; a terça só confere o mínimo de franchises escaladas, OUT contando, e só de quem jogou a rodada; Playoffs babe: aba de sugestões fixas (troque, pegue na waiver com vaga ou dropando), tabela enxuta com cores nas médias e sem reservas sem chance; Playoffs babe: tabelas rolam de lado no celular, com o jogador fixo; Playoffs babe: trocas e waiver só com jogador melhor que o titular nas duas médias; waiver sempre visível; colunas de média, última e snap de cada jogo; projeção de defesa; NFL Full e FCL com 7 por conferência; Playoffs babe na ordem do Sleeper; Playoffs babe: soma com as trocas sugeridas; Playoffs babe: BFA Cap, AFC/NFC e Clash of Titans pelo formato real, com o sextangular; aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 25/12/2026 h4 (Playoffs babe e Meu painel "só playoffs": as ligas em que já fui eliminado ficam guardadas neste aparelho e são puladas sem consultar o Sleeper, com o botão "Esquecer as eliminadas"; as regras novas de W.O. e EI das BFA só valem a partir da temporada 2027: a terça e o draft de 2026 seguem o sistema antigo, cada W.O. e cada EI = 1 posição; aba Regras com as regras novas de W.O. e EI, igual ao documento: tabelas separadas de W.O. e EI, premium, kicker, pré-EI e a ordem da escolha que substitui a 3ª rodada; regras novas de escalação irregular das BFA na conferência de terça: premium no banco pela média, snap e pontos totais, com a projeção no ataque; kicker obrigatório e só 1 no elenco; titular fora com opção na waiver; vitória acima da média ignora a possível EI; pré-EI de 1 titular fora, que vira EI se repetir em qualquer semana; W.O. automático com 2 QBs starters; punições novas de W.O. e EI no draft; Meus times e Meu painel: o mínimo de franchises sai do nome da liga, por 6F/7F, "5 Franchise" ou "(7)" no fim, e abaixo dele fica em vermelho; titular OUT, IR, DOUB e afins sempre em vermelho; Meu painel e Playoffs babe já vão para a próxima rodada na terça e na quarta; consulta ao Sleeper que não responde em 25 s é repetida em vez de travar a análise; Meu painel com a opção "só as ligas da rodada dos playoffs", pelo chaveamento próprio nas ligas de 7 por conferência e pela chave do Sleeper nas outras; Playoffs babe refeito: um cartão por liga com resumo curto e "Destrinchar a liga" com tudo, botão de mais estatísticas (pontos de cada jogo, uso, snap médio) e de banco inteiro; projeção e lesões relidas a cada análise; quem voltou de lesão é comparado pela temporada e pela projeção; K e DEF na waiver (kicker novo do time quando o Sleeper projeta 0 para o titular); franchise que falta vem do banco ou da waiver; nos playoffs franchise OUT conta para o mínimo; jogo já começado fica fora das sugestões; regras dos playoffs na aba Regras; Playoffs: sem varredura de quinta e sábado; a terça só confere o mínimo de franchises escaladas, OUT contando, e só de quem jogou a rodada; Playoffs babe: aba de sugestões fixas (troque, pegue na waiver com vaga ou dropando), tabela enxuta com cores nas médias e sem reservas sem chance; Playoffs babe: tabelas rolam de lado no celular, com o jogador fixo; Playoffs babe: trocas e waiver só com jogador melhor que o titular nas duas médias; waiver sempre visível; colunas de média, última e snap de cada jogo; projeção de defesa; NFL Full e FCL com 7 por conferência; Playoffs babe na ordem do Sleeper; Playoffs babe: soma com as trocas sugeridas; Playoffs babe: BFA Cap, AFC/NFC e Clash of Titans pelo formato real, com o sextangular; aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -1602,7 +1604,11 @@ async function rodarPessoal() {
     const res = { usuario: u.display_name || usuario, semana, ligas: [], semTime: [], erros: [], semMedias: [], erroMedias: null, ignoradas, foraTemporada: ligas.length - ativas.length - ignoradas.length,
       cfg, faltando, conferirFr, banco, waiver, erroProj, comProj: !!Pw, soPO, foraPO: [], todas: ativas.map(l => ({ id: l.league_id, nome: l.name, ordem: posicao[l.league_id] })).sort((a, b) => a.ordem - b.ordem) };
     let feitas = 0;
-    await emLotes(ativas, 5, async (lg) => {
+    const elimP = soPO ? eliminadasDe(usuario, temporada) : {}, alvoP = ativas.filter(l => !elimP[l.league_id]);
+    ativas.filter(l => elimP[l.league_id]).forEach(l => res.foraPO.push({ nome: l.name, ordem: posicao[l.league_id], motivo: "eliminado" }));
+    res.puladasPO = ativas.length - alvoP.length;
+    if (res.puladasPO) status("Pulando " + res.puladasPO + (res.puladasPO > 1 ? " ligas já eliminadas" : " liga já eliminada") + " (guardadas neste aparelho)…");
+    await emLotes(alvoP, 5, async (lg) => {
       try {
         const c = cfg[lg.league_id]; const ehFr = conferirFr && c && c.on;
         const ligaSite = LIGAS.find(l => l.id === lg.league_id);
@@ -1616,6 +1622,7 @@ async function rodarPessoal() {
         if (soPO) {   // opção "só playoffs": só as ligas em que joga a rodada desta semana
           const wb = await getJSON("/league/" + lg.league_id + "/winners_bracket").catch(() => null);
           const sp = await situacaoPO(lg, league || {}, wb, meu.roster_id, semana);
+          guardarEliminada(usuario, temporada, lg, sp, semana);
           if (!sp.vivo || sp.regular || sp.folga) {
             res.foraPO.push({ nome: lg.name, ordem: posicao[lg.league_id], motivo: !sp.vivo ? (sp.regular ? "fora dos playoffs" : "eliminado") : sp.regular ? "temporada regular" : "folga" });
             return;
@@ -1669,8 +1676,9 @@ async function rodarPessoal() {
         const wv = base && base.semanas.length && (!cap || temVaga) ? opcoesWaiver(base, league, rosters, players) : null;   // liga cap: só com vaga livre no elenco
         res.ligas.push({ nome: lg.name, id: lg.league_id, ordem: posicao[lg.league_id], itens, fr, ehFr, waiver: wv, camp });
       } catch (e) { res.erros.push(lg.name); res.erroLiga = e.message; }
-      feitas++; status("Lendo ligas… " + feitas + "/" + ativas.length);
+      feitas++; status("Lendo ligas… " + feitas + "/" + alvoP.length + (res.puladasPO ? " (" + res.puladasPO + " já eliminadas puladas)" : ""));
     });
+    if (atualizarEsquecerP) atualizarEsquecerP();
     res.ligas.sort((a, b) => a.ordem - b.ordem);
     const agora = new Date();
     res.quando = agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -1724,7 +1732,8 @@ function desenharPessoal(r) {
     const grupos = {}; r.foraPO.slice().sort((a, b) => a.ordem - b.ordem).forEach(x => { (grupos[x.motivo] = grupos[x.motivo] || []).push(x.nome); });
     const NOME = { eliminado: "eliminado", "fora dos playoffs": "não se classificou", folga: "de folga nesta semana", "temporada regular": "ainda na temporada regular" };
     avisos.push("🏆 Só playoffs: " + r.foraPO.length + (r.foraPO.length > 1 ? " ligas ficaram de fora" : " liga ficou de fora") + " (" +
-      Object.entries(grupos).map(([k, v]) => NOME[k] + ": " + v.join(", ")).join(" · ") + ").");
+      Object.entries(grupos).map(([k, v]) => NOME[k] + ": " + v.join(", ")).join(" · ") + ")." +
+      (r.puladasPO ? " " + r.puladasPO + (r.puladasPO > 1 ? " das eliminadas já estavam guardadas neste aparelho e foram puladas" : " das eliminadas já estava guardada neste aparelho e foi pulada") + " sem consultar o Sleeper." : ""));
   }
   avisos.forEach(a => box.appendChild(el("p", { class: "foot", text: a })));
   if (r.erros.length) box.appendChild(el("p", { class: "status err", text: "Não consegui ler: " + r.erros.join(", ") + (r.erroLiga ? " (" + r.erroLiga + ")" : "") + ". " + DICA_LIMITE }));
@@ -2037,6 +2046,24 @@ async function chaveCap(liga, rid, semana) {
 }
 // Situação nos playoffs na semana: vivo? temporada regular? folga? (usada no Playoffs babe e na opção "só playoffs" do Meu painel)
 // Ligas com 7 por conferência (BFA Cap, AFC/NFC, Clash of Titans, NFL Full, FCL): chaveamento próprio (chaveCap); as outras, pela chave do Sleeper.
+// Ligas em que o usuário já caiu nos playoffs (ou não se classificou) nesta temporada: ficam guardadas neste aparelho, e o Playoffs babe
+// e o Meu painel "só playoffs" pulam essas ligas sem ler nada no Sleeper (pedido do Trajano, 25/12/2026: a análise demorava muito).
+// Eliminado não volta; o botão "Esquecer as eliminadas" apaga a lista, se precisar conferir tudo de novo.
+let atualizarEsquecerPB = null, atualizarEsquecerP = null;
+const chaveElim = (usuario, temporada) => "eliminadas:" + String(usuario || "").trim().toLowerCase() + ":" + temporada;
+const eliminadasDe = (usuario, temporada) => armazenar.get(chaveElim(usuario, temporada)) || {};
+function guardarEliminada(usuario, temporada, lg, sp, semana) {
+  if (!sp || sp.vivo || sp.regular) return;
+  const m = eliminadasDe(usuario, temporada); if (m[lg.league_id]) return;
+  m[lg.league_id] = { nome: lg.name, semana }; armazenar.set(chaveElim(usuario, temporada), m);
+}
+function botaoEsquecerEliminadas(idBtn, idUsuario, idStatus) {
+  const b = $(idBtn); if (!b) return;
+  const atualizar = () => { const n = Object.keys(eliminadasDe($(idUsuario).value, temporadaAtual())).length; b.textContent = "Esquecer as eliminadas" + (n ? " (" + n + ")" : ""); b.disabled = !n; };
+  b.addEventListener("click", () => { armazenar.set(chaveElim($(idUsuario).value, temporadaAtual()), {}); atualizar(); $(idStatus).textContent = "Pronto: na próxima análise confiro de novo todas as ligas."; $(idStatus).className = "status"; });
+  $(idUsuario).addEventListener("change", atualizar); atualizar();
+  return atualizar;
+}
 async function situacaoPO(lg, league, wb, rid, semana) {
   const pws = (league.settings || {}).playoff_week_start || 0;
   const siteL = LIGAS.find(l => l.id === lg.league_id), fmtPO = siteL ? FORMATO_PO[siteL.grupo] : FORMATO_REL[lg.league_id];
@@ -2111,9 +2138,11 @@ async function rodarPB() {
     const B = { players, semana, semanas, stats, P, agenda, cand };
     const statusG = statusDaSemana(jaEntrouEmCampo(Ssem, null));
     const { cfg } = configMinhas(ativas);
-    const res = { usuario: u.display_name || usuario, semana, ultima, ligas: [], briga: [], fora: [], erros: [], erroProj, erroAgenda };
+    const elim = eliminadasDe(usuario, temporada), puladas = ativas.filter(l => elim[l.league_id]), alvo = ativas.filter(l => !elim[l.league_id]);
+    const res = { usuario: u.display_name || usuario, semana, ultima, ligas: [], briga: [], fora: puladas.map(l => l.name), puladas: puladas.length, erros: [], erroProj, erroAgenda };
     let feitas = 0;
-    await emLotes(ativas, 5, async (lg) => {
+    if (puladas.length) status("Pulando " + puladas.length + (puladas.length > 1 ? " ligas já eliminadas" : " liga já eliminada") + " (guardadas neste aparelho)…");
+    await emLotes(alvo, 5, async (lg) => {
       try {
         const [league, rosters, users, wb, matchups] = await Promise.all([getJSON("/league/" + lg.league_id), getJSON("/league/" + lg.league_id + "/rosters"),
           getJSON("/league/" + lg.league_id + "/users").catch(() => []), getJSON("/league/" + lg.league_id + "/winners_bracket").catch(() => null),
@@ -2123,7 +2152,7 @@ async function rodarPB() {
         const rid = meu.roster_id, pws = (league.settings || {}).playoff_week_start || 0;
         const mt = (matchups || []).find(x => x && x.roster_id === rid && Array.isArray(x.starters) && x.starters.length);
         const sp = await situacaoPO(lg, league, wb, rid, semana);
-        if (!sp.vivo) { (sp.regular ? res.briga : res.fora).push(lg.name); return; }
+        if (!sp.vivo) { guardarEliminada(usuario, temporada, lg, sp, semana); (sp.regular ? res.briga : res.fora).push(lg.name); return; }
         const regular = sp.regular, folga = !!sp.folga, rotulo = sp.rotulo, regra = sp.regra || "", rivaisRid = sp.rivaisRid || null;
         let oppRid = sp.oppRid || null;
         // adversário pelo confronto do Sleeper: na temporada regular e nos playoffs de chave do Sleeper ainda sem adversário na chave (não nas ligas de 7 por conferência)
@@ -2179,8 +2208,9 @@ async function rodarPB() {
           rodada: rotulo, regra, rivais, proxima: folga ? semana + 1 : null, opp, eu: { temp: soma("temp"), l3: soma("rec"), proj: soma("proj"), tempEf: folga ? null : somaEf("temp"), l3Ef: folga ? null : somaEf("rec"), projEf: folga ? null : somaEf("proj") + pegar.reduce((a, g) => a + (g.f.proj || 0) - ((g.t.f && g.t.f.proj) || 0), 0) }, camp: campanhaDe(rosters, meu), fr, acoes, trocas, waiver, efet,
           cap, temVaga, vagas, tit, banco, statusDe, pegar, ptsSem: (mt && mt.players_points) || {} });
       } catch (e) { res.erros.push(lg.name); res.erroLiga = e.message; }
-      feitas++; status("Lendo ligas… " + feitas + "/" + ativas.length);
+      feitas++; status("Lendo ligas… " + feitas + "/" + alvo.length + (puladas.length ? " (" + puladas.length + " já eliminadas puladas)" : ""));
     });
+    if (atualizarEsquecerPB) atualizarEsquecerPB();
     res.ligas.sort((a, b) => a.ordem - b.ordem);   // mesma ordem do Sleeper dele (pedido do Trajano, 16/12/2026); 💰 e folga só marcam
     const agora = new Date();
     res.quando = agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + " às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -2448,7 +2478,8 @@ function desenharPB(r) {
     box.appendChild(el("article", { class: "card" + (l.folga || !l.acoes.some(a => a.prio <= 2) ? " pb-leve" : "") }, cabecaLigaPB(l), body));
   }
   if (r.briga.length) box.appendChild(el("p", { class: "foot", text: "Ainda na temporada regular, fora dos classificados de agora: " + r.briga.join(", ") + "." }));
-  if (r.fora.length) box.appendChild(el("p", { class: "foot", text: "Fora dos playoffs ou eliminado (não aparecem): " + r.fora.length + (r.fora.length > 1 ? " ligas." : " liga.") }));
+  if (r.fora.length) box.appendChild(el("p", { class: "foot", text: "Fora dos playoffs ou eliminado (não aparecem): " + r.fora.length + (r.fora.length > 1 ? " ligas" : " liga") +
+    (r.puladas ? ", " + r.puladas + " delas já guardadas como eliminadas neste aparelho e puladas sem consultar o Sleeper (dá para esquecer a lista no botão ao lado de \"Analisar os playoffs\")." : ".") }));
 }
 // ---------------------------------------------------------------- caçar tank numa liga (só no Meu painel)
 // Confere todos os times de uma liga, não só o seu.
@@ -7404,6 +7435,8 @@ $("rodar").addEventListener("click", rodar);
 $("rodarMeus").addEventListener("click", rodarMeus);
 $("rodarPessoal").addEventListener("click", rodarPessoal);
 $("rodarPB").addEventListener("click", rodarPB);
+atualizarEsquecerPB = botaoEsquecerEliminadas("pbEsquecer", "usuarioPB", "statusPB");
+atualizarEsquecerP = botaoEsquecerEliminadas("pEsquecer", "usuarioP", "statusPessoal");
 $("usuarioPB").addEventListener("keydown", (e) => { if (e.key === "Enter") rodarPB(); });
 $("tankTodas").addEventListener("click", () => { const W = semanaAtualTank(); TANK.sel = new Set(Array.from({ length: W }, (_, i) => i + 1)); TANK.selAte = W; montarSemanasTank(); });
 $("tankUltima").addEventListener("click", () => { const W = semanaAtualTank(); TANK.sel = new Set([ultimaRodadaTank(W)]); TANK.selAte = W; montarSemanasTank(); });
