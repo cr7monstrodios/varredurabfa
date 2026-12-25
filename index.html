@@ -5606,7 +5606,8 @@ function avaliarTerca(liga, dados, ctx) {
     }
     // kicker: cada time pode ter só 1 no elenco; com 2 por mais de 1 semana (esta e a anterior) é EI (regra 2.2 b)
     if (bfaEI) {
-      const ks = ids => [...new Set(ids || [])].filter(id => ctx.players[id] && posDe(ctx.players[id]).includes("K"));
+      const naIR = new Set(r.reserve || []);   // kicker no IR (machucado) não conta como reserva
+      const ks = ids => [...new Set(ids || [])].filter(id => !naIR.has(id) && ctx.players[id] && posDe(ctx.players[id]).includes("K"));
       const kAgora = ks(m.players || r.players), msAnt = (dados.ant || [])[ctx.semana - 2], mAnt = (msAnt || []).find(y => y && y.roster_id === r.roster_id);
       const kAntes = mAnt ? ks(mAnt.players) : [];
       if (kAgora.length >= 2 && kAntes.length >= 2) { kicker2 = true;
