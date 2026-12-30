@@ -440,6 +440,13 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
       </div>
       <div class="toolbar"><button id="rodarRel" class="btn" type="button">Montar relatório</button><span id="statusRel" class="status" role="status" aria-live="polite"></span></div>
     </div>
+    <div id="painel-palpites" class="meus" hidden>
+      <div class="toolbar"><button id="palModelo" class="btn ghost" type="button">💬 Copiar a mensagem para o grupo</button><span id="palCopiado" class="status" role="status" aria-live="polite"></span></div>
+      <label class="f">Respostas do WhatsApp (no grupo, selecione as mensagens dos palpites, copie e cole aqui; também serve a conversa exportada)
+        <textarea id="palTexto" rows="8" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:500 14px var(--body)" placeholder="[30/12/2026 14:03] Fulano: Sleeper: fulano10&#10;1. Franchise: Seahawks&#10;3. Lucky: Bears"></textarea></label>
+      <label class="f">Prazo, no horário do seu celular <input id="palPrazo" type="datetime-local" class="txt"></label>
+      <div class="toolbar"><button id="rodarPal" class="btn" type="button">Conferir palpites</button><span id="statusPal" class="status" role="status" aria-live="polite"></span></div>
+    </div>
     <div id="painel-oficiais" class="meus" hidden>
       <div id="oficiaisEstado" class="hint"></div>
       <div id="oficiaisSenha" class="toolbar" hidden><input id="senhaOf" type="password" autocomplete="current-password" aria-label="Senha dos comissários" class="txt"><button id="entrarOf" class="btn" type="button">Liberar a planilha</button></div>
@@ -466,7 +473,7 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap, AFC/NFC e L4; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 29/12/2026 i3 (Sonserina e Lufa Lufa: na semana de bye da franquia, a formação defensiva não é conferida; Sonserina e Lufa Lufa: sem escalação irregular na terça; abaixo do mínimo de franchises, perde o maior pontuador titular da rodada, com o placar ajustado; formação na mensagem da terça; a partir de 2027, quem não está no FBB usa a posição do Sleeper; Playoffs babe e Meu painel "só playoffs": as ligas em que já fui eliminado ficam guardadas neste aparelho e são puladas sem consultar o Sleeper, com o botão "Esquecer as eliminadas"; as regras novas de W.O. e EI das BFA só valem a partir da temporada 2027: a terça e o draft de 2026 seguem o sistema antigo, cada W.O. e cada EI = 1 posição; aba Regras com as regras novas de W.O. e EI, igual ao documento: tabelas separadas de W.O. e EI, premium, kicker, pré-EI e a ordem da escolha que substitui a 3ª rodada; regras novas de escalação irregular das BFA na conferência de terça: premium no banco pela média, snap e pontos totais, com a projeção no ataque; kicker obrigatório e só 1 no elenco; titular fora com opção na waiver; vitória acima da média ignora a possível EI; pré-EI de 1 titular fora, que vira EI se repetir em qualquer semana; W.O. automático com 2 QBs starters; punições novas de W.O. e EI no draft; Meus times e Meu painel: o mínimo de franchises sai do nome da liga, por 6F/7F, "5 Franchise" ou "(7)" no fim, e abaixo dele fica em vermelho; titular OUT, IR, DOUB e afins sempre em vermelho; Meu painel e Playoffs babe já vão para a próxima rodada na terça e na quarta; consulta ao Sleeper que não responde em 25 s é repetida em vez de travar a análise; Meu painel com a opção "só as ligas da rodada dos playoffs", pelo chaveamento próprio nas ligas de 7 por conferência e pela chave do Sleeper nas outras; Playoffs babe refeito: um cartão por liga com resumo curto e "Destrinchar a liga" com tudo, botão de mais estatísticas (pontos de cada jogo, uso, snap médio) e de banco inteiro; projeção e lesões relidas a cada análise; quem voltou de lesão é comparado pela temporada e pela projeção; K e DEF na waiver (kicker novo do time quando o Sleeper projeta 0 para o titular); franchise que falta vem do banco ou da waiver; nos playoffs franchise OUT conta para o mínimo; jogo já começado fica fora das sugestões; regras dos playoffs na aba Regras; Playoffs: sem varredura de quinta e sábado; a terça só confere o mínimo de franchises escaladas, OUT contando, e só de quem jogou a rodada; Playoffs babe: aba de sugestões fixas (troque, pegue na waiver com vaga ou dropando), tabela enxuta com cores nas médias e sem reservas sem chance; Playoffs babe: tabelas rolam de lado no celular, com o jogador fixo; Playoffs babe: trocas e waiver só com jogador melhor que o titular nas duas médias; waiver sempre visível; colunas de média, última e snap de cada jogo; projeção de defesa; NFL Full e FCL com 7 por conferência; Playoffs babe na ordem do Sleeper; Playoffs babe: soma com as trocas sugeridas; Playoffs babe: BFA Cap, AFC/NFC e Clash of Titans pelo formato real, com o sextangular; aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 30/12/2026 j1 (aba Palpites: palpite dos campeões das 13 finais pelo WhatsApp, com a classificação por porcentagem de acerto; Sonserina e Lufa Lufa: na semana de bye da franquia, a formação defensiva não é conferida; Sonserina e Lufa Lufa: sem escalação irregular na terça; abaixo do mínimo de franchises, perde o maior pontuador titular da rodada, com o placar ajustado; formação na mensagem da terça; a partir de 2027, quem não está no FBB usa a posição do Sleeper; Playoffs babe e Meu painel "só playoffs": as ligas em que já fui eliminado ficam guardadas neste aparelho e são puladas sem consultar o Sleeper, com o botão "Esquecer as eliminadas"; as regras novas de W.O. e EI das BFA só valem a partir da temporada 2027: a terça e o draft de 2026 seguem o sistema antigo, cada W.O. e cada EI = 1 posição; aba Regras com as regras novas de W.O. e EI, igual ao documento: tabelas separadas de W.O. e EI, premium, kicker, pré-EI e a ordem da escolha que substitui a 3ª rodada; regras novas de escalação irregular das BFA na conferência de terça: premium no banco pela média, snap e pontos totais, com a projeção no ataque; kicker obrigatório e só 1 no elenco; titular fora com opção na waiver; vitória acima da média ignora a possível EI; pré-EI de 1 titular fora, que vira EI se repetir em qualquer semana; W.O. automático com 2 QBs starters; punições novas de W.O. e EI no draft; Meus times e Meu painel: o mínimo de franchises sai do nome da liga, por 6F/7F, "5 Franchise" ou "(7)" no fim, e abaixo dele fica em vermelho; titular OUT, IR, DOUB e afins sempre em vermelho; Meu painel e Playoffs babe já vão para a próxima rodada na terça e na quarta; consulta ao Sleeper que não responde em 25 s é repetida em vez de travar a análise; Meu painel com a opção "só as ligas da rodada dos playoffs", pelo chaveamento próprio nas ligas de 7 por conferência e pela chave do Sleeper nas outras; Playoffs babe refeito: um cartão por liga com resumo curto e "Destrinchar a liga" com tudo, botão de mais estatísticas (pontos de cada jogo, uso, snap médio) e de banco inteiro; projeção e lesões relidas a cada análise; quem voltou de lesão é comparado pela temporada e pela projeção; K e DEF na waiver (kicker novo do time quando o Sleeper projeta 0 para o titular); franchise que falta vem do banco ou da waiver; nos playoffs franchise OUT conta para o mínimo; jogo já começado fica fora das sugestões; regras dos playoffs na aba Regras; Playoffs: sem varredura de quinta e sábado; a terça só confere o mínimo de franchises escaladas, OUT contando, e só de quem jogou a rodada; Playoffs babe: aba de sugestões fixas (troque, pegue na waiver com vaga ou dropando), tabela enxuta com cores nas médias e sem reservas sem chance; Playoffs babe: tabelas rolam de lado no celular, com o jogador fixo; Playoffs babe: trocas e waiver só com jogador melhor que o titular nas duas médias; waiver sempre visível; colunas de média, última e snap de cada jogo; projeção de defesa; NFL Full e FCL com 7 por conferência; Playoffs babe na ordem do Sleeper; Playoffs babe: soma com as trocas sugeridas; Playoffs babe: BFA Cap, AFC/NFC e Clash of Titans pelo formato real, com o sextangular; aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
 
 <script>
@@ -507,6 +514,7 @@ const GRUPOS = [
   { id: "pessoal", nome: "Meu painel",            nota: "Só seu: revisa os seus times em todas as ligas, confere as franchises nas suas ligas franchise e aponta reservas fortes no banco.", restrito: true, pessoal: true },
   { id: "pobabe", nome: "Playoffs babe",          nota: "Só seu: as ligas em que você está vivo nos playoffs, com as médias de titulares e reservas na temporada e nos últimos 3 jogos, snaps, jogo da semana, trocas sugeridas e waiver. Agora é tudo ou nada.", restrito: true, pessoal: true },
   { id: "contender", nome: "Contender?",          nota: "Digite uma franquia (Bears, Giants…) para ver esse time em todas as ligas do site, ou um usuário do Sleeper para ver todas as ligas dele. Mostra a campanha e, onde ela é positiva e o time tem pick de 1ª e de 2ª, jogadores bons de times com campanha ruim que melhorariam o time.", restrito: true },
+  { id: "palpites", nome: "Palpites",            nota: "Palpite dos campeões das 13 finais (11 BFA, Cap e AFC/NFC), valendo vantagem na escolha das franquias da Kurt Warner. Copie a mensagem para o grupo; depois cole aqui as respostas do WhatsApp. O site reconhece cada GM, confere só as ligas em que ele joga e, quando a semana 17 fechar, traz os campeões do Sleeper e monta a classificação por porcentagem de acerto (no empate, quem mandou primeiro).", restrito: true },
   { id: "comissario", nome: "Comissário",       nota: "", soTravado: true },
 ];
 // Se um time não for reconhecido pelo nome, ligue aqui: { "<id da liga>": { "<nick do GM>": "Franquia" } }
@@ -728,6 +736,7 @@ function redesenhar() {
   if (st.grupo === "tank" && !travadoAgora(g)) { if (st.res.tank) desenharTank(st.res.tank); else $("resultado").textContent = ""; return; }
   if (st.grupo === "relatorio" && !travadoAgora(g)) { if (st.res.relatorio) desenharRelatorio(st.res.relatorio); else $("resultado").textContent = ""; return; }
   if (st.grupo === "pobabe" && !travadoAgora(g)) { if (st.res.pobabe) desenharPB(st.res.pobabe); else $("resultado").textContent = ""; return; }
+  if (st.grupo === "palpites" && !travadoAgora(g)) { if (st.res.palpites) desenharPal(st.res.palpites); else $("resultado").textContent = ""; return; }
   if (st.grupo === "contender" && !travadoAgora(g)) { $("resultado").textContent = ""; desenharContender(); return; }
   if (!r || travadoAgora(g)) { $("resultado").textContent = ""; return; }
   if (st.grupo === "meus") desenharMeus(r);
@@ -3414,14 +3423,14 @@ function aplicarPainel() {
   const meus = st.grupo === "meus" || pess;
   const m = st.modo, varre = m === "early" || m === "dom";
   const ofi = st.grupo === "oficiais", cont = st.grupo === "contender", tank = st.grupo === "tank", rel = st.grupo === "relatorio", regras = st.grupo === "regras";
-  const pob = st.grupo === "pobabe";
-  const nada = meus || ofi || cont || tank || rel || regras || pob;
+  const pob = st.grupo === "pobabe", pal = st.grupo === "palpites";
+  const nada = meus || ofi || cont || tank || rel || regras || pob || pal;
   const vis = {
     "painel-senha": travado,
-    "box-semana": !travado && !ofi && !cont && !tank && !rel && !regras && (meus || pob || (m !== "draft" && m !== "playoffs")),
+    "box-semana": !travado && !ofi && !cont && !tank && !rel && !regras && !pal && (meus || pob || (m !== "draft" && m !== "playoffs")),
     "box-modo": !travado && !nada,
     "box-ligas": !travado && !nada,
-    "box-cal": !travado && !ofi && !cont && !rel && !regras && !pob && (meus || tank || (m !== "draft" && m !== "playoffs")),
+    "box-cal": !travado && !ofi && !cont && !rel && !regras && !pob && !pal && (meus || tank || (m !== "draft" && m !== "playoffs")),
     "box-outros": !travado && !nada && varre,
     "box-banco": !travado && !nada && varre,
     "box-terca": !travado && !nada && m === "terca",
@@ -3434,6 +3443,7 @@ function aplicarPainel() {
     "painel-tank": !travado && tank,
     "painel-relatorio": !travado && rel,
     "painel-regras": !travado && regras,
+    "painel-palpites": !travado && pal,
     "box-rodar": !travado && !nada,
   };
   for (const [id, v] of Object.entries(vis)) $(id).hidden = !v;
@@ -3441,6 +3451,242 @@ function aplicarPainel() {
   $("bloquear").hidden = !liberado();
   if (ofi && !travado) estadoOficiais();
   atualizarSnapBox();
+}
+
+// ---------------------------------------------------------------- palpite dos campeões (Trajano, 30/12/2026)
+// Os GMs mandam no WhatsApp o campeão de cada final das ligas em que jogam (as 13: 11 BFA, Cap e AFC/NFC). Vale a porcentagem
+// de acerto sobre as ligas do GM (liga dele sem palpite conta como erro); no empate, vence quem mandou primeiro. Quem for melhor
+// ganha vantagem na escolha das franquias da Kurt Warner. O site lê as mensagens coladas e confere com a semana 17 do Sleeper.
+const PALPITE = {
+  titulo: "PALPITE DOS CAMPEÕES BFA 2026", semana: 17, temporada: 2026,
+  prazo: "2026-12-31T20:15",   // horário de Rondônia (UTC-4): início de Ravens x Bengals (21h15 de Brasília)
+  prazoTxt: "quinta, 31/12, até 20h15 de Rondônia (21h15 de Brasília), quando começa Ravens x Bengals",
+  finais: [
+    [1, "BFA Franchise", "Franchise", "Seahawks", "Steelers"], [2, "BFA Sloucos", "Sloucos", "Seahawks", "Jaguars"],
+    [3, "BFA Lucky", "Lucky", "Bears", "Raiders"], [4, "BFA New Gen", "New Gen", "Niners", "Jaguars"],
+    [5, "BFA Sorte", "Sorte", "Cardinals", "Bengals"], [6, "BFA Indiana Jones", "Indiana Jones", "Buccaneers", "Browns"],
+    [7, "BFA Jalen Reagor", "Jalen Reagor", "Giants", "Steelers"], [8, "BFA BGL", "BGL", "Saints", "Jaguars"],
+    [9, "BFA XFL", "XFL", "Lions", "Chiefs"], [10, "BFA John Randle", "John Randle", "Seahawks", "Broncos"],
+    [11, "BFA Fab One", "Fab One", "Giants", "Ravens"], [12, "BFA Cap", "Cap", "Seahawks", "Chiefs"],
+    [13, "BFA AFC/NFC", "AFC/NFC", "Seahawks", "Dolphins"],
+  ].map(([n, liga, curto, a, b]) => ({ n, liga, curto, a, b })),   // a = NFC, b = AFC
+};
+const palNome = t => t === "Niners" ? "49ers" : t;
+const PAL_LIGA = { 1: ["franchise"], 2: ["sloucos", "slouco"], 3: ["lucky"], 4: ["new gen", "newgen"], 5: ["sorte"], 6: ["indiana jones", "indiana"],
+  7: ["jalen reagor", "jalen", "reagor"], 8: ["bgl"], 9: ["xfl"], 10: ["john randle", "randle"], 11: ["fab one", "fabone", "fab"], 12: ["cap"],
+  13: ["afc/nfc", "afc nfc", "afcnfc", "afc x nfc", "nfc/afc"] };
+// apelidos dos times (sem siglas que são palavras comuns no WhatsApp, como "no", "tb" e "ny")
+const PAL_TIME = { Seahawks: ["seahawks", "seahawk", "seattle", "hawks", "sea"], Steelers: ["steelers", "steeler", "pittsburgh", "pit"],
+  Jaguars: ["jaguars", "jaguar", "jags", "jacksonville", "jax"], Bears: ["bears", "bear", "chicago", "chi"], Raiders: ["raiders", "raider", "las vegas", "vegas", "lv"],
+  Niners: ["49ers", "niners", "niner", "9ers", "san francisco", "sf"], Cardinals: ["cardinals", "cardinal", "cards", "arizona", "ari"],
+  Bengals: ["bengals", "bengal", "cincinnati", "cincy", "cin"], Browns: ["browns", "brown", "cleveland", "cle"],
+  Buccaneers: ["buccaneers", "buccaneer", "bucs", "buccs", "bucks", "tampa bay", "tampa"], Giants: ["giants", "giant", "nyg", "new york"],
+  Saints: ["saints", "saint", "new orleans"], Lions: ["lions", "lion", "detroit", "det"], Chiefs: ["chiefs", "chief", "kansas city", "kansas", "kc"],
+  Broncos: ["broncos", "bronco", "denver", "den"], Ravens: ["ravens", "raven", "baltimore", "bal"], Dolphins: ["dolphins", "dolphin", "miami", "mia", "fins"] };
+const palChave = s => norm(s).replace(/[^a-z0-9]/g, "");
+const palRe = k => new RegExp("(^|[^a-z0-9])" + k.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&") + "(?=$|[^a-z0-9])", "g");
+const palTem = (t, k) => palRe(k).test(t);
+const palPos = (t, k) => { const r = palRe(k), out = []; let m; while ((m = r.exec(t))) out.push(m.index + m[1].length); return out; };
+const PAL_MARCA = ["✅", "✔", "☑", "👈", "⬅", "←", "<-", "🏆"];
+
+function mensagemPalpite() {
+  return ["🏆 *" + PALPITE.titulo + "*", "",
+    "Quem tiver a maior porcentagem de acerto ganha vantagem na escolha das franquias da Kurt Warner.", "",
+    "📌 Palpite em *todas* as ligas em que você joga, e só nelas. Liga sua sem palpite conta como erro.",
+    "📊 Vale a porcentagem de acerto. No empate, vence quem mandou primeiro.",
+    "⏰ Prazo: " + PALPITE.prazoTxt + ".", "",
+    "Copie a lista, deixe só o campeão de cada liga sua e apague as ligas em que você não joga:", "",
+    "Sleeper: (seu nome no Sleeper)",
+    ...PALPITE.finais.map(f => f.n + ". " + f.curto + ": " + palNome(f.a) + " ou " + palNome(f.b))].join("\n");
+}
+// mensagens coladas do WhatsApp: "[30/12/2026 14:03] Nome: texto", "30/12/2026 14:03 - Nome: texto" ou "[30/12/26, 2:03:10 PM] Nome: texto"
+const PAL_CAB = /^\u200e?\s*\[?\s*(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?,?\s+(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap]\.?\s?m\.?)?\s*\]?\s*(?:-\s*)?([^:\n]{1,60}?):\s?(.*)$/i;
+function palMensagens(texto) {
+  const ms = []; let cur = null;
+  String(texto || "").replace(/\r/g, "").split("\n").forEach(ln => {
+    const m = ln.match(PAL_CAB);
+    if (m) {
+      const d = +m[1], mes = +m[2]; let a = m[3] ? +m[3] : null; if (a != null && a < 100) a += 2000;
+      if (a == null) a = mes >= 8 ? PALPITE.temporada : PALPITE.temporada + 1;
+      let h = +m[4]; const ap = (m[6] || "").toLowerCase(); if (ap.startsWith("p") && h < 12) h += 12; if (ap.startsWith("a") && h === 12) h = 0;
+      cur = { quem: m[7].replace(/^[~\s\u200e]+/, "").trim(), quando: new Date(a, mes - 1, d, h, +m[5]), linhas: [m[8]] }; ms.push(cur);
+    } else if (cur) cur.linhas.push(ln);
+    else { cur = { quem: null, quando: null, linhas: [ln] }; ms.push(cur); }
+  });
+  // colado sem o cabeçalho do WhatsApp: cada palpite começa na linha "Sleeper:"
+  if (ms.length === 1 && ms[0].quem == null) {
+    const bl = []; let c = null;
+    ms[0].linhas.forEach(ln => { if (!c || /^\W*sleeper\W*[:\-]/i.test(ln)) { c = { quem: null, quando: null, linhas: [] }; bl.push(c); } c.linhas.push(ln); });
+    return bl.map((b, i) => ({ ...b, ordem: i }));
+  }
+  return ms.map((m, i) => ({ ...m, ordem: i }));
+}
+// lê os palpites de uma mensagem; gms[n] = { a: [apelidos do GM], b: [...] } para aceitar também o nome do GM finalista
+function palLer(linhas, gms) {
+  const r = { sleeper: null, picks: {}, duvidas: [] };
+  for (const bruta of linhas) {
+    const t = norm(bruta).replace(/[*_~]/g, " ").replace(/\s+/g, " ").trim(); if (!t) continue;
+    const s = t.match(/^\W*sleeper\W*[:\-]\s*(.+)$/);
+    if (s) { const v = bruta.replace(/^[^:\-]*[:\-]\s*/, "").replace(/[*_~()]/g, "").trim(); if (v && !/seu nome/i.test(v)) r.sleeper = v; continue; }
+    let n = null, resto = t;
+    const mn = t.match(/^(\d{1,2})\s*(?:[.)\-:ºª°]|\s)\s*(.*)$/);
+    if (mn && +mn[1] >= 1 && +mn[1] <= PALPITE.finais.length) { n = +mn[1]; resto = mn[2]; }
+    const ip = resto.indexOf(":");
+    const rotulo = ip >= 0 ? resto.slice(0, ip) : "", escolha = ip >= 0 ? resto.slice(ip + 1) : resto;
+    if (!n) {
+      const alvo = rotulo || resto, achou = PALPITE.finais.filter(f => PAL_LIGA[f.n].some(k => palTem(alvo, k)));
+      if (achou.length !== 1) continue;
+      n = achou[0].n;
+    }
+    const f = PALPITE.finais[n - 1], g = (gms && gms[n]) || { a: [], b: [] };
+    const apA = PAL_TIME[f.a].concat(g.a), apB = PAL_TIME[f.b].concat(g.b);
+    const temA = apA.some(k => palTem(escolha, k)), temB = apB.some(k => palTem(escolha, k));
+    if (temA !== temB) { r.picks[n] = temA ? f.a : f.b; continue; }
+    if (temA && temB) {   // os dois na linha: vale o que estiver marcado (✅, 👈…)
+      const mk = PAL_MARCA.map(x => escolha.indexOf(x)).filter(i => i >= 0);
+      if (mk.length) {   // a marca vale para o time logo antes dela ("Bears ✅"); sem time antes, para o logo depois
+        const i = Math.min(...mk), spans = [];
+        [[f.a, apA], [f.b, apB]].forEach(([tm, ap]) => ap.forEach(k => palPos(escolha, k).forEach(p => spans.push({ tm, ini: p, fim: p + k.length }))));
+        const antes = spans.filter(x => x.fim <= i).sort((x, y) => y.fim - x.fim), depois = spans.filter(x => x.ini >= i).sort((x, y) => x.ini - y.ini);
+        const esc = (antes[0] || depois[0] || {}).tm; if (esc) { r.picks[n] = esc; continue; }
+      }
+      delete r.picks[n]; r.duvidas.push(f.n + ". " + f.curto + ": deixou os dois times"); continue;
+    }
+    if (escolha.trim()) r.duvidas.push(f.n + ". " + f.curto + ": \"" + bruta.trim().slice(0, 60) + "\"");
+  }
+  return r;
+}
+// Sleeper: os dois finalistas de cada liga, os GMs e a pontuação na semana 17; e em quais das 13 ligas cada GM joga
+async function palCarregar(status) {
+  const membros = new Map(), out = [];
+  await emLotes(PALPITE.finais, 4, async (f) => {
+    const liga = LIGAS.find(l => l.nome === f.liga);
+    const [league, users, rosters, mts] = await Promise.all([getJSON("/league/" + liga.id), getJSON("/league/" + liga.id + "/users"),
+      getJSON("/league/" + liga.id + "/rosters"), getJSON("/league/" + liga.id + "/matchups/" + PALPITE.semana).catch(() => [])]);
+    const { fr, byUser } = mapearFranquias(liga, league, users, rosters);
+    const ptsDe = rid => { const m = (mts || []).find(x => x && x.roster_id === rid); return m && m.points != null ? m.points : null; };
+    const gmDe = r => r ? ((byUser[r.owner_id] || {}).display_name || "") : "";
+    const ra = rosters.find(r => fr[r.roster_id] === f.a), rb = rosters.find(r => fr[r.roster_id] === f.b);
+    rosters.forEach(r => [r.owner_id, ...(r.co_owners || [])].forEach(uid => {
+      const u = byUser[uid]; if (!u || !u.display_name) return; const k = palChave(u.display_name);
+      const mb = membros.get(k) || { nome: u.display_name, ligas: new Set() }; mb.ligas.add(f.n); membros.set(k, mb); }));
+    out.push({ ...f, gmA: gmDe(ra), gmB: gmDe(rb), ptsA: ra ? ptsDe(ra.roster_id) : null, ptsB: rb ? ptsDe(rb.roster_id) : null, achouA: !!ra, achouB: !!rb });
+    status("Lendo as finais no Sleeper… " + out.length + "/" + PALPITE.finais.length);
+  });
+  out.sort((x, y) => x.n - y.n);
+  let fechada = false;
+  try { const ag = (await agendaNfl(PALPITE.temporada, true))[PALPITE.semana] || {}; const js = Object.values(ag); fechada = js.length > 0 && js.every(j => j.status === "complete"); } catch (e) {}
+  return { finais: out, membros, fechada };
+}
+const palAcharGM = (txt, membros) => {
+  const k = palChave(txt || ""); if (k.length < 3) return null;
+  if (membros.has(k)) return membros.get(k);
+  const c = [...membros.entries()].filter(([mk]) => mk.length >= 4 && (k.includes(mk) || (k.length >= 5 && mk.includes(k))));
+  return c.length === 1 ? c[0][1] : null;
+};
+function palConferir(dados, texto, prazo, manual, campeoesMan) {
+  const camp = {};
+  dados.finais.forEach(f => {
+    const man = campeoesMan[f.n];
+    if (man === "a" || man === "b") camp[f.n] = { time: man === "a" ? f.a : f.b, manual: true };
+    else if (f.ptsA != null && f.ptsB != null && f.ptsA !== f.ptsB && (dados.fechada || man === "auto-final"))
+      camp[f.n] = { time: f.ptsA > f.ptsB ? f.a : f.b };
+  });
+  const gms = {}; dados.finais.forEach(f => { gms[f.n] = { a: f.gmA ? [palChave(f.gmA)].filter(x => x.length >= 4) : [], b: f.gmB ? [palChave(f.gmB)].filter(x => x.length >= 4) : [] }; });
+  const pessoas = new Map(), soltas = [];
+  palMensagens(texto).forEach(m => {
+    const l = palLer(m.linhas, gms);
+    if (!Object.keys(l.picks).length && !l.duvidas.length) return;   // conversa do grupo, não é palpite
+    const mapa = m.quem && manual[palChave(m.quem)];
+    const gm = (mapa && palAcharGM(mapa, dados.membros)) || palAcharGM(l.sleeper, dados.membros) || palAcharGM(m.quem, dados.membros);
+    const ch = gm ? "gm:" + palChave(gm.nome) : "x:" + palChave(l.sleeper || m.quem || ("#" + m.ordem));
+    const p = pessoas.get(ch) || { gm, quem: m.quem, sleeper: l.sleeper, picks: {}, duvidas: [], quando: null, ordem: m.ordem, tarde: [] };
+    if (m.quando && prazo && m.quando > prazo) { p.tarde.push(m.quando); pessoas.set(ch, p); return; }
+    Object.assign(p.picks, l.picks); p.duvidas = l.duvidas; p.quando = m.quando; p.ordem = m.ordem;
+    if (m.quem) p.quem = m.quem; if (l.sleeper) p.sleeper = l.sleeper;
+    pessoas.set(ch, p);
+  });
+  const lista = [...pessoas.values()].map(p => {
+    if (!p.gm) { soltas.push(p); return null; }
+    const ligas = [...p.gm.ligas].sort((a, b) => a - b), total = ligas.length;
+    const decididas = ligas.filter(n => camp[n]).length, acertos = ligas.filter(n => camp[n] && p.picks[n] === camp[n].time).length;
+    return { ...p, ligas, total, decididas, acertos, pct: total ? acertos / total : null, sem: ligas.filter(n => !p.picks[n]),
+      fora: Object.keys(p.picks).map(Number).filter(n => !p.gm.ligas.has(n)), valeu: Object.keys(p.picks).length > 0 };
+  }).filter(Boolean).filter(p => p.valeu || p.tarde.length);
+  const tempo = p => p.quando ? p.quando.getTime() : Infinity;
+  lista.sort((x, y) => (y.pct ?? -1) - (x.pct ?? -1) || tempo(x) - tempo(y) || x.ordem - y.ordem);
+  let pos = 0; lista.forEach((p, i) => { p.pos = p.valeu ? ++pos : null; });
+  return { camp, lista, soltas, todas: dados.finais.every(f => camp[f.n]) };
+}
+const palData = d => d ? String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") : "";
+const palPct = x => x == null ? "—" : (100 * x).toFixed(1).replace(".", ",") + "%";
+function mensagemResultadoPalpite(r, dados) {
+  const L = ["🏆 *" + PALPITE.titulo + " — " + (r.todas ? "RESULTADO" : "PARCIAL") + "*", "", "*Campeões:*"];
+  dados.finais.forEach(f => L.push(f.n + ". " + f.curto + ": " + (r.camp[f.n] ? palNome(r.camp[f.n].time) : "a definir")));
+  L.push("", "*Classificação* (porcentagem de acerto nas ligas de cada GM; no empate, quem mandou primeiro):");
+  r.lista.filter(p => p.pos).forEach(p => L.push(p.pos + "º @" + p.gm.nome + ": " + p.acertos + " de " + p.total + " (" + palPct(p.pct) + ")" + (p.quando ? " · mandou " + palData(p.quando) : "")));
+  const tarde = r.lista.filter(p => !p.pos); if (tarde.length) L.push("", "Fora do prazo: " + tarde.map(p => "@" + p.gm.nome).join(", "));
+  return L.join("\n");
+}
+async function rodarPal() {
+  const btn = $("rodarPal"), status = t => { $("statusPal").textContent = t; };
+  btn.disabled = true; $("statusPal").className = "status";
+  try {
+    const dados = await palCarregar(status);
+    st.res.palpites = { dados, quando: Date.now() };
+    desenharPal(st.res.palpites);
+    status("Pronto. " + new Date().toLocaleDateString("pt-BR") + " às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ".");
+  } catch (e) { status("Erro: " + e.message); $("statusPal").className = "status erro"; }
+  finally { btn.disabled = false; }
+}
+function desenharPal(res) {
+  const box = $("resultado"); box.textContent = "";
+  const dados = res.dados, texto = $("palTexto").value, prazoV = $("palPrazo").value;
+  const prazo = prazoV ? new Date(prazoV) : new Date(PALPITE.prazo);
+  const manual = armazenar.get("palpite:nomes") || {}, campMan = armazenar.get("palpite:campeoes") || {};
+  const r = palConferir(dados, texto, prazo, manual, campMan);
+  // finais
+  const tbF = el("table", {}, el("tr", {}, el("th", { text: "Liga" }), el("th", { text: "NFC" }), el("th", { text: "AFC" }), el("th", { text: "Semana " + PALPITE.semana }), el("th", { text: "Campeão" })));
+  dados.finais.forEach(f => {
+    const sel = el("select", { "aria-label": "Campeão da " + f.curto });
+    [["", r.camp[f.n] && !r.camp[f.n].manual ? "pelo Sleeper: " + palNome(r.camp[f.n].time) : dados.fechada ? "pelo Sleeper" : "pelo Sleeper (semana em andamento)"], ["a", palNome(f.a)], ["b", palNome(f.b)]]
+      .forEach(([v, t]) => { const o = el("option", { value: v, text: t }); if ((campMan[f.n] || "") === v) o.selected = true; sel.appendChild(o); });
+    sel.addEventListener("change", () => { const m = armazenar.get("palpite:campeoes") || {}; if (sel.value) m[f.n] = sel.value; else delete m[f.n]; armazenar.set("palpite:campeoes", m); desenharPal(res); });
+    const pl = f.ptsA != null && f.ptsB != null ? num(f.ptsA) + " x " + num(f.ptsB) : "—";
+    tbF.appendChild(el("tr", {}, el("td", { text: f.n + ". " + f.curto }), el("td", { text: palNome(f.a) + (f.gmA ? " (" + f.gmA + ")" : f.achouA ? "" : " ⚠ não achado") }),
+      el("td", { text: palNome(f.b) + (f.gmB ? " (" + f.gmB + ")" : f.achouB ? "" : " ⚠ não achado") }), el("td", { text: pl }), el("td", {}, sel)));
+  });
+  box.appendChild(el("article", { class: "card" }, el("div", { class: "card-h" }, el("h2", { text: "Finais" })),
+    el("div", { class: "card-b", style: "overflow-x:auto" }, el("p", { class: "foot", text: dados.fechada ? "Semana " + PALPITE.semana + " encerrada: o campeão vem do placar do Sleeper (dá para corrigir na mão)." : "A semana " + PALPITE.semana + " ainda não acabou: os placares são parciais e o campeão só entra quando a semana fechar (ou se você escolher na mão)." }), tbF)));
+  // classificação
+  const tb = el("table", {}, el("tr", {}, el("th", { text: "Pos." }), el("th", { text: "GM" }), el("th", { text: "Acertos" }), el("th", { text: "%" }), el("th", { text: "Mandou" }), el("th", { text: "Palpites" })));
+  r.lista.forEach(p => {
+    const marcas = p.ligas.map(n => { const f = PALPITE.finais[n - 1], pk = p.picks[n], c = r.camp[n];
+      return f.curto + " " + (pk ? palNome(pk) : "sem palpite") + (c ? (pk === c.time ? " ✓" : " ✗") : ""); }).join(" · ");
+    const obs = [p.fora.length ? "ignorado (não joga): " + p.fora.map(n => PALPITE.finais[n - 1].curto).join(", ") : null,
+      p.duvidas.length ? "não entendi: " + p.duvidas.join("; ") : null, p.tarde.length ? "mandou fora do prazo às " + p.tarde.map(palData).join(", ") + (p.pos ? " (vale o anterior)" : " (não vale)") : null].filter(Boolean).join(" · ");
+    tb.appendChild(el("tr", {}, el("td", { text: p.pos ? p.pos + "º" : "—" }), el("td", {}, el("b", { text: p.gm.nome }), p.quem && palChave(p.quem) !== palChave(p.gm.nome) ? el("div", { class: "foot", text: "WhatsApp: " + p.quem }) : null),
+      el("td", { text: p.acertos + " de " + p.total + (p.decididas < p.total ? " (" + p.decididas + " decididas)" : "") }), el("td", { text: palPct(p.pct) }), el("td", { text: p.quando ? palData(p.quando) : "ordem " + (p.ordem + 1) }),
+      el("td", {}, el("div", { text: marcas }), obs ? el("div", { class: "foot", text: obs }) : null)));
+  });
+  const msg = mensagemResultadoPalpite(r, dados), bc = el("button", { class: "btn ghost", type: "button" }, "💬 Copiar mensagem do grupo"), ok = el("span", { class: "status" });
+  bc.addEventListener("click", () => copiar(msg, ok));
+  box.appendChild(el("article", { class: "card" }, el("div", { class: "card-h" }, el("h2", { text: "Classificação (" + r.lista.filter(p => p.pos).length + " GMs)" })),
+    el("div", { class: "card-b", style: "overflow-x:auto" }, el("p", { class: "foot", text: "Porcentagem = acertos ÷ ligas do GM entre as 13 (liga dele sem palpite conta como erro; palpite em liga que ele não joga é ignorado). Vale a última mensagem de cada um dentro do prazo; no empate, ganha quem mandou primeiro." }),
+      r.lista.length ? tb : el("p", { text: "Nenhum palpite reconhecido ainda: cole as mensagens do WhatsApp na caixa acima." }),
+      el("div", { class: "toolbar" }, bc, ok), el("pre", { class: "msg", text: msg }))));
+  // quem não foi reconhecido
+  if (r.soltas.length) {
+    const ul = el("ul");
+    r.soltas.forEach(p => {
+      const inp = el("input", { type: "text", class: "txt", placeholder: "nome no Sleeper", "aria-label": "Nome no Sleeper de " + (p.quem || p.sleeper || "") });
+      const b = el("button", { class: "btn ghost", type: "button" }, "Ligar");
+      b.addEventListener("click", () => { if (!p.quem && !p.sleeper) return; const m = armazenar.get("palpite:nomes") || {}; m[palChave(p.quem || p.sleeper)] = inp.value.trim(); armazenar.set("palpite:nomes", m); desenharPal(res); });
+      ul.appendChild(el("li", {}, el("b", { text: (p.quem || "(sem nome)") }), p.sleeper ? " (escreveu Sleeper: " + p.sleeper + ")" : "", " — ", inp, " ", b));
+    });
+    box.appendChild(el("article", { class: "card" }, el("div", { class: "card-h" }, el("h2", { text: "Não achei no Sleeper (" + r.soltas.length + ")" })),
+      el("div", { class: "card-b" }, el("p", { class: "foot", text: "Não achei este nome entre os GMs das 13 ligas. Escreva o nome dele no Sleeper e toque em Ligar (fica guardado neste aparelho)." }), ul)));
+  }
 }
 
 // ---------------------------------------------------------------- utilidades de jogadores e posições
@@ -7468,6 +7714,12 @@ $("rodar").addEventListener("click", rodar);
 $("rodarMeus").addEventListener("click", rodarMeus);
 $("rodarPessoal").addEventListener("click", rodarPessoal);
 $("rodarPB").addEventListener("click", rodarPB);
+$("rodarPal").addEventListener("click", rodarPal);
+$("palModelo").addEventListener("click", () => copiar(mensagemPalpite(), $("palCopiado")));
+$("palTexto").value = armazenar.get("palpite:texto") || "";
+$("palPrazo").value = armazenar.get("palpite:prazo") || PALPITE.prazo;
+$("palTexto").addEventListener("input", () => { armazenar.set("palpite:texto", $("palTexto").value); });
+$("palPrazo").addEventListener("change", () => { armazenar.set("palpite:prazo", $("palPrazo").value); if (st.res.palpites && st.grupo === "palpites") desenharPal(st.res.palpites); });
 atualizarEsquecerPB = botaoEsquecerEliminadas("pbEsquecer", "usuarioPB", "statusPB");
 atualizarEsquecerP = botaoEsquecerEliminadas("pEsquecer", "usuarioP", "statusPessoal");
 $("usuarioPB").addEventListener("keydown", (e) => { if (e.key === "Enter") rodarPB(); });
