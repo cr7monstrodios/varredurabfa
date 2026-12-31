@@ -68,16 +68,48 @@ input[type=number] { width: 84px; padding: 8px 10px; border: 1px solid var(--lin
 .btn.ghost { background: transparent; color: var(--turf); border: 1px solid var(--turf); padding: 8px 12px; font-size: 14px; }
 button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; }
 details.cal summary { cursor: pointer; font-weight: 600; color: var(--turf); }
-details.tv { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 0 0 12px; padding: 10px 14px; }
-details.tv > summary { cursor: pointer; font-weight: 700; color: var(--turf); }
-details.tv > summary .tv-prox { font-weight: 500; color: var(--muted); font-size: 13px; }
-.tv-geral { margin: 8px 0 2px; font-size: 13px; color: var(--muted); }
-.tv-dia { margin: 12px 0 2px; font: 700 12px var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.tv-j { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
-.tv-h { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 46px; }
-.tv-c { margin-left: auto; font-size: 13px; color: var(--muted); text-align: right; }
-.tv-c b { color: var(--ink); font-weight: 600; }
-.tv-j.fim { opacity: .45; }
+/* quadro "onde assistir" na lateral (no celular, aba no canto que abre por cima) */
+#tvAside[hidden], #tvTab[hidden], #tvFundo[hidden] { display: none !important; }
+.tv-aside { background: linear-gradient(165deg, #12294a 0%, #0b1424 52%, #07090c 100%); border: 1px solid #2a4363; border-radius: 16px;
+  padding: 16px 14px 12px; box-shadow: 0 12px 32px rgba(0,0,0,.5); color: var(--ink); }
+.tv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.tv-top > div { min-width: 0; }
+.tv-kicker { font: 700 12px var(--display); letter-spacing: .2em; color: var(--turf); text-transform: uppercase; }
+.tv-titulo { font: 800 40px/.88 var(--display); text-transform: uppercase; margin: 4px 0 6px; letter-spacing: .01em; white-space: nowrap; }
+.tv-titulo span { color: var(--turf); }
+.tv-sub { font-size: 12px; color: var(--muted); }
+.tv-fechar { background: rgba(255,255,255,.07); border: 1px solid var(--line); color: var(--muted); border-radius: 8px; width: 30px; height: 30px; font-size: 16px; line-height: 1; cursor: pointer; flex: none; }
+.tv-dia { display: flex; align-items: center; gap: 8px; margin: 14px 0 4px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--turf); }
+.tv-dia::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #2a4363, transparent); }
+.tv-j { display: grid; grid-template-columns: 50px 1fr; gap: 4px 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.tv-j.fim { opacity: .4; }
+.tv-h { font: 700 18px/1 var(--display); font-variant-numeric: tabular-nums; }
+.tv-h small { display: block; font: 500 10.5px/1.2 var(--body); color: var(--muted); margin-top: 3px; }
+.tv-m { display: flex; align-items: center; gap: 6px; }
+.tv-t { display: inline-block; min-width: 44px; text-align: center; padding: 5px 5px 3px; border-radius: 6px; border-bottom: 3px solid; font: 700 16px/1 var(--display); letter-spacing: .05em; }
+.tv-vs { font: 600 12px var(--display); color: var(--muted); }
+.tv-live { margin-left: auto; background: #e5484d; color: #fff; font: 700 10px/1 var(--body); padding: 4px 6px; border-radius: 4px; letter-spacing: .08em; }
+.tv-c { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; font-size: 11.5px; color: var(--muted); }
+.tv-c b { color: #fff; font-weight: 600; background: rgba(124,200,248,.14); border: 1px solid rgba(124,200,248,.4); padding: 1px 7px; border-radius: 999px; }
+.tv-rod { margin-top: 12px; padding-top: 10px; border-top: 1px solid #2a4363; font: 600 12px/1.35 var(--body); color: var(--ink); text-align: center; }
+.tv-rod span { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+#tvTab { position: fixed; right: 0; top: 42%; z-index: 40; writing-mode: vertical-rl; transform: rotate(180deg); background: var(--turf); color: #07131f;
+  border: 0; border-radius: 0 10px 10px 0; padding: 12px 7px; font: 700 14px var(--display); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+@media (min-width: 1200px) {
+  body.tv-on.tv-aberto { display: grid; grid-template-columns: minmax(0, 860px) 300px; justify-content: center; column-gap: 28px; }
+  body.tv-on.tv-aberto .wrap { margin: 0; width: 100%; }
+  .tv-aside { position: sticky; top: 18px; align-self: start; margin-top: 18px; max-height: calc(100vh - 36px); overflow-y: auto; }
+  body:not(.tv-aberto) .tv-aside, #tvFundo { display: none !important; }
+  body.tv-aberto #tvTab { display: none; }
+}
+@media (max-width: 1199.98px) {
+  .tv-aside { position: fixed; top: 0; right: 0; bottom: 0; width: min(330px, 88vw); z-index: 60; overflow-y: auto; border-radius: 16px 0 0 16px;
+    transform: translateX(105%); transition: transform .22s ease; padding-top: max(16px, env(safe-area-inset-top, 0px)); }
+  body.tv-aberto .tv-aside { transform: none; }
+  body.tv-aberto #tvTab { display: none; }
+  #tvFundo { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 55; }
+  body:not(.tv-aberto) #tvFundo { display: none; }
+}
 .cal-body { display: grid; gap: 8px; margin-top: 10px; }
 .hint { font-size: 12.5px; color: var(--muted); }
 .status { font-size: 13.5px; color: var(--muted); min-height: 20px; }
@@ -279,6 +311,8 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
 @media (max-width: 600px) { .rel-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rel-doc { padding: 12px; } }
 @media print {
   @page { margin: 10mm; }
+  .tv-aside, #tvTab, #tvFundo { display: none !important; }
+  body.tv-on.tv-aberto { display: block !important; }
   html, body { background: var(--bg) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body.imprimir-rel .wrap { max-width: none; padding: 0; }
   body.imprimir-rel .wrap > :not(#resultado), body.imprimir-rel #resultado > :not(.rel-doc) { display: none !important; }
@@ -301,7 +335,6 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
     </div>
   </header>
 
-  <details id="tvBox" class="tv" hidden></details>
   <nav id="abas" class="abas" role="tablist" aria-label="Grupos de ligas"></nav>
   <div id="avisoWO" role="region" aria-label="W.O. para zerar" hidden style="border:1px solid var(--line);border-left:4px solid var(--wo);border-radius:10px;padding:10px 12px;margin:0 0 12px"></div>
   <div id="linkSenha" class="toolbar" hidden style="margin:-2px 0 10px">
@@ -484,8 +517,11 @@ ul.lst li .marca { float: right; display: inline-flex; gap: 4px; align-items: ce
   <section id="resultado" aria-live="polite"></section>
   <p class="foot" style="margin-top:20px"><button id="bloquear" class="btn ghost" type="button" hidden>Bloquear a área dos comissários neste aparelho</button></p>
   <p class="foot" style="margin-top:28px">Contam: titulares do time da NFL da franquia sem status ou Questionable. Não contam: Out, IR, Doubtful, Sus, NA, DNR, PUP. Franquia de bye fica isenta. O mínimo de cada liga aparece no cartão dela (7 na maioria; 6 na Jalen Reagor, John Randle, Cap, AFC/NFC e L4; 8 na XFL, Sonserina e Lufa Lufa). Jogadores de jogos que já aconteceram nesta semana ficam fora da varredura de sábado.</p>
-  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 30/12/2026 j3 (no topo, onde assistir os jogos da semana 17, com os canais e o horário de Brasília e o seu; Palpites também lê as respostas do Google Forms coladas da planilha; aba Palpites: palpite dos campeões das 13 finais pelo WhatsApp, com a classificação por porcentagem de acerto; Sonserina e Lufa Lufa: na semana de bye da franquia, a formação defensiva não é conferida; Sonserina e Lufa Lufa: sem escalação irregular na terça; abaixo do mínimo de franchises, perde o maior pontuador titular da rodada, com o placar ajustado; formação na mensagem da terça; a partir de 2027, quem não está no FBB usa a posição do Sleeper; Playoffs babe e Meu painel "só playoffs": as ligas em que já fui eliminado ficam guardadas neste aparelho e são puladas sem consultar o Sleeper, com o botão "Esquecer as eliminadas"; as regras novas de W.O. e EI das BFA só valem a partir da temporada 2027: a terça e o draft de 2026 seguem o sistema antigo, cada W.O. e cada EI = 1 posição; aba Regras com as regras novas de W.O. e EI, igual ao documento: tabelas separadas de W.O. e EI, premium, kicker, pré-EI e a ordem da escolha que substitui a 3ª rodada; regras novas de escalação irregular das BFA na conferência de terça: premium no banco pela média, snap e pontos totais, com a projeção no ataque; kicker obrigatório e só 1 no elenco; titular fora com opção na waiver; vitória acima da média ignora a possível EI; pré-EI de 1 titular fora, que vira EI se repetir em qualquer semana; W.O. automático com 2 QBs starters; punições novas de W.O. e EI no draft; Meus times e Meu painel: o mínimo de franchises sai do nome da liga, por 6F/7F, "5 Franchise" ou "(7)" no fim, e abaixo dele fica em vermelho; titular OUT, IR, DOUB e afins sempre em vermelho; Meu painel e Playoffs babe já vão para a próxima rodada na terça e na quarta; consulta ao Sleeper que não responde em 25 s é repetida em vez de travar a análise; Meu painel com a opção "só as ligas da rodada dos playoffs", pelo chaveamento próprio nas ligas de 7 por conferência e pela chave do Sleeper nas outras; Playoffs babe refeito: um cartão por liga com resumo curto e "Destrinchar a liga" com tudo, botão de mais estatísticas (pontos de cada jogo, uso, snap médio) e de banco inteiro; projeção e lesões relidas a cada análise; quem voltou de lesão é comparado pela temporada e pela projeção; K e DEF na waiver (kicker novo do time quando o Sleeper projeta 0 para o titular); franchise que falta vem do banco ou da waiver; nos playoffs franchise OUT conta para o mínimo; jogo já começado fica fora das sugestões; regras dos playoffs na aba Regras; Playoffs: sem varredura de quinta e sábado; a terça só confere o mínimo de franchises escaladas, OUT contando, e só de quem jogou a rodada; Playoffs babe: aba de sugestões fixas (troque, pegue na waiver com vaga ou dropando), tabela enxuta com cores nas médias e sem reservas sem chance; Playoffs babe: tabelas rolam de lado no celular, com o jogador fixo; Playoffs babe: trocas e waiver só com jogador melhor que o titular nas duas médias; waiver sempre visível; colunas de média, última e snap de cada jogo; projeção de defesa; NFL Full e FCL com 7 por conferência; Playoffs babe na ordem do Sleeper; Playoffs babe: soma com as trocas sugeridas; Playoffs babe: BFA Cap, AFC/NFC e Clash of Titans pelo formato real, com o sextangular; aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
+  <p class="foot" id="versao" style="margin-top:6px">Versão do site: 31/12/2026 j4 (jogos da semana 17 e onde assistir num quadro na lateral direita, com as siglas nas cores dos times; no celular, aba no canto da tela que abre o quadro; Palpites também lê as respostas do Google Forms coladas da planilha; aba Palpites: palpite dos campeões das 13 finais pelo WhatsApp, com a classificação por porcentagem de acerto; Sonserina e Lufa Lufa: na semana de bye da franquia, a formação defensiva não é conferida; Sonserina e Lufa Lufa: sem escalação irregular na terça; abaixo do mínimo de franchises, perde o maior pontuador titular da rodada, com o placar ajustado; formação na mensagem da terça; a partir de 2027, quem não está no FBB usa a posição do Sleeper; Playoffs babe e Meu painel "só playoffs": as ligas em que já fui eliminado ficam guardadas neste aparelho e são puladas sem consultar o Sleeper, com o botão "Esquecer as eliminadas"; as regras novas de W.O. e EI das BFA só valem a partir da temporada 2027: a terça e o draft de 2026 seguem o sistema antigo, cada W.O. e cada EI = 1 posição; aba Regras com as regras novas de W.O. e EI, igual ao documento: tabelas separadas de W.O. e EI, premium, kicker, pré-EI e a ordem da escolha que substitui a 3ª rodada; regras novas de escalação irregular das BFA na conferência de terça: premium no banco pela média, snap e pontos totais, com a projeção no ataque; kicker obrigatório e só 1 no elenco; titular fora com opção na waiver; vitória acima da média ignora a possível EI; pré-EI de 1 titular fora, que vira EI se repetir em qualquer semana; W.O. automático com 2 QBs starters; punições novas de W.O. e EI no draft; Meus times e Meu painel: o mínimo de franchises sai do nome da liga, por 6F/7F, "5 Franchise" ou "(7)" no fim, e abaixo dele fica em vermelho; titular OUT, IR, DOUB e afins sempre em vermelho; Meu painel e Playoffs babe já vão para a próxima rodada na terça e na quarta; consulta ao Sleeper que não responde em 25 s é repetida em vez de travar a análise; Meu painel com a opção "só as ligas da rodada dos playoffs", pelo chaveamento próprio nas ligas de 7 por conferência e pela chave do Sleeper nas outras; Playoffs babe refeito: um cartão por liga com resumo curto e "Destrinchar a liga" com tudo, botão de mais estatísticas (pontos de cada jogo, uso, snap médio) e de banco inteiro; projeção e lesões relidas a cada análise; quem voltou de lesão é comparado pela temporada e pela projeção; K e DEF na waiver (kicker novo do time quando o Sleeper projeta 0 para o titular); franchise que falta vem do banco ou da waiver; nos playoffs franchise OUT conta para o mínimo; jogo já começado fica fora das sugestões; regras dos playoffs na aba Regras; Playoffs: sem varredura de quinta e sábado; a terça só confere o mínimo de franchises escaladas, OUT contando, e só de quem jogou a rodada; Playoffs babe: aba de sugestões fixas (troque, pegue na waiver com vaga ou dropando), tabela enxuta com cores nas médias e sem reservas sem chance; Playoffs babe: tabelas rolam de lado no celular, com o jogador fixo; Playoffs babe: trocas e waiver só com jogador melhor que o titular nas duas médias; waiver sempre visível; colunas de média, última e snap de cada jogo; projeção de defesa; NFL Full e FCL com 7 por conferência; Playoffs babe na ordem do Sleeper; Playoffs babe: soma com as trocas sugeridas; Playoffs babe: BFA Cap, AFC/NFC e Clash of Titans pelo formato real, com o sextangular; aba nova no Meu painel com as ligas vivas nos playoffs, médias da temporada e dos últimos 3 jogos, snaps, jogo da semana, trocas e waiver; L4: aba nova com as duas ligas FBB L4, playoffs com 7 por liga e draft pela campanha, sem punição; Franchise Ricos: playoffs dentro da conferência e draft anti-tank com MAX PF, sem punição; Franchise Panthers: EI da semana 3 era do GM anterior; imagem dos playoffs; relatório: panorama da temporada, Clash of Titans com 7 por conferência e Desafio dos 32 classificado; draft Sonserina e Lufa Lufa: mesma regra da Cap, pela campanha; textos: GM trocado zera tudo, também na planilha; 12 W.O. com pontuação zerada que faltavam no histórico; BGL Vikings: W.O. do GM anterior; Fab One Eagles: 2 W.O., semanas 4 e 8; draft Cap e AFC/NFC: W.O. e EI não tiram posição; imagem do draft: lista dos playoffs em duas linhas quando são 14; draft Cap e AFC/NFC: mesma regra das BFA sem o MAX PF, pela campanha, com os 14 dos playoffs a definir; Sloucos Commanders: W.O. do GM antigo; GM novo não perde posição por nada do GM anterior; GM trocado: Lucky Colts, Jalen Reagor Browns, BGL Ravens; imagem do draft: time sem GM; GM trocado: Titans da BGL e da Sloucos; draft BFA: a punição passa de faixa — o 24 punido vai para 25 e a 24 fica com o pior eliminado na 1ª fase; regras 8 e 8.1: desempate pelo MAX PF e perda de posição só com a própria pick; draft BFA: desempate pelo MAX PF; draft BFA: punição só para quem tem a própria pick de 1º round, cada W.O./EI desce uma posição, imagem da ordem; histórico: semana 14 completa; playoffs: confere o chaveamento do Sleeper; playoffs: só os jogos da semana 15; playoffs: mensagem no modelo "Playoffs Picture"; playoffs: classificação final e jogos da semana 15; aba Regras: texto original do documento, nova ordem e visual mais simples)</p>
 </div>
+<aside id="tvAside" class="tv-aside" aria-label="Jogos da semana e onde assistir" hidden></aside>
+<button id="tvTab" type="button" hidden aria-controls="tvAside">📺 Jogos da semana</button>
+<div id="tvFundo" hidden></div>
 
 <script>
 "use strict";
@@ -3476,30 +3512,56 @@ const TRANSMISSAO = { semana: 17, geral: "Todos os jogos ao vivo no DAZN e no NF
   ["2027-01-03", "18:25", "Lions", "Bears", "sportv2 · ge tv"], ["2027-01-03", "18:25", "Eagles", "49ers", "ESPN2 · Disney+ (Premium)"], ["2027-01-03", "22:20", "Broncos", "Patriots", "sportv2"],
   ["2027-01-04", "22:15", "Texans", "Packers", "ESPN2 · Disney+ (Premium)"],
 ] };
+// [sigla, cor principal, cor de baixo, cor do texto]
+const TIMES_TV = {
+  Ravens: ["BAL", "#241773", "#9E7C0C"], Bengals: ["CIN", "#FB4F14", "#000000"], Commanders: ["WAS", "#5A1414", "#FFB612"], Jaguars: ["JAX", "#006778", "#D7A22A"],
+  Chiefs: ["KC", "#E31837", "#FFB81C"], Chargers: ["LAC", "#0080C6", "#FFC20E"], Rams: ["LAR", "#003594", "#FFD100"], Buccaneers: ["TB", "#D50A0A", "#34302B"],
+  Saints: ["NO", "#D3BC8D", "#101820", "#101820"], Falcons: ["ATL", "#A71930", "#000000"], Seahawks: ["SEA", "#002244", "#69BE28"], Panthers: ["CAR", "#0085CA", "#101820"],
+  Colts: ["IND", "#002C5F", "#A2AAAD"], Browns: ["CLE", "#311D00", "#FF3C00"], Giants: ["NYG", "#0B2265", "#A71930"], Cowboys: ["DAL", "#041E42", "#869397"],
+  Bills: ["BUF", "#00338D", "#C60C30"], Dolphins: ["MIA", "#008E97", "#FC4C02"], Vikings: ["MIN", "#4F2683", "#FFC62F"], Jets: ["NYJ", "#125740", "#FFFFFF"],
+  Steelers: ["PIT", "#FFB612", "#101820", "#101820"], Titans: ["TEN", "#4B92DB", "#0C2340"], Raiders: ["LV", "#A5ACAF", "#000000", "#000000"], Cardinals: ["ARI", "#97233F", "#FFB612"],
+  Lions: ["DET", "#0076B6", "#B0B7BC"], Bears: ["CHI", "#0B162A", "#C83803"], Eagles: ["PHI", "#004C54", "#A5ACAF"], "49ers": ["SF", "#AA0000", "#B3995D"],
+  Broncos: ["DEN", "#FB4F14", "#002244"], Patriots: ["NE", "#002244", "#C60C30"], Texans: ["HOU", "#03202F", "#A71930"], Packers: ["GB", "#203731", "#FFB612"],
+};
 function desenharTransmissao() {
-  const box = $("tvBox"); if (!box) return;
+  const box = $("tvAside"), tab = $("tvTab"), fundo = $("tvFundo"); if (!box || !tab) return;
   const jogos = TRANSMISSAO.jogos.map(([d, h, a, b, tv]) => ({ d, h, a, b, tv, t: Date.parse(d + "T" + h + ":00-03:00") }));
-  const agora = Date.now(), ultimo = Math.max(...jogos.map(j => j.t));
-  if (!jogos.length || agora > ultimo + 4 * 3600e3) { box.hidden = true; return; }
-  const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+  const agora = Date.now();
+  if (!jogos.length || agora > Math.max(...jogos.map(j => j.t)) + 4 * 3600e3) { box.hidden = tab.hidden = fundo.hidden = true; document.body.classList.remove("tv-on", "tv-aberto"); return; }
+  const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"], DURA = 3.5 * 3600e3;
   const difLocal = -new Date().getTimezoneOffset() + 180;   // minutos de diferença para Brasília
   const local = t => { const x = new Date(t); return String(x.getHours()).padStart(2, "0") + ":" + String(x.getMinutes()).padStart(2, "0"); };
-  const prox = jogos.find(j => j.t + 3.5 * 3600e3 > agora);
+  const chip = nome => { const [sg, c1, c2, tx] = TIMES_TV[nome] || [nome.slice(0, 3).toUpperCase(), "#33475b", "#7cc8f8"];
+    return el("span", { class: "tv-t", title: nome, style: "background:" + c1 + ";border-bottom-color:" + c2 + ";color:" + (tx || "#fff"), text: sg }); };
   box.textContent = "";
-  box.appendChild(el("summary", {}, "📺 Semana " + TRANSMISSAO.semana + ": onde assistir ",
-    prox ? el("span", { class: "tv-prox", text: "· " + (prox.t <= agora ? "agora" : "próximo") + ": " + prox.a + " x " + prox.b + ", " + DIAS[new Date(prox.d + "T12:00:00").getDay()].slice(0, 3).toLowerCase() + " " + prox.h + (prox.tv ? ", " + prox.tv : "") }) : null));
-  box.appendChild(el("p", { class: "tv-geral", text: TRANSMISSAO.geral + " Horários de Brasília" + (difLocal ? " (entre parênteses, o seu horário)" : "") + "." }));
+  const fechar = el("button", { class: "tv-fechar", type: "button", "aria-label": "Fechar os jogos da semana", text: "✕" });
+  box.appendChild(el("div", { class: "tv-top" },
+    el("div", {}, el("div", { class: "tv-kicker", text: "NFL · onde assistir" }),
+      el("div", { class: "tv-titulo" }, "Semana ", el("span", { text: String(TRANSMISSAO.semana) })),
+      el("div", { class: "tv-sub", text: "Horário de Brasília" + (difLocal ? " · embaixo, o seu" : "") })),
+    fechar));
   let dia = "";
   jogos.forEach(j => {
-    if (j.d !== dia) { dia = j.d; const x = new Date(j.d + "T12:00:00"); box.appendChild(el("div", { class: "tv-dia", text: DIAS[x.getDay()] + " · " + String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0") })); }
-    box.appendChild(el("div", { class: "tv-j" + (agora > j.t + 3.5 * 3600e3 ? " fim" : "") },
-      el("span", { class: "tv-h", text: j.h + (difLocal ? " (" + local(j.t) + ")" : "") }),
-      el("span", { text: j.a + " x " + j.b }),
-      el("span", { class: "tv-c" }, j.tv ? el("b", { text: j.tv }) : "só DAZN e Game Pass")));
+    if (j.d !== dia) { dia = j.d; const x = new Date(j.d + "T12:00:00"); box.appendChild(el("div", { class: "tv-dia", text: DIAS[x.getDay()] + " " + String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0") })); }
+    const vivo = agora >= j.t && agora < j.t + DURA;
+    box.appendChild(el("div", { class: "tv-j" + (agora >= j.t + DURA ? " fim" : ""), "aria-label": j.a + " x " + j.b + ", " + j.h + (j.tv ? ", " + j.tv : "") },
+      el("div", { class: "tv-h" }, j.h, difLocal ? el("small", { text: local(j.t) }) : null),
+      el("div", { class: "tv-m" }, chip(j.a), el("span", { class: "tv-vs", text: "x" }), chip(j.b), vivo ? el("span", { class: "tv-live", text: "AO VIVO" }) : null),
+      el("div", { class: "tv-c" }, ...(j.tv ? j.tv.split(" · ").map(c => el("b", { text: c })) : ["só DAZN e Game Pass"]))));
   });
-  const fechado = armazenar.get("tv-fechado") === TRANSMISSAO.semana;
-  box.open = !fechado; box.hidden = false;
-  box.addEventListener("toggle", () => { armazenar.set("tv-fechado", box.open ? null : TRANSMISSAO.semana); });
+  box.appendChild(el("div", { class: "tv-rod" }, "Todos os jogos ao vivo no DAZN e no NFL Game Pass", el("span", { text: "Passe o dedo ou o mouse na sigla para ver o nome do time." })));
+  const largo = () => matchMedia("(min-width: 1200px)").matches;
+  const abrir = (sim, guardar) => { document.body.classList.toggle("tv-aberto", sim); tab.setAttribute("aria-expanded", String(sim));
+    if (guardar && largo()) armazenar.set("tv-fechado", sim ? null : TRANSMISSAO.semana); };
+  box.hidden = tab.hidden = fundo.hidden = false;
+  document.body.classList.add("tv-on");
+  abrir(largo() && armazenar.get("tv-fechado") !== TRANSMISSAO.semana, false);
+  tab.onclick = () => abrir(true, true);
+  fechar.onclick = () => abrir(false, true);
+  fundo.onclick = () => abrir(false, false);
+  if (!desenharTransmissao.esc) { desenharTransmissao.esc = true; document.addEventListener("keydown", e => { if (e.key === "Escape" && !matchMedia("(min-width: 1200px)").matches && document.body.classList.contains("tv-aberto")) { document.body.classList.remove("tv-aberto"); $("tvTab").setAttribute("aria-expanded", "false"); } }); }
+  if (!desenharTransmissao.mq) { desenharTransmissao.mq = true; matchMedia("(min-width: 1200px)").addEventListener("change", e => { if (!$("tvAside").hidden) document.body.classList.toggle("tv-aberto", e.matches && armazenar.get("tv-fechado") !== TRANSMISSAO.semana); }); }
+  clearInterval(desenharTransmissao.relogio); desenharTransmissao.relogio = setInterval(() => { if (!document.hidden) { const ab = document.body.classList.contains("tv-aberto"); desenharTransmissao(); abrir(ab, false); } }, 5 * 60e3);
 }
 
 // ---------------------------------------------------------------- palpite dos campeões (Trajano, 30/12/2026)
