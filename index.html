@@ -1484,12 +1484,14 @@ function desenharMeus(r) {
   if (r.semTime.length) avisos.push("Sem time do usuário em: " + r.semTime.join(", ") + ".");
   if (r.ignoradas && r.ignoradas.length) avisos.push("Fora da varredura (eliminado): " + r.ignoradas.join(", ") + ".");
   if (r.erros.length) avisos.push("Não consegui ler: " + r.erros.join(", ") + ".");
-  if (r.soPO && r.foraPO && r.foraPO.length) {
-    const grupoM = {}; r.foraPO.forEach(x => (grupoM[x.motivo] = grupoM[x.motivo] || []).push(x.nome.replace(/^BFA /, "")));
-    avisos.unshift("🏆 Só as ligas vivas nos playoffs (" + r.ligas.length + "). Ficaram de fora " + r.foraPO.length + ": " +
-      Object.entries(grupoM).map(([m, ns]) => ns.join(", ") + " (" + m + ")").join("; ") + ". Para ver todas, desmarque o 🏆 e verifique de novo.");
-  }
   avisos.forEach(a => box.appendChild(el("p", { class: "foot", text: a })));
+  if (r.soPO && r.foraPO && r.foraPO.length) {   // as que ficaram de fora, fechadas numa caixinha
+    const grupoM = {}; r.foraPO.forEach(x => (grupoM[x.motivo] = grupoM[x.motivo] || []).push(x.nome));
+    box.appendChild(el("details", { class: "cal" },
+      el("summary", { text: "🏆 Só as " + r.ligas.length + " ligas vivas nos playoffs · " + r.foraPO.length + " ficaram de fora" }),
+      ...Object.entries(grupoM).map(([m, ns]) => el("p", { class: "foot", text: m.charAt(0).toUpperCase() + m.slice(1) + " (" + ns.length + "): " + ns.join(", ") + "." })),
+      el("p", { class: "foot", text: "Para ver todas, desmarque o 🏆 e verifique de novo." })));
+  }
   const soProblema = !!st.meusSoProblema;
   const filtroBox = el("label", { class: "op", style: "margin:4px 0 2px" });
   const cb = el("input", { type: "checkbox" }); cb.checked = soProblema;
